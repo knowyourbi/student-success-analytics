@@ -1,0 +1,161 @@
+CourseID,CourseCode,CourseName,DepartmentID,SemesterID,CourseType,Credits,Category
+CSE-101,CS101,Matrices and Calculus,D01,1,Theory,4,BS
+CSE-102,CS102,Applied Physics,D01,1,Theory,4,BS
+CSE-103,CS103,Programming for Problem Solving,D01,1,Theory,3,ES
+CSE-104,CS104,Basic Electrical Engineering,D01,1,Theory,3,ES
+CSE-105,CS105,English for Skill Enhancement,D01,1,Theory,2,HS
+CSE-106,CS106,Engineering Graphics,D01,1,Theory,3,ES
+CSE-107,CS107L,Applied Physics Lab,D01,1,Lab,1.5,BS
+CSE-108,CS108L,Programming for Problem Solving Lab,D01,1,Lab,1.5,ES
+CSE-201,CS201,Ordinary Differential Equations and Vector Calculus,D01,2,Theory,4,BS
+CSE-202,CS202,Engineering Chemistry,D01,2,Theory,4,BS
+CSE-203,CS203,Data Structures,D01,2,Theory,3,ES
+CSE-204,CS204,Basic Electronics Engineering,D01,2,Theory,3,ES
+CSE-205,CS205,Environmental Science,D01,2,Theory,2,HS
+CSE-206,CS206,Python Programming,D01,2,Theory,3,ES
+CSE-207,CS207L,Engineering Chemistry Lab,D01,2,Lab,1.5,BS
+CSE-208,CS208L,Data Structures Lab,D01,2,Lab,1.5,ES
+CSE-301,CS301,Discrete Mathematics,D01,3,Theory,3,PC
+CSE-302,CS302,Digital Logic Design,D01,3,Theory,3,PC
+CSE-303,CS303,Object Oriented Programming through Java,D01,3,Theory,3,PC
+CSE-304,CS304,Computer Organization and Architecture,D01,3,Theory,3,PC
+CSE-305,CS305,Database Management Systems,D01,3,Theory,3,PC
+CSE-306,CS306,Probability and Statistics,D01,3,Theory,4,BS
+CSE-307,CS307L,Java Programming Lab,D01,3,Lab,1.5,PC
+CSE-308,CS308L,DBMS Lab,D01,3,Lab,1.5,PC
+CSE-401,CS401,Operating Systems,D01,4,Theory,3,PC
+CSE-402,CS402,Design and Analysis of Algorithms,D01,4,Theory,3,PC
+CSE-403,CS403,Software Engineering,D01,4,Theory,3,PC
+CSE-404,CS404,Computer Networks,D01,4,Theory,3,PC
+CSE-405,CS405,Formal Languages and Automata Theory,D01,4,Theory,3,PC
+CSE-406,CS406,Business Economics and Financial Analysis,D01,4,Theory,3,HS
+CSE-407,CS407L,Operating Systems Lab,D01,4,Lab,1.5,PC
+CSE-408,CS408L,Computer Networks Lab,D01,4,Lab,1.5,PC
+CSM-101,CS101,Matrices and Calculus,D02,1,Theory,4,BS
+CSM-102,CS102,Applied Physics,D02,1,Theory,4,BS
+CSM-103,CS103,Programming for Problem Solving,D02,1,Theory,3,ES
+CSM-104,CS104,Basic Electrical Engineering,D02,1,Theory,3,ES
+CSM-105,CS105,English for Skill Enhancement,D02,1,Theory,2,HS
+CSM-106,CS106,Engineering Graphics,D02,1,Theory,3,ES
+CSM-107,CS107L,Applied Physics Lab,D02,1,Lab,1.5,BS
+CSM-108,CS108L,Programming for Problem Solving Lab,D02,1,Lab,1.5,ES
+CSM-201,CS201,Ordinary Differential Equations and Vector Calculus,D02,2,Theory,4,BS
+CSM-202,CS202,Engineering Chemistry,D02,2,Theory,4,BS
+CSM-203,CS203,Data Structures,D02,2,Theory,3,ES
+CSM-204,CS204,Basic Electronics Engineering,D02,2,Theory,3,ES
+CSM-205,CS205,Environmental Science,D02,2,Theory,2,HS
+CSM-206,CS206,Python Programming,D02,2,Theory,3,ES
+CSM-207,CS207L,Engineering Chemistry Lab,D02,2,Lab,1.5,BS
+CSM-208,CS208L,Data Structures Lab,D02,2,Lab,1.5,ES
+CSM-301,CS301,Discrete Mathematics,D02,3,Theory,3,PC
+CSM-302,CS302,Mathematical Foundations for AI,D02,3,Theory,4,BS
+CSM-303,CS303,Object Oriented Programming through Java,D02,3,Theory,3,PC
+CSM-304,CS304,Database Management Systems,D02,3,Theory,3,PC
+CSM-305,CS305,Computer Organization and Architecture,D02,3,Theory,3,PC
+CSM-306,CS306,Introduction to Artificial Intelligence,D02,3,Theory,3,PC
+CSM-307,CS307L,Java Programming Lab,D02,3,Lab,1.5,PC
+CSM-308,CS308L,DBMS Lab,D02,3,Lab,1.5,PC
+CSM-401,CS401,Operating Systems,D02,4,Theory,3,PC
+CSM-402,CS402,Design and Analysis of Algorithms,D02,4,Theory,3,PC
+CSM-403,CS403,Machine Learning,D02,4,Theory,3,PC
+CSM-404,CS404,Computer Networks,D02,4,Theory,3,PC
+CSM-405,CS405,Software Engineering,D02,4,Theory,3,PC
+CSM-406,CS406,Business Economics and Financial Analysis,D02,4,Theory,3,HS
+CSM-407,CS407L,Machine Learning Lab,D02,4,Lab,1.5,PC
+CSM-408,CS408L,Operating Systems Lab,D02,4,Lab,1.5,PC
+ECE-101,EC101,Matrices and Calculus,D03,1,Theory,4,BS
+ECE-102,EC102,Applied Physics,D03,1,Theory,4,BS
+ECE-103,EC103,Programming for Problem Solving,D03,1,Theory,3,ES
+ECE-104,EC104,Basic Electrical Engineering,D03,1,Theory,3,ES
+ECE-105,EC105,English for Skill Enhancement,D03,1,Theory,2,HS
+ECE-106,EC106,Engineering Graphics,D03,1,Theory,3,ES
+ECE-107,EC107L,Applied Physics Lab,D03,1,Lab,1.5,BS
+ECE-108,EC108L,Programming for Problem Solving Lab,D03,1,Lab,1.5,ES
+ECE-201,EC201,Ordinary Differential Equations and Vector Calculus,D03,2,Theory,4,BS
+ECE-202,EC202,Engineering Chemistry,D03,2,Theory,4,BS
+ECE-203,EC203,Data Structures,D03,2,Theory,3,ES
+ECE-204,EC204,Basic Electronics Engineering,D03,2,Theory,3,ES
+ECE-205,EC205,Environmental Science,D03,2,Theory,2,HS
+ECE-206,EC206,Python Programming,D03,2,Theory,3,ES
+ECE-207,EC207L,Engineering Chemistry Lab,D03,2,Lab,1.5,BS
+ECE-208,EC208L,Data Structures Lab,D03,2,Lab,1.5,ES
+ECE-301,EC301,Electronic Devices and Circuits,D03,3,Theory,3,PC
+ECE-302,EC302,Network Analysis and Synthesis,D03,3,Theory,3,PC
+ECE-303,EC303,Signals and Systems,D03,3,Theory,3,PC
+ECE-304,EC304,Digital Logic Design,D03,3,Theory,3,PC
+ECE-305,EC305,Probability Theory and Stochastic Processes,D03,3,Theory,4,BS
+ECE-306,EC306,Electromagnetic Fields and Waves,D03,3,Theory,3,PC
+ECE-307,EC307L,Electronic Devices and Circuits Lab,D03,3,Lab,1.5,PC
+ECE-308,EC308L,Digital Logic Design Lab,D03,3,Lab,1.5,PC
+ECE-401,EC401,Analog and Digital Communications,D03,4,Theory,3,PC
+ECE-402,EC402,Linear and Digital IC Applications,D03,4,Theory,3,PC
+ECE-403,EC403,Electronic Circuit Analysis,D03,4,Theory,3,PC
+ECE-404,EC404,Control Systems,D03,4,Theory,3,PC
+ECE-405,EC405,Computer Organization and Operating Systems,D03,4,Theory,3,PC
+ECE-406,EC406,Business Economics and Financial Analysis,D03,4,Theory,3,HS
+ECE-407,EC407L,Analog and Digital Communications Lab,D03,4,Lab,1.5,PC
+ECE-408,EC408L,IC Applications Lab,D03,4,Lab,1.5,PC
+EEE-101,EE101,Matrices and Calculus,D04,1,Theory,4,BS
+EEE-102,EE102,Applied Physics,D04,1,Theory,4,BS
+EEE-103,EE103,Programming for Problem Solving,D04,1,Theory,3,ES
+EEE-104,EE104,Basic Electrical Engineering,D04,1,Theory,3,ES
+EEE-105,EE105,English for Skill Enhancement,D04,1,Theory,2,HS
+EEE-106,EE106,Engineering Graphics,D04,1,Theory,3,ES
+EEE-107,EE107L,Applied Physics Lab,D04,1,Lab,1.5,BS
+EEE-108,EE108L,Programming for Problem Solving Lab,D04,1,Lab,1.5,ES
+EEE-201,EE201,Ordinary Differential Equations and Vector Calculus,D04,2,Theory,4,BS
+EEE-202,EE202,Engineering Chemistry,D04,2,Theory,4,BS
+EEE-203,EE203,Data Structures,D04,2,Theory,3,ES
+EEE-204,EE204,Basic Electronics Engineering,D04,2,Theory,3,ES
+EEE-205,EE205,Environmental Science,D04,2,Theory,2,HS
+EEE-206,EE206,Python Programming,D04,2,Theory,3,ES
+EEE-207,EE207L,Engineering Chemistry Lab,D04,2,Lab,1.5,BS
+EEE-208,EE208L,Data Structures Lab,D04,2,Lab,1.5,ES
+EEE-301,EE301,Electrical Circuit Analysis,D04,3,Theory,3,PC
+EEE-302,EE302,Electromagnetic Fields,D04,3,Theory,3,PC
+EEE-303,EE303,Electrical Machines - I,D04,3,Theory,3,PC
+EEE-304,EE304,Analog Electronics,D04,3,Theory,3,PC
+EEE-305,EE305,Numerical Methods and Complex Variables,D04,3,Theory,4,BS
+EEE-306,EE306,Power Systems - I,D04,3,Theory,3,PC
+EEE-307,EE307L,Electrical Machines - I Lab,D04,3,Lab,1.5,PC
+EEE-308,EE308L,Electrical Circuits Lab,D04,3,Lab,1.5,PC
+EEE-401,EE401,Electrical Machines - II,D04,4,Theory,3,PC
+EEE-402,EE402,Power Systems - II,D04,4,Theory,3,PC
+EEE-403,EE403,Control Systems,D04,4,Theory,3,PC
+EEE-404,EE404,Digital Electronics,D04,4,Theory,3,PC
+EEE-405,EE405,Measurements and Instrumentation,D04,4,Theory,3,PC
+EEE-406,EE406,Business Economics and Financial Analysis,D04,4,Theory,3,HS
+EEE-407,EE407L,Electrical Machines - II Lab,D04,4,Lab,1.5,PC
+EEE-408,EE408L,Control Systems Lab,D04,4,Lab,1.5,PC
+MECH-101,ME101,Matrices and Calculus,D05,1,Theory,4,BS
+MECH-102,ME102,Applied Physics,D05,1,Theory,4,BS
+MECH-103,ME103,Programming for Problem Solving,D05,1,Theory,3,ES
+MECH-104,ME104,Basic Electrical Engineering,D05,1,Theory,3,ES
+MECH-105,ME105,English for Skill Enhancement,D05,1,Theory,2,HS
+MECH-106,ME106,Engineering Graphics,D05,1,Theory,3,ES
+MECH-107,ME107L,Applied Physics Lab,D05,1,Lab,1.5,BS
+MECH-108,ME108L,Programming for Problem Solving Lab,D05,1,Lab,1.5,ES
+MECH-201,ME201,Ordinary Differential Equations and Vector Calculus,D05,2,Theory,4,BS
+MECH-202,ME202,Engineering Chemistry,D05,2,Theory,4,BS
+MECH-203,ME203,Data Structures,D05,2,Theory,3,ES
+MECH-204,ME204,Basic Electronics Engineering,D05,2,Theory,3,ES
+MECH-205,ME205,Environmental Science,D05,2,Theory,2,HS
+MECH-206,ME206,Python Programming,D05,2,Theory,3,ES
+MECH-207,ME207L,Engineering Chemistry Lab,D05,2,Lab,1.5,BS
+MECH-208,ME208L,Data Structures Lab,D05,2,Lab,1.5,ES
+MECH-301,ME301,Thermodynamics,D05,3,Theory,3,PC
+MECH-302,ME302,Mechanics of Solids,D05,3,Theory,3,PC
+MECH-303,ME303,Material Science and Metallurgy,D05,3,Theory,3,PC
+MECH-304,ME304,Production Technology,D05,3,Theory,3,PC
+MECH-305,ME305,"Probability, Statistics and Complex Variables",D05,3,Theory,4,BS
+MECH-306,ME306,Kinematics of Machinery,D05,3,Theory,3,PC
+MECH-307,ME307L,Production Technology Lab,D05,3,Lab,1.5,PC
+MECH-308,ME308L,Mechanics of Solids Lab,D05,3,Lab,1.5,PC
+MECH-401,ME401,Fluid Mechanics and Hydraulic Machines,D05,4,Theory,3,PC
+MECH-402,ME402,Dynamics of Machinery,D05,4,Theory,3,PC
+MECH-403,ME403,Applied Thermodynamics,D05,4,Theory,3,PC
+MECH-404,ME404,Machine Drawing,D05,4,Theory,3,PC
+MECH-405,ME405,Metrology and Machine Tools,D05,4,Theory,3,PC
+MECH-406,ME406,Business Economics and Financial Analysis,D05,4,Theory,3,HS
+MECH-407,ME407L,Fluid Mechanics and Hydraulic Machines Lab,D05,4,Lab,1.5,PC
+MECH-408,ME408L,Metrology Lab,D05,4,Lab,1.5,PC

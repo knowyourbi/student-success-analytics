@@ -1,0 +1,41 @@
+FacultyID,FacultyName,DepartmentID,Designation,Qualification,ExperienceYears,Gender
+F001,Dr. V. Chandra Sekhar,D01,Professor,Ph.D,27,M
+F002,Dr. R. Aruna,D01,Associate Professor,Ph.D,17,F
+F003,Dr. C. Mohan,D01,Associate Professor,Ph.D,14,M
+F004,Mrs. Y. Lavanya,D01,Assistant Professor,M.Tech,5,F
+F005,Mrs. Y. Padmaja,D01,Assistant Professor,M.Tech,3,F
+F006,Mr. N. Ravi Kumar,D01,Assistant Professor,M.Tech,8,M
+F007,Mrs. R. Swapna,D01,Assistant Professor,M.Tech,2,F
+F008,Mr. Y. Rajesh,D01,Assistant Professor,M.Tech,7,M
+F009,Dr. M. Radhika,D02,Professor,Ph.D,25,F
+F010,Dr. V. Vani,D02,Associate Professor,Ph.D,15,F
+F011,Dr. K. Chandra Sekhar,D02,Associate Professor,Ph.D,12,M
+F012,Mr. M. Ravi Kumar,D02,Assistant Professor,M.Tech,4,M
+F013,Mrs. L. Hima Bindu,D02,Assistant Professor,M.Tech,5,F
+F014,Mr. G. Suresh,D02,Assistant Professor,M.Tech,3,M
+F015,Dr. Y. Ravi Kumar,D02,Assistant Professor,Ph.D,9,M
+F016,Mrs. T. Vani,D02,Assistant Professor,M.Tech,8,F
+F017,Dr. T. Radhika,D03,Professor,Ph.D,21,F
+F018,Dr. C. Venkatesh,D03,Associate Professor,Ph.D,17,M
+F019,Dr. G. Sujatha,D03,Associate Professor,Ph.D,10,F
+F020,Dr. T. Hima Bindu,D03,Assistant Professor,Ph.D,2,F
+F021,Mr. M. Kishore,D03,Assistant Professor,M.Tech,5,M
+F022,Mr. V. Rajesh,D03,Assistant Professor,M.Tech,9,M
+F023,Mrs. M. Padmaja,D03,Assistant Professor,M.Tech,6,F
+F024,Mrs. K. Lavanya,D03,Assistant Professor,M.Tech,8,F
+F025,Dr. M. Naresh,D04,Professor,Ph.D,26,M
+F026,Dr. C. Rajesh,D04,Associate Professor,Ph.D,12,M
+F027,Dr. B. Venkatesh,D04,Associate Professor,Ph.D,11,M
+F028,Mr. N. Chandra Sekhar,D04,Assistant Professor,M.Tech,7,M
+F029,Dr. C. Ramesh,D04,Assistant Professor,Ph.D,4,M
+F030,Mrs. K. Swapna,D04,Assistant Professor,M.Tech,8,F
+F031,Mrs. N. Sunitha,D04,Assistant Professor,M.Tech,5,F
+F032,Mr. C. Mohan,D04,Assistant Professor,M.Tech,5,M
+F033,Dr. Y. Hima Bindu,D05,Professor,Ph.D,26,F
+F034,Dr. T. Jyothi,D05,Associate Professor,Ph.D,14,F
+F035,Dr. R. Sujatha,D05,Associate Professor,Ph.D,14,F
+F036,Mr. T. Suresh,D05,Assistant Professor,M.Tech,9,M
+F037,Mr. T. Murali,D05,Assistant Professor,M.Tech,2,M
+F038,Mrs. K. Sujatha,D05,Assistant Professor,M.Tech,4,F
+F039,Mr. V. Naresh,D05,Assistant Professor,M.Tech,5,M
+F040,Mr. V. Naresh,D05,Assistant Professor,M.Tech,2,M

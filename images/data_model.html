@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Data Model – Student Success Analytics</title>
+<style>
+  body { margin: 0; background: #f3f4f6; font: 12px "Segoe UI", system-ui, sans-serif; color: #1f2937; }
+  #wrap { position: relative; width: 1580px; height: 960px; }
+  h1 { position: absolute; left: 20px; top: 8px; margin: 0; font-size: 18px; }
+  h1 span { font-weight: 400; color: #6b7280; font-size: 12.5px; margin-left: 10px; }
+  svg { position: absolute; inset: 0; }
+  .tb { position: absolute; width: 230px; background: #fff; border: 1px solid #c7ccd4; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,.08); overflow: hidden; }
+  .tb .hd { padding: 6px 10px; font-weight: 700; font-size: 13px; color: #fff; display: flex; justify-content: space-between; }
+  .tb .hd small { font-weight: 400; opacity: .85; font-size: 10.5px; }
+  .fact .hd { background: #b4531a; } .dim .hd { background: #1f4e8c; } .dax .hd { background: #4b5563; } .meas .hd { background: #6b21a8; }
+  .tb ul { list-style: none; margin: 0; padding: 3px 0; }
+  .tb li { height: 19px; line-height: 19px; padding: 0 10px; white-space: nowrap; display: flex; gap: 6px; }
+  .tb li i { font-style: normal; width: 14px; text-align: center; color: #9ca3af; font-size: 11px; }
+  .tb li.pk { font-weight: 700; } .tb li.pk i { color: #d97706; } .tb li.fk i { color: #2563eb; } .tb li.calc { color: #6b21a8; } .tb li.calc i { color: #6b21a8; }
+  .legend { position: absolute; left: 20px; top: 905px; font-size: 11.5px; color: #4b5563; display: flex; gap: 18px; }
+  .legend b { color: #1f2937; }
+</style></head>
+<body><div id="wrap">
+<h1>Student Success Analytics – Data Model (Star Schema)<span>Power BI Model view · 10 tables · 14 relationships · all 1:* single-direction</span></h1>
+<svg id="lines" width="1580" height="960"></svg>
+<div class="legend"><span><b style="color:#d97706">⚿</b> Primary key</span><span><b style="color:#2563eb">⇄</b> Foreign key</span><span><b style="color:#6b21a8">fx</b> DAX calculated column</span>
+  <span><b>Orange</b> = Fact tables</span><span><b style="color:#1f4e8c">Blue</b> = Dimension tables</span><span>Not related on purpose: DimCourse[DepartmentID], DimCourse[SemesterID], DimFaculty[DepartmentID] (would create ambiguous filter paths)</span></div>
+</div>
+<script>
+const T = {
+  DimDepartment: { x: 20, y: 60, k: "dim", cols: ["*DepartmentID", "DeptCode", "DepartmentName", "HODName", "Block", "Intake", "EstablishedYear"] },
+  DimSemester: { x: 20, y: 690, k: "dim", cols: ["*SemesterID", "SemesterName", "YearOfStudy", "AcademicYear", "StartDate", "EndDate", "ExamStartDate", "ResultDate"] },
+  DimStudent: { x: 300, y: 130, k: "dim", cols: ["*StudentID", "StudentName", "Gender", "DateOfBirth", "+DepartmentID", "Section", "BatchYear", "AdmissionType", "EAPCETRank",
+    "IntermediatePct", "SSCGPA", "Category", "Residence", "HomeDistrict", "SchoolMedium", "ParentIncomeBand", "~Student CGPA", "~Student Attendance %", "~Student Backlogs", "~Student Submission %", "~Risk Score", "~Risk Category", "~CGPA Class",
+    "~Attendance Band", "~Intermediate Band"] },
+  FactAttendance: { x: 640, y: 50, k: "fact", cols: ["*AttendanceID", "+StudentID", "+CourseID", "+SemesterID", "+MonthStartDate", "ClassesConducted", "ClassesAttended"] },
+  FactMarks: { x: 640, y: 290, k: "fact", cols: ["*MarkID", "+StudentID", "+CourseID", "+FacultyID", "+SemesterID", "ResultDate", "InternalMarks", "ExternalMarks", "TotalMarks", "+Grade", "GradePoint", "Result"] },
+  FactAssignments: { x: 640, y: 620, k: "fact", cols: ["*AssignmentID", "+StudentID", "+CourseID", "+SemesterID", "AssignmentNo", "+DueDate", "SubmissionDate", "Status", "MaxScore", "Score"] },
+  DimCourse: { x: 990, y: 40, k: "dim", cols: ["*CourseID", "CourseCode", "CourseName", "DepartmentID", "SemesterID", "CourseType", "Credits", "Category"] },
+  DimFaculty: { x: 990, y: 290, k: "dim", cols: ["*FacultyID", "FacultyName", "DepartmentID", "Designation", "Qualification", "ExperienceYears", "Gender"] },
+  DimDate: { x: 990, y: 650, k: "dax", sub: "DAX table", cols: ["*Date", "Year", "MonthNo", "MonthName", "Month-Year", "YearMonth", "Quarter", "AcademicYear"] },
+  DimGrade: { x: 1310, y: 440, k: "dim", cols: ["*Grade", "GradePoint", "MinMarks", "MaxMarks", "SortOrder", "Remarks"] },
+  _Measures: { x: 1310, y: 40, k: "meas", sub: "measure table", cols: ["#Total Students", "#Avg Marks", "#Pass %", "#Backlog Count", "#Credits Registered", "#GPA", "#CGPA",
+    "#Avg CGPA", "#Attendance %", "#Students Below 75%", "#Submission %", "#On-Time %", "#High Risk Students", "#Dept Rank", "#Dept Avg GPA", "#… (30 measures)"] },
+};
+const wrap = document.getElementById("wrap");
+for (const [name, t] of Object.entries(T)) {
+  const d = document.createElement("div"); d.className = "tb " + t.k; d.style.left = t.x + "px"; d.style.top = t.y + "px";
+  d.innerHTML = `<div class="hd">${name}<small>${t.sub || (t.k === "fact" ? "fact" : "dimension")}</small></div><ul>` + t.cols.map(c => {
+    const m = c[0], n = c.replace(/^[*+~#]/, "");
+    return m === "*" ? `<li class="pk"><i>⚿</i>${n}</li>` : m === "+" ? `<li class="fk"><i>⇄</i>${n}</li>` : m === "~" ? `<li class="calc"><i>fx</i>${n}</li>`
+      : m === "#" ? `<li class="calc"><i>Σ</i>${n}</li>` : `<li><i></i>${n}</li>`; }).join("") + `</ul>`;
+  wrap.appendChild(d); t.h = d.offsetHeight;
+}
+// row centre y of a column inside a table
+const rowY = (t, col) => { const i = T[t].cols.findIndex(c => c.replace(/^[*+~#]/, "") === col); return T[t].y + 30 + 3 + i * 19 + 9.5; };
+const L = t => T[t].x, R = t => T[t].x + 230;
+// [one-side table, key, many-side table, fk, elbow x]
+const rels = [
+  ["DimDepartment", "DepartmentID", "DimStudent", "DepartmentID", 275, "L"],
+  ["DimStudent", "StudentID", "FactAttendance", "StudentID", 575, "L"],
+  ["DimStudent", "StudentID", "FactMarks", "StudentID", 590, "L"],
+  ["DimStudent", "StudentID", "FactAssignments", "StudentID", 575, "L"],
+  ["DimSemester", "SemesterID", "FactAttendance", "SemesterID", 615, "L"],
+  ["DimSemester", "SemesterID", "FactMarks", "SemesterID", 605, "L"],
+  ["DimSemester", "SemesterID", "FactAssignments", "SemesterID", 615, "L"],
+  ["DimCourse", "CourseID", "FactAttendance", "CourseID", 905, "R"],
+  ["DimCourse", "CourseID", "FactMarks", "CourseID", 920, "R"],
+  ["DimCourse", "CourseID", "FactAssignments", "CourseID", 935, "R"],
+  ["DimFaculty", "FacultyID", "FactMarks", "FacultyID", 950, "R"],
+  ["DimGrade", "Grade", "FactMarks", "Grade", 1280, "R"],
+  ["DimDate", "Date", "FactAttendance", "MonthStartDate", 965, "R"],
+  ["DimDate", "Date", "FactAssignments", "DueDate", 950, "R"],
+];
+const svg = document.getElementById("lines"), NS = "http://www.w3.org/2000/svg";
+function add(tag, a) { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); svg.appendChild(n); return n; }
+function lab(x, y, s) { const t = add("text", { x, y, "font-size": 13, "font-weight": 700, fill: "#374151", "text-anchor": "middle" }); t.textContent = s; }
+for (const [one, key, many, fk, mx, side] of rels) {
+  const y1 = rowY(one, key), y2 = rowY(many, fk);
+  let x1, x2;
+  if (side === "L") { x1 = R(one); x2 = L(many); } else { x1 = L(one); x2 = R(many); }
+  // DimDepartment -> DimStudent : one is left of many
+  add("path", { d: `M${x1},${y1} H${mx} V${y2} H${x2}`, fill: "none", stroke: "#6b7280", "stroke-width": 1.4 });
+  const dir1 = x1 < mx ? 1 : -1, dir2 = x2 < mx ? 1 : -1;
+  lab(x1 + dir1 * 9, y1 - 4, "1"); lab(x2 + dir2 * 9, y2 - 4, "*");
+  // single-direction arrow (filter flows one -> many) near the many end
+  const ax = x2 + dir2 * 22; add("path", { d: `M${ax - dir2 * 6},${y2 - 4} L${ax},${y2} L${ax - dir2 * 6},${y2 + 4}`, fill: "none", stroke: "#6b7280", "stroke-width": 1.4 });
+}
+</script>
+</body></html>

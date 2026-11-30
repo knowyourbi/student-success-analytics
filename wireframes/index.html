@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page 1 · Home – Student Success Analytics (Wireframe)</title><link rel="stylesheet" href="wf.css"></head>
+<body>
+<div class="wf-note"><span><b>Wireframe – Page 1 of 7:</b> Home / Navigation</span><span>Each tile = a Power BI <b>Button</b> with Action → <b>Page navigation</b></span></div>
+<div class="canvas"><nav class="nav"></nav>
+<main class="page">
+  <div class="hero"><h2>Student Success Analytics</h2>
+    <p>A data-driven view of academic performance · B.Tech Batch 2024 (5 departments) · Results from Semester I-I to II-II</p></div>
+  <div class="kpis" style="grid-template-columns:repeat(4,1fr)">
+    <div class="kpi"><div class="lab">Students <span class="tag">Card</span></div><div class="val" id="k1"></div><div class="sub">60 per department</div></div>
+    <div class="kpi"><div class="lab">Departments</div><div class="val">5</div><div class="sub">CSE · CSM · ECE · EEE · MECH</div></div>
+    <div class="kpi"><div class="lab">Courses offered</div><div class="val">160</div><div class="sub">8 per semester per department</div></div>
+    <div class="kpi"><div class="lab">Result records</div><div class="val">9,600</div><div class="sub">+ 38,400 attendance · 14,400 assignment rows</div></div>
+  </div>
+  <div class="tiles">
+    <a class="tile" href="p2_overview.html"><div class="n">PAGE 2</div><h4>▦ Executive Overview</h4><p>Headline KPIs, SGPA trend by semester and department, grade distribution and class awarded.</p></a>
+    <a class="tile" href="p3_department_course.html"><div class="n">PAGE 3</div><h4>▤ Department &amp; Course</h4><p>Department scorecard, SGPA heat-map, the hardest subjects and first-year subject comparison.</p></a>
+    <a class="tile" href="p4_attendance_engagement.html"><div class="n">PAGE 4</div><h4>◷ Attendance &amp; Engagement</h4><p>Monthly attendance vs the 75% rule, attendance–CGPA relationship and assignment discipline.</p></a>
+    <a class="tile" href="p5_at_risk.html"><div class="n">PAGE 5</div><h4>⚠ At-Risk Students</h4><p>Early-warning risk score, risk by department and the list of students who need mentoring.</p></a>
+    <a class="tile" href="p6_demographics.html"><div class="n">PAGE 6</div><h4>◑ Demographics &amp; Admission</h4><p>How background factors (Intermediate %, admission type, gender, residence, income) relate to CGPA.</p></a>
+    <a class="tile" href="p7_student360.html"><div class="n">PAGE 7</div><h4>☺ Student 360 (Drill-through)</h4><p>One student's complete profile: SGPA trend vs department, attendance, results and backlogs.</p></a>
+  </div>
+  <div class="rules" style="margin-top:auto">How to use: pick a page on the left or a tile above. Use slicers at the top of each page to filter. Right-click a student on the At-Risk page → <b>Drill through → Student 360</b>.</div>
+</main></div>
+<script src="data.js"></script><script src="wf.js"></script>
+<script>WF.nav(0); document.getElementById("k1").textContent = SSA.kpi.students;</script>
+</body></html>

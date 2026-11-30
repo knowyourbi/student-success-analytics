@@ -1,0 +1,9 @@
+Grade,GradePoint,MinMarks,MaxMarks,SortOrder,Remarks
+O,10,90,100,1,Outstanding
+A+,9,80,89,2,Excellent
+A,8,70,79,3,Very Good
+B+,7,60,69,4,Good
+B,6,50,59,5,Above Average
+C,5,40,49,6,Average
+F,0,0,39,7,Fail
+Ab,0,0,0,8,Absent

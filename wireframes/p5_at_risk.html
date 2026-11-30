@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page 5 · At-Risk Students – Student Success Analytics (Wireframe)</title><link rel="stylesheet" href="wf.css"></head>
+<body>
+<div class="wf-note"><span><b>Wireframe – Page 5 of 7:</b> At-Risk Students (Early Warning)</span><span>Right-click a row → <b>Drill through → Student 360</b></span></div>
+<div class="canvas"><nav class="nav"></nav>
+<main class="page">
+  <div class="head"><h1>At-Risk Students – Early Warning<span>Risk score = CGPA, attendance, backlogs and assignment behaviour combined</span></h1>
+    <div class="slicers"><div class="slicer">Department<b>All</b></div><div class="slicer">Risk Category<b>High, Medium</b></div><div class="slicer">Section<b>All</b></div></div></div>
+  <div class="kpis" id="kpis" style="grid-template-columns:repeat(4,1fr)"></div>
+  <div class="grid" style="grid-template-columns:1fr 1.55fr;grid-template-rows:1fr 1fr">
+    <div class="vis"><h3>Risk category by department <span class="tag">Stacked bar</span></h3><div class="body" id="v1"></div></div>
+    <div class="vis" style="grid-row:span 2"><h3>Students needing attention (top 15 by risk score) <span class="tag">Table + icons + drill-through</span></h3><div class="body" id="v2"></div></div>
+    <div class="vis"><h3>How the risk score is calculated <span class="tag">Text box</span></h3>
+      <ul class="rules">
+        <li><b>+35</b> CGPA below 6.0</li><li><b>+30</b> overall attendance below 75%</li>
+        <li><b>+25</b> 3 or more backlogs (failed / absent subjects)</li><li><b>+10</b> assignment submission below 70%</li>
+        <li>Category: <span class="badge High">High</span> score ≥ 70 · <span class="badge Medium">Medium</span> 30–69 · <span class="badge Low">Low</span> &lt; 30</li>
+        <li>Action: High → weekly mentor meeting + parent call; Medium → remedial classes.</li></ul></div>
+  </div>
+</main></div>
+<script src="data.js"></script><script src="wf.js"></script>
+<script>
+WF.nav(4); const k = SSA.kpi, F = WF.fmt, low = k.students - k.highRisk - k.mediumRisk;
+const cards = [["High risk", k.highRisk, "score ≥ 70", "high"], ["Medium risk", k.mediumRisk, "score 30–69", "med"], ["Low risk", low, "score < 30", "low"],
+  ["% students at risk", F.pct(100 * (k.highRisk + k.mediumRisk) / k.students), "High + Medium", ""]];
+document.getElementById("kpis").innerHTML = cards.map(c => `<div class="kpi ${c[3]}"><div class="lab">${c[0]}</div><div class="val">${c[1]}</div><div class="sub">${c[2]}</div></div>`).join("");
+WF.stack(document.getElementById("v1"), SSA.dept.map(d => d.code), [
+  { name: "High", values: SSA.dept.map(d => d.highRisk), color: WF.COL.high }, { name: "Medium", values: SSA.dept.map(d => d.mediumRisk), color: WF.COL.med },
+  { name: "Low", values: SSA.dept.map(d => d.lowRisk), color: WF.COL.low }]);
+WF.table(document.getElementById("v2"), [
+  { h: "Roll No", f: r => `<b>${r.id}</b>` }, { h: "Name", k: "name" }, { h: "Dept", k: "dept" },
+  { h: "CGPA", num: 1, f: r => `<span class="${r.cgpa < 6 ? "fail" : ""}">${F.gpa(r.cgpa)}</span>` },
+  { h: "Attend. %", num: 1, f: r => `<span class="${r.att < 75 ? "fail" : ""}">${F.pct(r.att)}</span>` },
+  { h: "Backlogs", num: 1, f: r => `<span class="${r.backlogs >= 3 ? "fail" : ""}">${r.backlogs}</span>` },
+  { h: "Submit %", num: 1, f: r => F.pct(r.sub) }, { h: "Score", num: 1, k: "risk" }, { h: "Risk", f: r => `<span class="badge ${r.cat}">${r.cat}</span>` }], SSA.riskList);
+</script>
+</body></html>

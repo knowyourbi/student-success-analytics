@@ -1,0 +1,6 @@
+DepartmentID,DeptCode,DepartmentName,HODName,Block,Intake,EstablishedYear
+D01,CSE,Computer Science and Engineering,Dr. K. Srinivasa Rao,A Block,60,2001
+D02,CSM,CSE (Artificial Intelligence and Machine Learning),Dr. P. Madhavi Latha,A Block,60,2020
+D03,ECE,Electronics and Communication Engineering,Dr. V. Ramana Murthy,B Block,60,2001
+D04,EEE,Electrical and Electronics Engineering,Dr. G. Sudhakar Reddy,C Block,60,2003
+D05,MECH,Mechanical Engineering,Dr. S. Venkateswarlu,D Block,60,2003

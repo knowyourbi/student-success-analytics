@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page 2 · Executive Overview – Student Success Analytics (Wireframe)</title><link rel="stylesheet" href="wf.css"></head>
+<body>
+<div class="wf-note"><span><b>Wireframe – Page 2 of 7:</b> Executive Overview</span><span>Blue chips = Power BI visual to use · hover any chart for its tooltip</span></div>
+<div class="canvas"><nav class="nav"></nav>
+<main class="page">
+  <div class="head"><h1>Executive Overview<span>Dynamic title: “Academic Performance – All Departments” · Results up to II-II</span></h1>
+    <div class="slicers"><div class="slicer">Department<b>All</b></div><div class="slicer">Semester<b>All</b></div><div class="slicer">Section<b>All</b></div><div class="slicer">Gender<b>All</b></div></div></div>
+  <div class="kpis" id="kpis" style="grid-template-columns:repeat(6,1fr)"></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr">
+    <div class="vis" style="grid-column:span 2"><h3>SGPA trend by semester and department <span class="tag">Line chart</span></h3><div class="body" id="v1"></div></div>
+    <div class="vis"><h3>Pass % by department <span class="tag">Clustered column</span></h3><div class="body" id="v2"></div></div>
+    <div class="vis" style="grid-column:span 2"><h3>Grade distribution (all subjects, all semesters) <span class="tag">Clustered column</span></h3><div class="body" id="v3"></div></div>
+    <div class="vis"><h3>Indicative class (by CGPA) <span class="tag">Clustered bar</span></h3><div class="body" id="v4"></div></div>
+  </div>
+</main></div>
+<script src="data.js"></script><script src="wf.js"></script>
+<script>
+WF.nav(1);
+const k = SSA.kpi, F = WF.fmt;
+const cards = [["Total Students", k.students, "Batch 2024", ""], ["Average CGPA", k.avgCgpa.toFixed(2), "out of 10", ""],
+  ["Pass %", F.pct(k.passPct), "of subject attempts", ""], ["Backlogs", k.backlogs.toLocaleString(), F.pct(k.allClearPct) + " students all-clear", ""],
+  ["Attendance %", F.pct(k.attPct), k.below75 + " students below 75%", ""], ["High-Risk Students", k.highRisk, k.mediumRisk + " more at Medium risk", "high"]];
+document.getElementById("kpis").innerHTML = cards.map(c => `<div class="kpi ${c[3]}"><div class="lab">${c[0]}</div><div class="val">${c[1]}</div><div class="sub">${c[2]}</div></div>`).join("");
+WF.line(document.getElementById("v1"), SSA.semNames, Object.entries(SSA.deptGpaBySem).map(([d, v]) => ({ name: d, values: v, color: WF.DEPT_COLOR[d] })),
+  { min: 6, max: 8, fmt: F.gpa, axisFmt: v => v.toFixed(1) });
+WF.columns(document.getElementById("v2"), SSA.dept.map(d => d.code), SSA.dept.map(d => d.passPct),
+  { min: 80, max: 100, fmt: F.pct, axisFmt: v => v + "%", name: "Pass %", extra: i => `Backlogs: ${SSA.dept[i].backlogs}` });
+WF.columns(document.getElementById("v3"), SSA.grades.map(g => g[0]), SSA.grades.map(g => g[1]),
+  { fmt: F.int, name: "Subject results", colors: SSA.grades.map(g => g[0] === "F" || g[0] === "Ab" ? WF.COL.high : WF.COL.s1) });
+WF.bars(document.getElementById("v4"), SSA.classAwarded.map(c => c[0]), SSA.classAwarded.map(c => c[1]), { lw: 160, name: "Students" });
+</script>
+</body></html>

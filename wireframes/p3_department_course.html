@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page 3 · Department &amp; Course – Student Success Analytics (Wireframe)</title><link rel="stylesheet" href="wf.css"></head>
+<body>
+<div class="wf-note"><span><b>Wireframe – Page 3 of 7:</b> Department &amp; Course Performance</span><span>Matrix uses conditional formatting (background colour scale) · table uses data bars</span></div>
+<div class="canvas"><nav class="nav"></nav>
+<main class="page">
+  <div class="head"><h1>Department &amp; Course Performance<span>Which departments and subjects need academic intervention?</span></h1>
+    <div class="slicers"><div class="slicer">Department<b>All</b></div><div class="slicer">Semester<b>All</b></div><div class="slicer">Course Type<b>All</b></div></div></div>
+  <div class="grid" style="grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr">
+    <div class="vis"><h3>Department scorecard <span class="tag">Table</span></h3><div class="body" id="v1"></div></div>
+    <div class="vis"><h3>Average SGPA – department × semester <span class="tag">Matrix + colour scale</span></h3><div class="body" id="v2"></div></div>
+    <div class="vis"><h3>10 hardest theory subjects (lowest pass %) <span class="tag">Table + Top N filter</span></h3><div class="body" id="v3"></div></div>
+    <div class="vis"><h3>First-year common subjects – pass % <span class="tag">Clustered bar</span></h3><div class="body" id="v4"></div>
+      <div class="legend" style="justify-content:space-between"><span>Theory pass %: <b id="tp"></b></span><span>Lab pass %: <b id="lp"></b></span><span class="tag">2 × Card</span></div></div>
+  </div>
+</main></div>
+<script src="data.js"></script><script src="wf.js"></script>
+<script>
+WF.nav(2); const F = WF.fmt;
+WF.table(document.getElementById("v1"), [
+  { h: "Dept", k: "code", f: r => `<b>${r.code}</b>` }, { h: "Students", k: "students", num: 1 }, { h: "Avg CGPA", num: 1, f: r => F.gpa(r.avgCgpa) },
+  { h: "Pass %", num: 1, f: r => F.pct(r.passPct) }, { h: "Attendance %", num: 1, f: r => F.pct(r.attPct) },
+  { h: "All-clear %", num: 1, f: r => F.pct(r.allClearPct) }, { h: "Backlogs", k: "backlogs", num: 1 }, { h: "High risk", num: 1, f: r => `<span class="badge High">${r.highRisk}</span>` }], SSA.dept);
+const sems = SSA.semNames, vals = Object.values(SSA.deptGpaBySem).flat(), lo = Math.min(...vals), hi = Math.max(...vals);
+WF.table(document.getElementById("v2"), [{ h: "Department", f: r => `<b>${r[0]}</b>` }].concat(sems.map((s, i) => ({ h: s, num: 1,
+  f: r => F.gpa(r[1][i]), style: r => `background:${WF.heat(r[1][i], lo, hi)};color:${(r[1][i] - lo) / (hi - lo) > .55 ? "#fff" : "#191919"};font-weight:600` }))),
+  Object.entries(SSA.deptGpaBySem));
+WF.table(document.getElementById("v3"), [
+  { h: "Course", f: r => r.name }, { h: "Dept", k: "dept" }, { h: "Sem", k: "sem" }, { h: "Faculty", k: "faculty" },
+  { h: "Pass %", num: 1, f: r => `<div class="databar" style="--w:${Math.round((r.passPct - 70) * 3.3)}%"><span>${F.pct(r.passPct)}</span></div>` },
+  { h: "Avg marks", num: 1, f: r => r.avg }, { h: "Fails", num: 1, f: r => `<span class="fail">${r.fails}</span>` }], SSA.hardestCourses);
+WF.bars(document.getElementById("v4"), SSA.commonSubjects.map(c => c[0]), SSA.commonSubjects.map(c => c[1]), { lw: 250, min: 80, max: 100, fmt: F.pct, name: "Pass % (avg of 5 depts)" });
+document.getElementById("tp").textContent = F.pct(SSA.typePass.Theory); document.getElementById("lp").textContent = F.pct(SSA.typePass.Lab);
+</script>
+</body></html>

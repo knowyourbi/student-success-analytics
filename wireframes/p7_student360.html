@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page 7 · Student 360 – Student Success Analytics (Wireframe)</title><link rel="stylesheet" href="wf.css"></head>
+<body>
+<div class="wf-note"><span><b>Wireframe – Page 7 of 7:</b> Student 360 (Drill-through page, field: DimStudent[StudentID])</span><span>Back button is added automatically when drill-through is configured</span></div>
+<div class="canvas"><nav class="nav"></nav>
+<main class="page">
+  <div class="head"><a class="back" href="p5_at_risk.html">← Back</a><h1 id="title"><span></span></h1><span id="badge"></span></div>
+  <div class="grid" style="grid-template-columns:0.85fr 1.15fr 1fr;grid-template-rows:auto 1fr 1fr">
+    <div class="vis" style="grid-row:span 1"><h3>Profile <span class="tag">Multi-row card</span></h3><dl class="profile" id="prof"></dl></div>
+    <div class="kpis" id="kpis" style="grid-column:span 2;grid-template-columns:repeat(5,1fr)"></div>
+    <div class="vis" style="grid-column:span 2"><h3>SGPA by semester vs department average <span class="tag">Line chart (2 measures)</span></h3><div class="body" id="v1"></div></div>
+    <div class="vis"><h3>Attendance % by semester <span class="tag">Column + constant line</span></h3><div class="body" id="v2"></div></div>
+    <div class="vis" style="grid-column:span 2"><h3>Semester II-II results <span class="tag">Table (Semester filter on visual)</span></h3><div class="body" id="v3"></div></div>
+    <div class="vis"><h3>Backlog subjects <span class="tag">Table</span></h3><div class="body" id="v4"></div></div>
+  </div>
+</main></div>
+<script src="data.js"></script><script src="wf.js"></script>
+<script>
+WF.nav(6); const s = SSA.student360, F = WF.fmt;
+document.getElementById("title").innerHTML = `${s.name} <span>${s.id} · ${s.dept} – Section ${s.section} · Batch 2024</span>`;
+document.getElementById("badge").innerHTML = `<span class="badge ${s.cat}" style="font-size:13px;padding:4px 12px">${s.cat} risk · score ${s.risk}</span>`;
+document.getElementById("prof").innerHTML = [["Gender", s.gender], ["Admission", s.admission], ["Intermediate %", s.inter], ["Residence", s.residence], ["District", s.district]]
+  .map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
+const cards = [["CGPA", F.gpa(s.cgpa), s.cgpa < 6 ? "below 6.0" : "", s.cgpa < 6 ? "high" : ""], ["Rank in dept", s.rank + " / 60", "by CGPA", ""],
+  ["Attendance %", F.pct(s.att), "overall", s.att < 75 ? "high" : ""], ["Backlogs", s.backlogs, "failed / absent", s.backlogs >= 3 ? "high" : (s.backlogs ? "med" : "")],
+  ["Submission %", F.pct(s.sub), "assignments", s.sub < 70 ? "high" : ""]];
+document.getElementById("kpis").innerHTML = cards.map(c => `<div class="kpi ${c[3]}"><div class="lab">${c[0]}</div><div class="val">${c[1]}</div><div class="sub">${c[2]}</div></div>`).join("");
+WF.line(document.getElementById("v1"), SSA.semNames, [{ name: "Student SGPA", values: s.sgpa, color: WF.COL.s1 }, { name: s.dept + " avg", values: s.deptSgpa, color: "#8a919b", dash: "5 4" }],
+  { min: 4, max: 10, fmt: F.gpa, pointLabels: false, endLabels: true });
+WF.columns(document.getElementById("v2"), SSA.semNames, s.semAtt, { min: 50, max: 100, fmt: F.pct, axisFmt: v => v + "%", name: "Attendance", ref: 75, refLabel: "75%",
+  colors: s.semAtt.map(v => v < 75 ? WF.COL.high : WF.COL.s1) });
+WF.table(document.getElementById("v3"), [{ h: "Course", k: "course" }, { h: "Type", k: "type" }, { h: "Credits", num: 1, k: "cr" }, { h: "Marks /100", num: 1, k: "total" },
+  { h: "Grade", f: r => `<b>${r.grade}</b>` }, { h: "Result", f: r => `<span class="${r.result === "Pass" ? "pass" : "fail"}">${r.result}</span>` }], s.sem4);
+WF.table(document.getElementById("v4"), [{ h: "Course", k: "course" }, { h: "Sem", k: "sem" }, { h: "Marks", num: 1, k: "total" }, { h: "Grade", f: r => `<span class="fail">${r.grade}</span>` }],
+  s.failed.length ? s.failed : [{ course: "No backlogs 🎉", sem: "", total: "", grade: "" }]);
+</script>
+</body></html>

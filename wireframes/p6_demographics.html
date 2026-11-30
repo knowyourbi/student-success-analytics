@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page 6 · Demographics &amp; Admission – Student Success Analytics (Wireframe)</title><link rel="stylesheet" href="wf.css"></head>
+<body>
+<div class="wf-note"><span><b>Wireframe – Page 6 of 7:</b> Demographics &amp; Admission Insights</span><span>All charts show <b>Avg CGPA</b>; tooltips add the student count</span></div>
+<div class="canvas"><nav class="nav"></nav>
+<main class="page">
+  <div class="head"><h1>Demographics &amp; Admission Insights<span>Does a student's background predict performance – and where should support go?</span></h1>
+    <div class="slicers"><div class="slicer">Department<b>All</b></div><div class="slicer">Category<b>All</b></div><div class="slicer">District<b>All</b></div></div></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr">
+    <div class="vis"><h3>Avg CGPA by Intermediate (12th) % band <span class="tag">Column</span></h3><div class="body" id="v1"></div></div>
+    <div class="vis"><h3>Avg CGPA by admission type <span class="tag">Clustered bar</span></h3><div class="body" id="v2"></div></div>
+    <div class="vis"><h3>Avg CGPA by parent income band <span class="tag">Column</span></h3><div class="body" id="v3"></div></div>
+    <div class="vis"><h3>Avg CGPA by gender, residence &amp; school medium <span class="tag">Clustered bar</span></h3><div class="body" id="v4"></div></div>
+    <div class="vis"><h3>Students by category <span class="tag">Clustered column</span></h3><div class="body" id="v5"></div></div>
+    <div class="vis"><h3>Insight <span class="tag">Smart narrative / Text box</span></h3><div class="body rules" id="v6"></div></div>
+  </div>
+</main></div>
+<script src="data.js"></script><script src="wf.js"></script>
+<script>
+WF.nav(5); const F = WF.fmt, ex = arr => i => `Students: ${arr[i][1]}`;
+WF.columns(document.getElementById("v1"), SSA.byInter.map(b => b[0] + "%"), SSA.byInter.map(b => b[2]), { max: 10, fmt: F.gpa, name: "Avg CGPA", extra: ex(SSA.byInter) });
+WF.bars(document.getElementById("v2"), SSA.byAdmission.map(b => b[0]), SSA.byAdmission.map(b => b[2]), { lw: 120, max: 10, fmt: F.gpa, name: "Avg CGPA", extra: ex(SSA.byAdmission) });
+WF.columns(document.getElementById("v3"), SSA.byIncome.map(b => b[0]), SSA.byIncome.map(b => b[2]), { max: 10, fmt: F.gpa, name: "Avg CGPA", extra: ex(SSA.byIncome) });
+const g3 = SSA.byGender.concat(SSA.byResidence, SSA.byMedium.map(m => [m[0] + " medium", m[1], m[2]]));
+WF.bars(document.getElementById("v4"), g3.map(b => b[0]), g3.map(b => b[2]), { lw: 110, max: 10, fmt: F.gpa, name: "Avg CGPA", extra: ex(g3) });
+WF.columns(document.getElementById("v5"), SSA.byCategory.map(b => b[0]), SSA.byCategory.map(b => b[1]), { fmt: F.int, name: "Students", extra: i => `Avg CGPA: ${F.gpa(SSA.byCategory[i][2])}` });
+const hiBand = SSA.byInter.at(-1), bot = SSA.byInter[0], adm = SSA.byAdmission;
+document.getElementById("v6").innerHTML = `<ul>
+ <li>Students with ≥ 90% in Intermediate average <b>${F.gpa(hiBand[2])}</b> CGPA vs <b>${F.gpa(bot[2])}</b> for &lt; 70% – entry marks are the strongest background signal.</li>
+ <li>Convenor (EAPCET) admits average <b>${F.gpa(adm[0][2])}</b>; Management quota <b>${F.gpa(adm[1][2])}</b>.</li>
+ <li>Hostel students: <b>${F.gpa(SSA.byResidence[0][2])}</b> vs day scholars <b>${F.gpa(SSA.byResidence[1][2])}</b> – ${Math.abs(SSA.byResidence[0][2] - SSA.byResidence[1][2]) < 0.2 ? "almost no gap, so residence alone is not a useful predictor" : "a visible gap worth investigating"}.</li>
+ <li>Use these patterns for <b>support</b> (bridge courses, mentoring), never to label students.</li></ul>`;
+</script>
+</body></html>

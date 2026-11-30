@@ -1,0 +1,301 @@
+StudentID,StudentName,Gender,DateOfBirth,DepartmentID,Section,BatchYear,AdmissionType,EAPCETRank,IntermediatePct,SSCGPA,Category,Residence,HomeDistrict,SchoolMedium,ParentIncomeBand
+24QR1A0501,Bhavana Kumar,Female,2005-07-18,D01,A,2024,Management,,76.8,7.1,BC-E,Day Scholar,Warangal,English,Above 10 L
+24QR1A0502,Srikanth Pinnamaneni,Male,2006-07-14,D01,A,2024,Management,,74.7,7.0,BC-D,Day Scholar,Rangareddy,Telugu,2.5 L - 5 L
+24QR1A0503,Bhavana Mekala,Female,2006-02-11,D01,A,2024,Convenor (EAPCET),6008,92.7,8.7,OC,Day Scholar,Rangareddy,English,Below 2.5 L
+24QR1A0504,Teja Chilukuri,Male,2006-02-07,D01,A,2024,Convenor (EAPCET),2641,94.9,8.8,BC-E,Day Scholar,Visakhapatnam,English,2.5 L - 5 L
+24QR1A0505,Sravani Thota,Female,2005-07-17,D01,A,2024,Management,,76.1,7.0,BC-A,Day Scholar,Siddipet,English,5 L - 10 L
+24QR1A0506,Aditya Varma,Male,2005-10-10,D01,A,2024,Convenor (EAPCET),4385,97.3,9.0,BC-A,Hostel,Rangareddy,English,5 L - 10 L
+24QR1A0507,Uday Boddu,Male,2006-11-22,D01,A,2024,Convenor (EAPCET),3913,93.5,8.3,BC-D,Day Scholar,Khammam,English,5 L - 10 L
+24QR1A0508,Ravi Teja Rao,Male,2006-06-07,D01,A,2024,Convenor (EAPCET),8876,91.7,8.6,OC,Day Scholar,Rangareddy,English,2.5 L - 5 L
+24QR1A0509,Vamshi Varma,Male,2005-10-30,D01,A,2024,Convenor (EAPCET),7226,91.7,8.1,SC,Hostel,Siddipet,Telugu,Below 2.5 L
+24QR1A0510,Anil Sharma,Male,2006-11-17,D01,A,2024,Convenor (EAPCET),10089,85.1,7.2,EWS,Day Scholar,Adilabad,English,2.5 L - 5 L
+24QR1A0511,Rahul Vemula,Male,2005-10-12,D01,A,2024,Convenor (EAPCET),7834,85.9,7.1,SC,Day Scholar,Hyderabad,English,Above 10 L
+24QR1A0512,Manikanta Kumar,Male,2005-10-07,D01,A,2024,Convenor (EAPCET),9472,85.8,7.4,OC,Day Scholar,Mahabubnagar,English,Above 10 L
+24QR1A0513,Sravani Vemula,Female,2006-11-25,D01,A,2024,Management,,65.0,7.0,OC,Hostel,Hyderabad,English,Above 10 L
+24QR1A0514,Vishal Gadde,Male,2006-11-17,D01,A,2024,Management,,75.8,7.0,SC,Day Scholar,Medchal-Malkajgiri,English,5 L - 10 L
+24QR1A0515,Vishal Raju,Male,2005-08-23,D01,A,2024,Management,,82.5,7.5,BC-D,Hostel,Hyderabad,English,Below 2.5 L
+24QR1A0516,Srikanth Gadde,Male,2005-09-03,D01,A,2024,Convenor (EAPCET),15364,80.7,7.3,BC-B,Hostel,Medchal-Malkajgiri,English,Below 2.5 L
+24QR1A0517,Imran Shaik,Male,2006-02-15,D01,A,2024,Convenor (EAPCET),7201,90.4,8.9,BC-E,Day Scholar,Medchal-Malkajgiri,English,5 L - 10 L
+24QR1A0518,Rohit Shetty,Male,2006-11-02,D01,A,2024,Convenor (EAPCET),4826,91.4,8.7,BC-B,Hostel,Nizamabad,English,Below 2.5 L
+24QR1A0519,Uday Pothula,Male,2006-02-13,D01,A,2024,Convenor (EAPCET),7761,78.9,7.4,SC,Hostel,Krishna,English,5 L - 10 L
+24QR1A0520,Hemanth Chowdary,Male,2007-01-17,D01,A,2024,Convenor (EAPCET),16474,83.7,7.2,EWS,Day Scholar,Guntur,English,5 L - 10 L
+24QR1A0521,Swathi Patel,Female,2006-09-06,D01,A,2024,Convenor (EAPCET),18038,79.7,7.0,BC-A,Hostel,Krishna,English,Below 2.5 L
+24QR1A0522,Shreya Bandi,Female,2006-01-24,D01,A,2024,Convenor (EAPCET),13070,79.6,7.5,OC,Day Scholar,Hyderabad,English,2.5 L - 5 L
+24QR1A0523,Lokesh Kondapalli,Male,2005-09-03,D01,A,2024,Convenor (EAPCET),6153,88.4,7.7,BC-B,Day Scholar,Nalgonda,English,Below 2.5 L
+24QR1A0524,Nikhil Raju,Male,2005-07-01,D01,A,2024,Convenor (EAPCET),900,97.1,9.0,EWS,Day Scholar,Mahabubnagar,English,Above 10 L
+24QR1A0525,Uday Kumar,Male,2005-07-14,D01,A,2024,Management,,82.4,8.2,BC-B,Day Scholar,Khammam,English,2.5 L - 5 L
+24QR1A0526,Ishitha Chilukuri,Female,2006-01-30,D01,A,2024,Management,,77.3,7.0,BC-B,Day Scholar,Rangareddy,English,Below 2.5 L
+24QR1A0527,Ramya Sharma,Female,2007-02-08,D01,A,2024,Management,,79.1,7.0,OC,Hostel,Khammam,English,Above 10 L
+24QR1A0528,Keerthi Gadde,Female,2006-02-07,D01,A,2024,Management,,80.4,7.5,OC,Day Scholar,Sangareddy,English,Above 10 L
+24QR1A0529,Bhavya Mekala,Female,2007-01-12,D01,A,2024,Convenor (EAPCET),8481,84.1,7.3,OC,Day Scholar,Siddipet,Telugu,Below 2.5 L
+24QR1A0530,Sindhu Gupta,Female,2005-12-18,D01,A,2024,Convenor (EAPCET),16044,77.1,7.6,ST,Hostel,Karimnagar,English,Above 10 L
+24QR1A0531,Akhil Shaik,Male,2006-08-20,D01,B,2024,Management,,91.9,8.4,OC,Hostel,Sangareddy,English,Above 10 L
+24QR1A0532,Manoj Reddy,Male,2005-10-09,D01,B,2024,Convenor (EAPCET),14506,79.3,8.0,BC-B,Day Scholar,Hyderabad,English,5 L - 10 L
+24QR1A0533,Keerthi Naidu,Female,2005-08-11,D01,B,2024,Convenor (EAPCET),5524,91.7,9.8,OC,Hostel,Medchal-Malkajgiri,English,5 L - 10 L
+24QR1A0534,Anusha Vemula,Female,2006-10-19,D01,B,2024,Convenor (EAPCET),9051,76.3,7.0,BC-B,Day Scholar,Sangareddy,English,2.5 L - 5 L
+24QR1A0535,Sana Patel,Female,2006-07-23,D01,B,2024,Convenor (EAPCET),7589,85.5,7.6,OC,Day Scholar,Hyderabad,Telugu,2.5 L - 5 L
+24QR1A0536,Vamshi Mallela,Male,2006-12-04,D01,B,2024,Convenor (EAPCET),9389,92.1,8.0,EWS,Day Scholar,Karimnagar,English,Below 2.5 L
+24QR1A0537,Akhil Chilukuri,Male,2005-06-22,D01,B,2024,Convenor (EAPCET),7495,82.5,7.7,OC,Hostel,Medchal-Malkajgiri,English,2.5 L - 5 L
+24QR1A0538,Keerthi Shaik,Female,2006-01-06,D01,B,2024,Convenor (EAPCET),15970,68.0,7.0,SC,Day Scholar,Krishna,English,Above 10 L
+24QR1A0539,Shreya Vemula,Female,2005-10-04,D01,B,2024,Convenor (EAPCET),9128,82.1,7.8,BC-B,Day Scholar,Krishna,English,2.5 L - 5 L
+24QR1A0540,Swathi Yadav,Female,2005-06-26,D01,B,2024,Convenor (EAPCET),11202,82.6,7.5,OC,Day Scholar,Hyderabad,English,2.5 L - 5 L
+24QR1A0541,Joel Shetty,Male,2005-07-15,D01,B,2024,Convenor (EAPCET),14280,80.9,7.0,OC,Day Scholar,Mahabubnagar,English,Below 2.5 L
+24QR1A0542,Anusha Kondapalli,Female,2005-09-14,D01,B,2024,Convenor (EAPCET),12784,77.8,7.0,SC,Day Scholar,Hyderabad,English,5 L - 10 L
+24QR1A0543,Varun Gupta,Male,2005-06-16,D01,B,2024,Convenor (EAPCET),8628,87.7,8.2,SC,Hostel,Medchal-Malkajgiri,English,2.5 L - 5 L
+24QR1A0544,Sindhu Vemula,Female,2006-04-18,D01,B,2024,Convenor (EAPCET),13316,78.3,7.0,BC-B,Day Scholar,Visakhapatnam,English,2.5 L - 5 L
+24QR1A0545,Sumanth Patel,Male,2006-12-07,D01,B,2024,Convenor (EAPCET),15916,69.7,7.0,EWS,Hostel,Sangareddy,English,Below 2.5 L
+24QR1A0546,Vaishnavi Thota,Female,2006-05-28,D01,B,2024,Convenor (EAPCET),8211,89.6,8.0,SC,Day Scholar,Medchal-Malkajgiri,English,5 L - 10 L
+24QR1A0547,Siddharth Mallela,Male,2006-06-11,D01,B,2024,Convenor (EAPCET),4459,85.3,7.9,OC,Hostel,Nizamabad,English,Below 2.5 L
+24QR1A0548,Dinesh Yadav,Male,2006-02-25,D01,B,2024,Convenor (EAPCET),10108,87.8,8.7,BC-A,Hostel,Medchal-Malkajgiri,English,2.5 L - 5 L
+24QR1A0549,Sravani Rao,Female,2007-02-05,D01,B,2024,Convenor (EAPCET),2673,82.6,7.0,ST,Hostel,Hyderabad,English,2.5 L - 5 L
+24QR1A0550,Srikanth Mekala,Male,2006-09-07,D01,B,2024,Convenor (EAPCET),12917,80.2,7.3,OC,Hostel,Medchal-Malkajgiri,English,Below 2.5 L
+24QR1A0551,Grace Reddy,Female,2006-01-21,D01,B,2024,Convenor (EAPCET),8243,83.4,8.2,OC,Day Scholar,Medchal-Malkajgiri,English,2.5 L - 5 L
+24QR1A0552,Mahesh Patel,Male,2005-08-30,D01,B,2024,Convenor (EAPCET),9948,91.8,9.0,BC-D,Day Scholar,Hyderabad,English,Below 2.5 L
+24QR1A0553,Keerthi Varma,Female,2006-04-28,D01,B,2024,Convenor (EAPCET),10721,80.5,7.6,BC-E,Hostel,Khammam,English,5 L - 10 L
+24QR1A0554,Manikanta Mekala,Male,2006-11-18,D01,B,2024,Management,,73.8,7.0,BC-B,Day Scholar,Nalgonda,English,2.5 L - 5 L
+24QR1A0555,Abhinav Shaik,Male,2007-02-21,D01,B,2024,Convenor (EAPCET),2795,93.3,8.7,SC,Day Scholar,Adilabad,English,2.5 L - 5 L
+24QR1A0556,Joel Bandi,Male,2006-09-27,D01,B,2024,Convenor (EAPCET),2510,95.8,8.4,OC,Day Scholar,Hyderabad,Telugu,Above 10 L
+24QR1A0557,Teja Mekala,Male,2006-07-20,D01,B,2024,Convenor (EAPCET),4217,90.2,7.8,SC,Day Scholar,Rangareddy,Telugu,Above 10 L
+24QR1A0558,Mahesh Varma,Male,2005-09-29,D01,B,2024,Convenor (EAPCET),5477,99.1,8.8,OC,Day Scholar,Nizamabad,English,Below 2.5 L
+24QR1A0559,Varshini Shaik,Female,2007-02-25,D01,B,2024,Management,,74.5,7.0,BC-B,Day Scholar,Medchal-Malkajgiri,English,5 L - 10 L
+24QR1A0560,Vamshi Thota,Male,2006-03-05,D01,B,2024,Management,,71.1,7.0,OC,Day Scholar,Khammam,English,Above 10 L
+24QR1A6601,Sravani Thota,Female,2005-12-25,D02,A,2024,Management,,83.3,7.2,OC,Hostel,Khammam,Telugu,2.5 L - 5 L
+24QR1A6602,Shreya Rao,Female,2006-12-27,D02,A,2024,Management,,80.2,7.0,OC,Day Scholar,Siddipet,English,Below 2.5 L
+24QR1A6603,Srikanth Kumar,Male,2006-06-11,D02,A,2024,Convenor (EAPCET),8260,91.5,7.8,SC,Hostel,Warangal,English,Below 2.5 L
+24QR1A6604,Harika Sirikonda,Female,2006-12-12,D02,A,2024,Convenor (EAPCET),13520,83.3,7.2,BC-D,Day Scholar,Warangal,English,Above 10 L
+24QR1A6605,Anil Rao,Male,2006-11-02,D02,A,2024,Convenor (EAPCET),9959,86.9,7.7,OC,Hostel,Siddipet,English,Above 10 L
+24QR1A6606,Aditya Sharma,Male,2006-01-20,D02,A,2024,Convenor (EAPCET),11591,87.4,8.1,BC-D,Day Scholar,Nizamabad,English,Above 10 L
+24QR1A6607,Siddharth Sharma,Male,2006-01-30,D02,A,2024,Convenor (EAPCET),900,96.3,9.6,BC-B,Day Scholar,Medchal-Malkajgiri,English,Below 2.5 L
+24QR1A6608,Rithvik Pinnamaneni,Male,2005-09-20,D02,A,2024,Management,,75.5,7.0,BC-B,Day Scholar,Mahabubnagar,English,2.5 L - 5 L
+24QR1A6609,Tejaswini Shaik,Female,2005-12-22,D02,A,2024,Convenor (EAPCET),13081,91.1,8.3,BC-A,Day Scholar,Karimnagar,English,Below 2.5 L
+24QR1A6610,Keerthi Sirikonda,Female,2006-04-12,D02,A,2024,Convenor (EAPCET),17766,83.7,7.5,OC,Day Scholar,Nalgonda,English,2.5 L - 5 L
+24QR1A6611,Hasini Sharma,Female,2007-02-15,D02,A,2024,Management,,84.8,8.5,OC,Day Scholar,Warangal,English,2.5 L - 5 L
+24QR1A6612,Nikhil Shaik,Male,2006-08-20,D02,A,2024,Convenor (EAPCET),6884,94.8,9.0,SC,Hostel,Hyderabad,English,2.5 L - 5 L
+24QR1A6613,Ramya Rao,Female,2007-01-08,D02,A,2024,Management,,69.2,7.0,OC,Hostel,Sangareddy,Telugu,Above 10 L
+24QR1A6614,Ravi Teja Boddu,Male,2006-03-22,D02,A,2024,Management,,89.2,8.4,BC-E,Hostel,Khammam,English,2.5 L - 5 L
+24QR1A6615,Hasini Sharma,Female,2006-08-25,D02,A,2024,Convenor (EAPCET),1589,93.9,8.6,OC,Day Scholar,Medchal-Malkajgiri,English,Below 2.5 L
+24QR1A6616,Lokesh Katta,Male,2007-01-02,D02,A,2024,Convenor (EAPCET),21055,70.6,7.0,BC-B,Hostel,Rangareddy,English,5 L - 10 L
+24QR1A6617,Sandeep Raju,Male,2005-09-21,D02,A,2024,Convenor (EAPCET),16600,71.0,7.0,OC,Day Scholar,Guntur,English,Below 2.5 L
+24QR1A6618,Arjun Chowdary,Male,2006-04-25,D02,A,2024,Management,,67.0,7.0,BC-B,Hostel,Medchal-Malkajgiri,English,5 L - 10 L
+24QR1A6619,Gopi Katta,Male,2006-07-04,D02,A,2024,Convenor (EAPCET),14153,83.1,8.6,OC,Hostel,Sangareddy,English,5 L - 10 L
+24QR1A6620,Priya Shetty,Female,2005-09-24,D02,A,2024,Convenor (EAPCET),6361,92.9,8.9,OC,Day Scholar,Sangareddy,English,Above 10 L
+24QR1A6621,Sravani Yadav,Female,2006-12-31,D02,A,2024,Convenor (EAPCET),22720,78.0,7.0,OC,Day Scholar,Rangareddy,English,5 L - 10 L
+24QR1A6622,Naveen Pothula,Male,2006-12-16,D02,A,2024,Convenor (EAPCET),17671,82.4,7.1,OC,Day Scholar,Warangal,English,2.5 L - 5 L
+24QR1A6623,Tarun Chowdary,Male,2005-08-27,D02,A,2024,Management,,75.3,7.0,SC,Day Scholar,Warangal,English,2.5 L - 5 L
+24QR1A6624,Vaishnavi Goud,Female,2005-12-19,D02,A,2024,Convenor (EAPCET),24927,70.6,7.0,OC,Day Scholar,Karimnagar,English,2.5 L - 5 L
+24QR1A6625,Pooja Boddu,Female,2006-08-11,D02,A,2024,Convenor (EAPCET),7911,89.1,7.5,OC,Day Scholar,Rangareddy,English,Above 10 L
+24QR1A6626,Supriya Sirikonda,Female,2006-06-01,D02,A,2024,Convenor (EAPCET),13609,83.4,7.0,OC,Hostel,Visakhapatnam,English,Above 10 L
+24QR1A6627,Manasa Pothula,Female,2005-09-05,D02,A,2024,Convenor (EAPCET),27572,74.0,7.0,SC,Day Scholar,Sangareddy,English,Below 2.5 L
+24QR1A6628,Rakesh Mekala,Male,2006-12-13,D02,A,2024,Convenor (EAPCET),25082,65.1,7.0,OC,Hostel,Visakhapatnam,English,Above 10 L
+24QR1A6629,Karthik Sharma,Male,2006-07-24,D02,A,2024,Convenor (EAPCET),18759,78.1,8.1,BC-A,Day Scholar,Visakhapatnam,Telugu,Below 2.5 L
+24QR1A6630,Supriya Shetty,Female,2005-07-01,D02,A,2024,Management,,81.7,7.1,SC,Day Scholar,Karimnagar,English,2.5 L - 5 L
+24QR1A6631,Navya Katta,Female,2006-10-27,D02,B,2024,Convenor (EAPCET),12735,85.7,7.0,EWS,Hostel,Warangal,English,2.5 L - 5 L
+24QR1A6632,Pooja Kumar,Female,2006-08-14,D02,B,2024,Convenor (EAPCET),9653,84.4,7.2,BC-D,Hostel,Khammam,English,2.5 L - 5 L
+24QR1A6633,Sindhu Goud,Female,2006-03-03,D02,B,2024,Convenor (EAPCET),15027,82.0,7.0,OC,Day Scholar,Sangareddy,English,2.5 L - 5 L
+24QR1A6634,Vishal Kondapalli,Male,2006-06-09,D02,B,2024,Convenor (EAPCET),11700,86.3,8.2,BC-B,Day Scholar,Karimnagar,English,Above 10 L
+24QR1A6635,Anusha Pothula,Female,2006-01-07,D02,B,2024,Convenor (EAPCET),3348,93.0,9.1,BC-D,Day Scholar,Karimnagar,English,2.5 L - 5 L
+24QR1A6636,Varun Boddu,Male,2007-02-06,D02,B,2024,Convenor (EAPCET),14085,82.4,7.0,OC,Day Scholar,Rangareddy,English,Below 2.5 L
+24QR1A6637,Aditya Varma,Male,2005-11-09,D02,B,2024,Management,,75.0,7.0,OC,Hostel,Sangareddy,English,Below 2.5 L
+24QR1A6638,Bharath Kondapalli,Male,2006-07-30,D02,B,2024,Convenor (EAPCET),18522,78.9,7.0,BC-B,Day Scholar,Nalgonda,English,Below 2.5 L
+24QR1A6639,Teja Ponnala,Male,2006-06-13,D02,B,2024,Management,,73.6,7.0,BC-B,Hostel,Nalgonda,English,Below 2.5 L
+24QR1A6640,Sravani Patel,Female,2005-12-19,D02,B,2024,Convenor (EAPCET),22624,80.8,7.6,ST,Day Scholar,Nizamabad,English,2.5 L - 5 L
+24QR1A6641,Sindhu Yadav,Female,2005-07-20,D02,B,2024,Convenor (EAPCET),22521,68.9,7.0,OC,Day Scholar,Medchal-Malkajgiri,English,5 L - 10 L
+24QR1A6642,Charan Chowdary,Male,2006-08-15,D02,B,2024,Convenor (EAPCET),8938,85.8,7.3,OC,Day Scholar,Adilabad,English,Below 2.5 L
+24QR1A6643,Varun Pinnamaneni,Male,2006-03-31,D02,B,2024,Management,,73.7,7.0,EWS,Day Scholar,Rangareddy,English,5 L - 10 L
+24QR1A6644,Teja Rao,Male,2005-12-28,D02,B,2024,Convenor (EAPCET),16041,80.5,7.0,ST,Hostel,Warangal,Telugu,Below 2.5 L
+24QR1A6645,Sandeep Mekala,Male,2006-09-17,D02,B,2024,Convenor (EAPCET),900,99.2,9.8,OC,Day Scholar,Warangal,English,Above 10 L
+24QR1A6646,Hemanth Chilukuri,Male,2006-12-20,D02,B,2024,Convenor (EAPCET),18781,75.9,7.0,BC-D,Hostel,Medchal-Malkajgiri,English,Below 2.5 L
+24QR1A6647,Faizan Sirikonda,Male,2005-07-04,D02,B,2024,Convenor (EAPCET),18931,78.4,7.6,ST,Day Scholar,Mahabubnagar,Telugu,5 L - 10 L
+24QR1A6648,Hasini Mallela,Female,2006-06-08,D02,B,2024,Management,,79.3,7.5,OC,Day Scholar,Nalgonda,English,5 L - 10 L
+24QR1A6649,Hemanth Thota,Male,2007-01-16,D02,B,2024,Convenor (EAPCET),12068,87.9,8.6,BC-B,Day Scholar,Karimnagar,English,Below 2.5 L
+24QR1A6650,Rakesh Ponnala,Male,2006-09-06,D02,B,2024,Convenor (EAPCET),9129,96.0,9.3,EWS,Day Scholar,Krishna,English,Above 10 L
+24QR1A6651,Rahul Jakkula,Male,2006-12-30,D02,B,2024,Management,,84.3,7.8,OC,Day Scholar,Warangal,English,Below 2.5 L
+24QR1A6652,Varshini Sharma,Female,2006-04-13,D02,B,2024,Convenor (EAPCET),4266,91.4,7.9,SC,Hostel,Hyderabad,English,Above 10 L
+24QR1A6653,Bhavya Kumar,Female,2005-11-03,D02,B,2024,Convenor (EAPCET),7913,88.6,8.7,BC-E,Day Scholar,Adilabad,Telugu,2.5 L - 5 L
+24QR1A6654,Bhavya Patel,Female,2005-08-23,D02,B,2024,Management,,95.0,8.6,BC-D,Day Scholar,Warangal,English,2.5 L - 5 L
+24QR1A6655,Tejaswini Chowdary,Female,2005-07-28,D02,B,2024,Convenor (EAPCET),13368,82.6,7.7,ST,Hostel,Guntur,English,Below 2.5 L
+24QR1A6656,Sindhu Patel,Female,2006-07-07,D02,B,2024,Management,,79.9,7.5,OC,Day Scholar,Medchal-Malkajgiri,English,Below 2.5 L
+24QR1A6657,Keerthi Mallela,Female,2006-05-13,D02,B,2024,Convenor (EAPCET),11264,83.6,7.5,OC,Day Scholar,Nalgonda,English,2.5 L - 5 L
+24QR1A6658,Harsha Mekala,Male,2005-08-15,D02,B,2024,Convenor (EAPCET),16107,82.7,7.7,SC,Day Scholar,Rangareddy,English,2.5 L - 5 L
+24QR1A6659,Sravani Bandi,Female,2005-08-12,D02,B,2024,Convenor (EAPCET),18681,74.4,7.0,BC-E,Day Scholar,Siddipet,English,Below 2.5 L
+24QR1A6660,Karthik Thota,Male,2005-11-08,D02,B,2024,Management,,80.6,7.9,OC,Day Scholar,Medchal-Malkajgiri,English,Above 10 L
+24QR1A0401,Anusha Gadde,Female,2005-07-11,D03,A,2024,Convenor (EAPCET),16032,94.4,9.4,EWS,Day Scholar,Rangareddy,English,Below 2.5 L
+24QR1A0402,Pranay Goud,Male,2007-01-09,D03,A,2024,Convenor (EAPCET),22368,79.9,7.0,BC-B,Day Scholar,Karimnagar,Telugu,Above 10 L
+24QR1A0403,Varshini Chowdary,Female,2007-02-03,D03,A,2024,Convenor (EAPCET),31765,74.3,7.0,BC-A,Day Scholar,Medchal-Malkajgiri,English,5 L - 10 L
+24QR1A0404,Bharath Thota,Male,2006-07-29,D03,A,2024,Management,,82.0,7.7,OC,Day Scholar,Hyderabad,Telugu,2.5 L - 5 L
+24QR1A0405,Harsha Pothula,Male,2005-07-03,D03,A,2024,Convenor (EAPCET),18352,88.3,8.4,OC,Day Scholar,Rangareddy,English,Above 10 L
+24QR1A0406,Shreya Thota,Female,2005-10-08,D03,A,2024,Convenor (EAPCET),39093,78.8,7.0,SC,Hostel,Rangareddy,English,2.5 L - 5 L
+24QR1A0407,Praneeth Rao,Male,2005-10-21,D03,A,2024,Management,,89.2,8.1,ST,Day Scholar,Guntur,English,2.5 L - 5 L
+24QR1A0408,Bhavana Chowdary,Female,2006-11-18,D03,A,2024,Convenor (EAPCET),5321,92.5,7.4,EWS,Hostel,Rangareddy,English,Below 2.5 L
+24QR1A0409,Lakshmi Pinnamaneni,Female,2006-07-30,D03,A,2024,Convenor (EAPCET),23416,85.1,7.5,OC,Day Scholar,Hyderabad,English,2.5 L - 5 L
+24QR1A0410,Rahul Rao,Male,2007-01-28,D03,A,2024,Convenor (EAPCET),21329,83.5,7.5,SC,Hostel,Nizamabad,English,2.5 L - 5 L
+24QR1A0411,Dinesh Kondapalli,Male,2006-08-12,D03,A,2024,Convenor (EAPCET),19578,84.1,7.8,SC,Day Scholar,Rangareddy,English,Above 10 L
+24QR1A0412,Sumanth Gupta,Male,2006-10-13,D03,A,2024,Convenor (EAPCET),900,96.2,8.8,ST,Day Scholar,Rangareddy,English,Above 10 L
+24QR1A0413,Manoj Patel,Male,2005-09-02,D03,A,2024,Convenor (EAPCET),14972,81.0,8.0,BC-D,Day Scholar,Hyderabad,English,2.5 L - 5 L
+24QR1A0414,Bhavya Varma,Female,2005-08-05,D03,A,2024,Convenor (EAPCET),10146,92.8,9.1,SC,Day Scholar,Sangareddy,English,5 L - 10 L
+24QR1A0415,Mounika Thota,Female,2005-10-21,D03,A,2024,Convenor (EAPCET),22909,83.6,8.0,OC,Hostel,Siddipet,English,5 L - 10 L
+24QR1A0416,Kavya Chowdary,Female,2007-01-12,D03,A,2024,Management,,71.4,7.0,SC,Hostel,Warangal,English,5 L - 10 L
+24QR1A0417,Manikanta Vemula,Male,2006-09-01,D03,A,2024,Management,,64.7,7.0,OC,Day Scholar,Siddipet,English,Below 2.5 L
+24QR1A0418,Siddharth Shaik,Male,2005-12-29,D03,A,2024,Convenor (EAPCET),5099,95.1,8.4,OC,Day Scholar,Medchal-Malkajgiri,English,Above 10 L
+24QR1A0419,Vishal Shaik,Male,2006-10-16,D03,A,2024,Management,,74.5,7.0,OC,Day Scholar,Medchal-Malkajgiri,English,Above 10 L
+24QR1A0420,Jaswanth Kondapalli,Male,2006-05-12,D03,A,2024,Convenor (EAPCET),22594,86.9,7.0,EWS,Hostel,Nalgonda,English,Below 2.5 L
+24QR1A0421,Meghana Sirikonda,Female,2006-01-25,D03,A,2024,Management,,80.9,7.9,BC-B,Day Scholar,Hyderabad,English,2.5 L - 5 L
+24QR1A0422,Rohit Thota,Male,2005-12-23,D03,A,2024,Convenor (EAPCET),17272,92.7,8.4,BC-B,Hostel,Rangareddy,English,Above 10 L
+24QR1A0423,Nikhil Gadde,Male,2007-02-23,D03,A,2024,Convenor (EAPCET),17083,87.4,8.2,EWS,Day Scholar,Rangareddy,English,2.5 L - 5 L
+24QR1A0424,Rohit Yadav,Male,2006-05-30,D03,A,2024,Convenor (EAPCET),4683,92.0,9.1,OC,Day Scholar,Karimnagar,English,Above 10 L
+24QR1A0425,Varshini Chowdary,Female,2007-01-06,D03,A,2024,Convenor (EAPCET),28753,81.0,7.0,EWS,Hostel,Nalgonda,English,2.5 L - 5 L
+24QR1A0426,Manikanta Chowdary,Male,2006-07-04,D03,A,2024,Management,,85.7,7.9,OC,Day Scholar,Khammam,English,2.5 L - 5 L
+24QR1A0427,Anil Anumula,Male,2005-08-11,D03,A,2024,Management,,78.5,7.6,OC,Hostel,Khammam,English,2.5 L - 5 L
+24QR1A0428,Bharath Varma,Male,2006-12-27,D03,A,2024,Convenor (EAPCET),32141,80.3,8.0,BC-B,Hostel,Visakhapatnam,English,2.5 L - 5 L
+24QR1A0429,Lakshmi Katta,Female,2007-02-02,D03,A,2024,Convenor (EAPCET),31911,87.0,8.0,BC-A,Day Scholar,Karimnagar,English,Below 2.5 L
+24QR1A0430,Harika Vemula,Female,2006-04-27,D03,A,2024,Management,,75.9,7.0,SC,Hostel,Mahabubnagar,English,Below 2.5 L
+24QR1A0431,Rohit Sirikonda,Male,2005-06-19,D03,B,2024,Management,,77.6,7.2,BC-B,Hostel,Hyderabad,Telugu,2.5 L - 5 L
+24QR1A0432,Anil Varma,Male,2005-07-26,D03,B,2024,Convenor (EAPCET),25344,87.5,8.0,BC-A,Day Scholar,Medchal-Malkajgiri,English,5 L - 10 L
+24QR1A0433,Gopi Katta,Male,2006-03-24,D03,B,2024,Convenor (EAPCET),13503,99.2,8.7,OC,Day Scholar,Medchal-Malkajgiri,Telugu,Below 2.5 L
+24QR1A0434,Manikanta Mekala,Male,2005-09-29,D03,B,2024,Convenor (EAPCET),8290,87.5,7.9,BC-A,Day Scholar,Khammam,English,2.5 L - 5 L
+24QR1A0435,Ravi Teja Sirikonda,Male,2006-06-29,D03,B,2024,Management,,69.6,7.0,OC,Day Scholar,Nalgonda,English,5 L - 10 L
+24QR1A0436,Faizan Kumar,Male,2006-07-26,D03,B,2024,Management,,79.5,7.7,BC-E,Day Scholar,Hyderabad,English,5 L - 10 L
+24QR1A0437,Akshaya Pothula,Female,2006-04-18,D03,B,2024,Convenor (EAPCET),14403,92.9,8.9,OC,Day Scholar,Hyderabad,English,5 L - 10 L
+24QR1A0438,Dinesh Boddu,Male,2006-12-07,D03,B,2024,Management,,82.5,7.1,EWS,Day Scholar,Medchal-Malkajgiri,English,Above 10 L
+24QR1A0439,Bharath Jakkula,Male,2006-05-19,D03,B,2024,Convenor (EAPCET),25838,78.7,7.5,SC,Day Scholar,Medchal-Malkajgiri,Telugu,Below 2.5 L
+24QR1A0440,Sumanth Gupta,Male,2006-10-20,D03,B,2024,Management,,85.4,8.5,BC-E,Day Scholar,Hyderabad,English,2.5 L - 5 L
+24QR1A0441,Manoj Kumar,Male,2006-11-19,D03,B,2024,Convenor (EAPCET),14716,92.6,8.2,OC,Hostel,Siddipet,English,5 L - 10 L
+24QR1A0442,Anusha Anumula,Female,2006-11-27,D03,B,2024,Convenor (EAPCET),13054,90.6,8.7,BC-A,Day Scholar,Krishna,English,Below 2.5 L
+24QR1A0443,Imran Bandi,Male,2005-07-21,D03,B,2024,Convenor (EAPCET),31289,82.6,7.9,ST,Hostel,Medchal-Malkajgiri,English,Below 2.5 L
+24QR1A0444,Dinesh Bandi,Male,2005-12-29,D03,B,2024,Management,,71.6,7.2,BC-E,Day Scholar,Hyderabad,English,Below 2.5 L
+24QR1A0445,Rohit Jakkula,Male,2006-04-14,D03,B,2024,Convenor (EAPCET),23308,85.0,7.6,OC,Day Scholar,Nalgonda,Telugu,5 L - 10 L
+24QR1A0446,Arjun Jakkula,Male,2006-02-27,D03,B,2024,Convenor (EAPCET),23345,78.8,7.0,SC,Day Scholar,Medchal-Malkajgiri,English,Below 2.5 L
+24QR1A0447,Pranay Vemula,Male,2007-01-10,D03,B,2024,Management,,93.9,9.2,OC,Hostel,Medchal-Malkajgiri,English,Below 2.5 L
+24QR1A0448,Manikanta Katta,Male,2006-12-28,D03,B,2024,Management,,80.8,7.8,OC,Day Scholar,Hyderabad,English,5 L - 10 L
+24QR1A0449,Rithvik Chowdary,Male,2006-08-25,D03,B,2024,Convenor (EAPCET),38894,78.0,7.0,BC-A,Day Scholar,Krishna,Telugu,Below 2.5 L
+24QR1A0450,Rohit Mallela,Male,2006-02-16,D03,B,2024,Convenor (EAPCET),25629,80.0,7.0,BC-D,Hostel,Medchal-Malkajgiri,English,2.5 L - 5 L
+24QR1A0451,Dinesh Pothula,Male,2006-02-18,D03,B,2024,Convenor (EAPCET),30930,77.3,7.0,OC,Day Scholar,Mahabubnagar,English,5 L - 10 L
+24QR1A0452,Varshini Pothula,Female,2005-10-06,D03,B,2024,Management,,77.4,7.1,ST,Hostel,Hyderabad,English,2.5 L - 5 L
+24QR1A0453,Sandeep Shaik,Male,2006-01-01,D03,B,2024,Convenor (EAPCET),13915,88.3,7.8,BC-A,Day Scholar,Warangal,English,2.5 L - 5 L
+24QR1A0454,Priya Patel,Female,2006-12-21,D03,B,2024,Convenor (EAPCET),19214,90.6,7.8,OC,Day Scholar,Medchal-Malkajgiri,English,2.5 L - 5 L
+24QR1A0455,Ajay Pinnamaneni,Male,2006-07-15,D03,B,2024,Convenor (EAPCET),25890,89.3,8.5,OC,Day Scholar,Rangareddy,English,5 L - 10 L
+24QR1A0456,Divya Mekala,Female,2005-10-02,D03,B,2024,Management,,85.9,8.1,OC,Hostel,Mahabubnagar,English,5 L - 10 L
+24QR1A0457,Akshaya Goud,Female,2006-05-12,D03,B,2024,Convenor (EAPCET),6503,99.2,9.8,OC,Hostel,Warangal,English,2.5 L - 5 L
+24QR1A0458,Rithvik Mekala,Male,2005-12-02,D03,B,2024,Convenor (EAPCET),31691,75.1,7.0,BC-B,Day Scholar,Guntur,English,5 L - 10 L
+24QR1A0459,Sana Mallela,Female,2006-02-03,D03,B,2024,Convenor (EAPCET),22308,86.0,7.6,EWS,Day Scholar,Rangareddy,Telugu,Below 2.5 L
+24QR1A0460,Joel Chilukuri,Male,2006-01-16,D03,B,2024,Management,,83.9,8.7,OC,Day Scholar,Visakhapatnam,English,2.5 L - 5 L
+24QR1A0201,Nikhil Katta,Male,2006-04-24,D04,A,2024,Convenor (EAPCET),31690,90.4,8.4,BC-E,Day Scholar,Rangareddy,English,2.5 L - 5 L
+24QR1A0202,Manikanta Reddy,Male,2006-01-06,D04,A,2024,Convenor (EAPCET),57057,76.6,7.0,OC,Day Scholar,Hyderabad,English,Below 2.5 L
+24QR1A0203,Sahithi Pinnamaneni,Female,2006-03-19,D04,A,2024,Convenor (EAPCET),45925,79.3,7.5,EWS,Day Scholar,Hyderabad,English,2.5 L - 5 L
+24QR1A0204,Mahesh Pothula,Male,2006-11-11,D04,A,2024,Convenor (EAPCET),32742,83.5,8.0,BC-D,Hostel,Warangal,English,5 L - 10 L
+24QR1A0205,Varshini Chilukuri,Female,2005-11-14,D04,A,2024,Convenor (EAPCET),21548,96.9,8.9,OC,Hostel,Guntur,Telugu,Below 2.5 L
+24QR1A0206,Bharath Boddu,Male,2007-01-23,D04,A,2024,Convenor (EAPCET),42259,91.3,8.8,BC-E,Hostel,Warangal,English,2.5 L - 5 L
+24QR1A0207,Praneeth Patel,Male,2006-12-23,D04,A,2024,Convenor (EAPCET),42423,82.1,7.9,SC,Hostel,Rangareddy,English,2.5 L - 5 L
+24QR1A0208,Rahul Shetty,Male,2005-11-27,D04,A,2024,Convenor (EAPCET),32536,80.8,7.0,BC-A,Day Scholar,Guntur,Telugu,2.5 L - 5 L
+24QR1A0209,Varun Pinnamaneni,Male,2005-10-15,D04,A,2024,Convenor (EAPCET),38267,86.4,7.3,SC,Day Scholar,Karimnagar,English,Below 2.5 L
+24QR1A0210,Siddharth Boddu,Male,2005-08-04,D04,A,2024,Convenor (EAPCET),29461,93.3,8.6,OC,Day Scholar,Rangareddy,English,2.5 L - 5 L
+24QR1A0211,Rithvik Chilukuri,Male,2006-10-13,D04,A,2024,Management,,99.2,9.6,SC,Hostel,Sangareddy,English,2.5 L - 5 L
+24QR1A0212,Srikanth Chilukuri,Male,2005-08-29,D04,A,2024,Management,,80.2,7.0,BC-B,Day Scholar,Hyderabad,English,Below 2.5 L
+24QR1A0213,Ishitha Rao,Female,2006-08-25,D04,A,2024,Convenor (EAPCET),29911,86.3,7.2,SC,Day Scholar,Sangareddy,English,2.5 L - 5 L
+24QR1A0214,Sumanth Shaik,Male,2006-05-16,D04,A,2024,Convenor (EAPCET),52959,76.1,7.0,OC,Hostel,Medchal-Malkajgiri,English,2.5 L - 5 L
+24QR1A0215,Tarun Pinnamaneni,Male,2006-04-05,D04,A,2024,Convenor (EAPCET),26413,94.9,8.6,SC,Day Scholar,Nalgonda,English,5 L - 10 L
+24QR1A0216,Bhavya Boddu,Female,2006-03-02,D04,A,2024,Management,,73.5,7.0,OC,Hostel,Guntur,English,5 L - 10 L
+24QR1A0217,Arjun Chowdary,Male,2007-01-06,D04,A,2024,Convenor (EAPCET),25049,89.2,8.3,BC-A,Day Scholar,Khammam,English,2.5 L - 5 L
+24QR1A0218,Joel Sharma,Male,2006-02-06,D04,A,2024,Convenor (EAPCET),7364,97.6,9.0,BC-D,Day Scholar,Hyderabad,English,2.5 L - 5 L
+24QR1A0219,Sumanth Sharma,Male,2005-08-20,D04,A,2024,Convenor (EAPCET),39117,86.6,7.6,BC-D,Hostel,Medchal-Malkajgiri,English,2.5 L - 5 L
+24QR1A0220,Faizan Raju,Male,2006-11-07,D04,A,2024,Convenor (EAPCET),50259,86.3,7.4,OC,Day Scholar,Karimnagar,English,5 L - 10 L
+24QR1A0221,Praneeth Boddu,Male,2005-09-30,D04,A,2024,Convenor (EAPCET),25844,87.7,7.5,BC-B,Day Scholar,Rangareddy,English,2.5 L - 5 L
+24QR1A0222,Bhavya Patel,Female,2006-06-12,D04,A,2024,Convenor (EAPCET),33333,89.7,8.5,OC,Day Scholar,Hyderabad,English,Below 2.5 L
+24QR1A0223,Jaswanth Bandi,Male,2005-09-13,D04,A,2024,Management,,80.3,7.1,OC,Day Scholar,Khammam,English,5 L - 10 L
+24QR1A0224,Keerthi Vemula,Female,2006-05-12,D04,A,2024,Management,,85.9,8.2,SC,Day Scholar,Hyderabad,English,Below 2.5 L
+24QR1A0225,Nikhil Gupta,Male,2006-05-25,D04,A,2024,Convenor (EAPCET),42704,81.9,7.0,OC,Hostel,Hyderabad,English,Below 2.5 L
+24QR1A0226,Sneha Thota,Female,2007-01-11,D04,A,2024,Convenor (EAPCET),32467,92.5,8.3,BC-D,Day Scholar,Hyderabad,English,Above 10 L
+24QR1A0227,Anil Reddy,Male,2006-10-10,D04,A,2024,Management,,82.1,8.1,OC,Day Scholar,Hyderabad,English,2.5 L - 5 L
+24QR1A0228,Pranathi Boddu,Female,2005-11-17,D04,A,2024,Convenor (EAPCET),29791,96.9,8.0,SC,Hostel,Warangal,English,2.5 L - 5 L
+24QR1A0229,Sathvik Raju,Male,2005-08-26,D04,A,2024,Management,,76.1,7.1,BC-D,Day Scholar,Rangareddy,English,Above 10 L
+24QR1A0230,Akshaya Kumar,Female,2005-10-15,D04,A,2024,Convenor (EAPCET),44800,91.0,7.4,BC-B,Hostel,Nalgonda,English,2.5 L - 5 L
+24QR1A0231,Sana Raju,Female,2006-06-27,D04,B,2024,Convenor (EAPCET),43539,83.7,8.9,SC,Day Scholar,Warangal,English,5 L - 10 L
+24QR1A0232,Hemanth Patel,Male,2006-07-28,D04,B,2024,Convenor (EAPCET),41877,84.1,7.8,BC-B,Day Scholar,Medchal-Malkajgiri,English,5 L - 10 L
+24QR1A0233,Sneha Mekala,Female,2006-02-25,D04,B,2024,Convenor (EAPCET),38367,78.5,7.0,EWS,Hostel,Medchal-Malkajgiri,English,Below 2.5 L
+24QR1A0234,Sandeep Gupta,Male,2005-08-03,D04,B,2024,Convenor (EAPCET),19545,98.3,9.6,BC-E,Hostel,Hyderabad,English,2.5 L - 5 L
+24QR1A0235,Keerthi Thota,Female,2006-10-12,D04,B,2024,Management,,80.2,7.0,ST,Hostel,Sangareddy,English,Below 2.5 L
+24QR1A0236,Tarun Pothula,Male,2005-11-27,D04,B,2024,Management,,82.7,7.2,BC-D,Day Scholar,Khammam,English,2.5 L - 5 L
+24QR1A0237,Bharath Mallela,Male,2006-12-29,D04,B,2024,Convenor (EAPCET),21725,96.3,8.7,OC,Day Scholar,Visakhapatnam,English,Below 2.5 L
+24QR1A0238,Mahesh Shaik,Male,2006-10-21,D04,B,2024,Management,,68.6,7.0,OC,Day Scholar,Rangareddy,English,5 L - 10 L
+24QR1A0239,Vaishnavi Shetty,Female,2006-03-06,D04,B,2024,Convenor (EAPCET),22921,99.2,10.0,BC-B,Hostel,Mahabubnagar,English,5 L - 10 L
+24QR1A0240,Nandini Kondapalli,Female,2005-07-05,D04,B,2024,Convenor (EAPCET),44436,83.2,7.2,BC-D,Day Scholar,Medchal-Malkajgiri,English,2.5 L - 5 L
+24QR1A0241,Supriya Sharma,Female,2006-12-12,D04,B,2024,Convenor (EAPCET),50673,83.3,7.3,ST,Hostel,Nizamabad,English,5 L - 10 L
+24QR1A0242,Faizan Kumar,Male,2006-11-22,D04,B,2024,Convenor (EAPCET),36670,85.9,8.1,OC,Day Scholar,Hyderabad,English,Above 10 L
+24QR1A0243,Nandini Vemula,Female,2006-09-24,D04,B,2024,Convenor (EAPCET),25979,88.8,7.9,SC,Hostel,Hyderabad,English,Below 2.5 L
+24QR1A0244,Rohit Vemula,Male,2005-11-30,D04,B,2024,Convenor (EAPCET),44101,77.7,7.0,ST,Day Scholar,Hyderabad,English,Above 10 L
+24QR1A0245,Akhil Chowdary,Male,2005-11-02,D04,B,2024,Convenor (EAPCET),28821,92.4,8.5,BC-D,Day Scholar,Warangal,English,5 L - 10 L
+24QR1A0246,Vaishnavi Mekala,Female,2006-12-27,D04,B,2024,Management,,77.9,7.6,OC,Hostel,Medchal-Malkajgiri,English,Above 10 L
+24QR1A0247,Ajay Rao,Male,2005-09-11,D04,B,2024,Convenor (EAPCET),26862,92.9,8.4,EWS,Day Scholar,Khammam,Telugu,5 L - 10 L
+24QR1A0248,Naveen Mallela,Male,2007-01-25,D04,B,2024,Convenor (EAPCET),22902,92.6,9.1,OC,Day Scholar,Karimnagar,English,Below 2.5 L
+24QR1A0249,Varshini Shetty,Female,2006-05-14,D04,B,2024,Convenor (EAPCET),28224,94.3,9.4,SC,Hostel,Mahabubnagar,Telugu,5 L - 10 L
+24QR1A0250,Ayesha Katta,Female,2006-08-11,D04,B,2024,Management,,58,7.0,BC-B,Day Scholar,Medchal-Malkajgiri,English,2.5 L - 5 L
+24QR1A0251,Nikhil Boddu,Male,2006-01-16,D04,B,2024,Convenor (EAPCET),40791,74.1,7.3,BC-E,Hostel,Khammam,English,2.5 L - 5 L
+24QR1A0252,Pavan Jakkula,Male,2005-08-24,D04,B,2024,Convenor (EAPCET),35605,88.5,8.8,BC-D,Day Scholar,Mahabubnagar,English,5 L - 10 L
+24QR1A0253,Rohit Mekala,Male,2006-04-20,D04,B,2024,Convenor (EAPCET),65604,71.8,7.0,SC,Day Scholar,Rangareddy,English,Below 2.5 L
+24QR1A0254,Arjun Yadav,Male,2006-06-25,D04,B,2024,Management,,70.5,7.0,BC-D,Day Scholar,Hyderabad,English,2.5 L - 5 L
+24QR1A0255,Ishitha Chilukuri,Female,2006-02-02,D04,B,2024,Convenor (EAPCET),24115,83.6,7.3,OC,Day Scholar,Hyderabad,English,5 L - 10 L
+24QR1A0256,Mahesh Jakkula,Male,2006-06-03,D04,B,2024,Convenor (EAPCET),44663,87.9,7.8,BC-A,Hostel,Medchal-Malkajgiri,English,Below 2.5 L
+24QR1A0257,Lakshmi Sharma,Female,2006-05-13,D04,B,2024,Management,,98.9,8.4,BC-A,Hostel,Nizamabad,English,Below 2.5 L
+24QR1A0258,Deepika Kondapalli,Female,2006-01-05,D04,B,2024,Convenor (EAPCET),28088,95.7,9.2,EWS,Day Scholar,Medchal-Malkajgiri,English,2.5 L - 5 L
+24QR1A0259,Karthik Sharma,Male,2006-07-05,D04,B,2024,Convenor (EAPCET),26788,91.0,7.7,BC-B,Day Scholar,Adilabad,English,Above 10 L
+24QR1A0260,Sathvik Mekala,Male,2007-01-20,D04,B,2024,Convenor (EAPCET),49937,78.5,7.0,SC,Day Scholar,Rangareddy,English,Below 2.5 L
+24QR1A0301,Manoj Kondapalli,Male,2006-08-08,D05,A,2024,Management,,81.7,7.0,SC,Day Scholar,Siddipet,English,5 L - 10 L
+24QR1A0302,Srikanth Jakkula,Male,2007-01-23,D05,A,2024,Management,,85.1,8.7,OC,Hostel,Nizamabad,Telugu,5 L - 10 L
+24QR1A0303,Vishal Shetty,Male,2006-01-17,D05,A,2024,Convenor (EAPCET),101496,67.4,7.0,OC,Day Scholar,Hyderabad,English,Below 2.5 L
+24QR1A0304,Sumanth Boddu,Male,2006-02-07,D05,A,2024,Convenor (EAPCET),50335,84.2,7.5,SC,Hostel,Warangal,English,2.5 L - 5 L
+24QR1A0305,Yashwanth Katta,Male,2005-06-27,D05,A,2024,Convenor (EAPCET),54202,82.2,7.0,OC,Day Scholar,Sangareddy,English,2.5 L - 5 L
+24QR1A0306,Rohit Mallela,Male,2006-03-30,D05,A,2024,Convenor (EAPCET),31370,94.8,8.8,OC,Day Scholar,Nalgonda,English,2.5 L - 5 L
+24QR1A0307,Sai Kiran Katta,Male,2005-12-14,D05,A,2024,Convenor (EAPCET),45434,92.6,8.6,OC,Day Scholar,Karimnagar,English,2.5 L - 5 L
+24QR1A0308,Nikhil Sirikonda,Male,2006-10-24,D05,A,2024,Convenor (EAPCET),36080,93.7,9.2,BC-B,Day Scholar,Guntur,English,5 L - 10 L
+24QR1A0309,Divya Naidu,Female,2006-12-26,D05,A,2024,Convenor (EAPCET),72512,77.2,7.2,EWS,Day Scholar,Adilabad,English,Below 2.5 L
+24QR1A0310,Ajay Naidu,Male,2006-01-05,D05,A,2024,Convenor (EAPCET),44324,87.4,7.6,OC,Hostel,Rangareddy,English,Below 2.5 L
+24QR1A0311,Sathvik Yadav,Male,2006-12-21,D05,A,2024,Convenor (EAPCET),75657,78.1,7.0,EWS,Hostel,Medchal-Malkajgiri,English,5 L - 10 L
+24QR1A0312,Priya Pinnamaneni,Female,2005-11-05,D05,A,2024,Convenor (EAPCET),46481,90.2,8.5,OC,Day Scholar,Warangal,English,2.5 L - 5 L
+24QR1A0313,Joel Mallela,Male,2006-06-29,D05,A,2024,Convenor (EAPCET),63273,75.4,7.0,ST,Hostel,Sangareddy,English,Above 10 L
+24QR1A0314,Ravi Teja Chowdary,Male,2005-06-20,D05,A,2024,Convenor (EAPCET),42208,83.4,8.1,BC-D,Day Scholar,Medchal-Malkajgiri,English,5 L - 10 L
+24QR1A0315,Naveen Gupta,Male,2005-10-29,D05,A,2024,Convenor (EAPCET),31221,97.3,8.9,BC-D,Day Scholar,Siddipet,Telugu,2.5 L - 5 L
+24QR1A0316,Teja Bandi,Male,2006-10-19,D05,A,2024,Management,,81.3,7.0,OC,Day Scholar,Mahabubnagar,English,5 L - 10 L
+24QR1A0317,Uday Sirikonda,Male,2005-09-12,D05,A,2024,Convenor (EAPCET),84050,65.6,7.0,BC-B,Day Scholar,Rangareddy,English,Below 2.5 L
+24QR1A0318,Jaswanth Rao,Male,2006-06-11,D05,A,2024,Convenor (EAPCET),43911,81.2,8.1,BC-D,Hostel,Siddipet,English,2.5 L - 5 L
+24QR1A0319,Anil Ponnala,Male,2006-07-10,D05,A,2024,Convenor (EAPCET),32313,88.5,8.5,SC,Day Scholar,Hyderabad,English,5 L - 10 L
+24QR1A0320,Nikhil Shaik,Male,2006-06-17,D05,A,2024,Convenor (EAPCET),63541,82.6,7.8,OC,Day Scholar,Mahabubnagar,English,2.5 L - 5 L
+24QR1A0321,Joel Kumar,Male,2006-06-03,D05,A,2024,Convenor (EAPCET),22230,99.2,9.4,OC,Day Scholar,Visakhapatnam,English,5 L - 10 L
+24QR1A0322,Abhinav Mekala,Male,2006-03-06,D05,A,2024,Management,,85.5,7.8,OC,Day Scholar,Hyderabad,Telugu,Below 2.5 L
+24QR1A0323,Dinesh Yadav,Male,2006-04-01,D05,A,2024,Convenor (EAPCET),60912,76.5,7.1,OC,Hostel,Khammam,English,Above 10 L
+24QR1A0324,Nikhil Jakkula,Male,2006-10-08,D05,A,2024,Management,,81.9,7.1,BC-B,Day Scholar,Mahabubnagar,English,Above 10 L
+24QR1A0325,Abhinav Kumar,Male,2005-08-02,D05,A,2024,Management,,85.2,7.4,OC,Hostel,Khammam,English,Below 2.5 L
+24QR1A0326,Charan Jakkula,Male,2006-10-03,D05,A,2024,Management,,83.3,7.0,ST,Day Scholar,Hyderabad,English,2.5 L - 5 L
+24QR1A0327,Hemanth Rao,Male,2006-03-28,D05,A,2024,Management,,75.1,7.0,BC-D,Hostel,Nalgonda,English,2.5 L - 5 L
+24QR1A0328,Joel Gadde,Male,2005-07-31,D05,A,2024,Convenor (EAPCET),37063,87.3,8.9,BC-D,Hostel,Hyderabad,English,Above 10 L
+24QR1A0329,Nikhil Varma,Male,2006-08-13,D05,A,2024,Management,,80.7,7.1,OC,Hostel,Khammam,English,2.5 L - 5 L
+24QR1A0330,Manikanta Gupta,Male,2005-09-24,D05,A,2024,Management,,65.7,7.0,SC,Day Scholar,Sangareddy,English,Below 2.5 L
+24QR1A0331,Vamshi Rao,Male,2006-07-04,D05,B,2024,Management,,80.0,7.3,SC,Hostel,Karimnagar,English,5 L - 10 L
+24QR1A0332,Teja Goud,Male,2006-08-24,D05,B,2024,Convenor (EAPCET),36380,92.0,8.2,SC,Day Scholar,Mahabubnagar,English,5 L - 10 L
+24QR1A0333,Sandeep Kondapalli,Male,2006-03-21,D05,B,2024,Convenor (EAPCET),63799,79.7,8.0,OC,Hostel,Hyderabad,English,5 L - 10 L
+24QR1A0334,Harsha Pothula,Male,2006-07-01,D05,B,2024,Convenor (EAPCET),50215,77.8,7.4,BC-D,Day Scholar,Nizamabad,Telugu,Below 2.5 L
+24QR1A0335,Abhinav Goud,Male,2006-05-21,D05,B,2024,Convenor (EAPCET),27855,84.2,7.6,OC,Day Scholar,Adilabad,English,5 L - 10 L
+24QR1A0336,Rohit Bandi,Male,2006-04-04,D05,B,2024,Convenor (EAPCET),30929,92.8,7.7,OC,Hostel,Sangareddy,English,5 L - 10 L
+24QR1A0337,Gopi Mekala,Male,2006-11-18,D05,B,2024,Convenor (EAPCET),29272,91.2,7.7,BC-B,Day Scholar,Hyderabad,English,5 L - 10 L
+24QR1A0338,Joel Mekala,Male,2006-07-15,D05,B,2024,Management,,75.1,7.0,BC-A,Day Scholar,Warangal,English,Below 2.5 L
+24QR1A0339,Harsha Reddy,Male,2005-06-30,D05,B,2024,Convenor (EAPCET),53793,83.9,7.0,BC-D,Hostel,Karimnagar,English,Below 2.5 L
+24QR1A0340,Gopi Anumula,Male,2005-11-24,D05,B,2024,Convenor (EAPCET),61655,82.0,7.2,BC-A,Day Scholar,Rangareddy,Telugu,Above 10 L
+24QR1A0341,Lokesh Reddy,Male,2005-11-18,D05,B,2024,Convenor (EAPCET),49814,91.1,9.1,OC,Day Scholar,Hyderabad,Telugu,Below 2.5 L
+24QR1A0342,Varun Patel,Male,2005-09-23,D05,B,2024,Management,,66.4,7.0,ST,Day Scholar,Medchal-Malkajgiri,English,5 L - 10 L
+24QR1A0343,Rohit Goud,Male,2006-03-06,D05,B,2024,Convenor (EAPCET),35537,88.0,8.0,BC-B,Day Scholar,Warangal,English,Below 2.5 L
+24QR1A0344,Sandeep Rao,Male,2007-01-13,D05,B,2024,Convenor (EAPCET),58253,79.7,7.0,BC-B,Day Scholar,Mahabubnagar,Telugu,2.5 L - 5 L
+24QR1A0345,Sandeep Kondapalli,Male,2007-02-09,D05,B,2024,Management,,86.6,8.3,BC-B,Day Scholar,Rangareddy,English,5 L - 10 L
+24QR1A0346,Uday Shaik,Male,2006-09-02,D05,B,2024,Convenor (EAPCET),42861,89.2,8.1,OC,Day Scholar,Medchal-Malkajgiri,English,Below 2.5 L
+24QR1A0347,Gopi Yadav,Male,2005-11-05,D05,B,2024,Management,,94.1,8.2,OC,Hostel,Medchal-Malkajgiri,English,Below 2.5 L
+24QR1A0348,Sandeep Mekala,Male,2006-07-01,D05,B,2024,Management,,80.7,7.3,OC,Hostel,Khammam,English,Above 10 L
+24QR1A0349,Charan Chilukuri,Male,2006-05-29,D05,B,2024,Convenor (EAPCET),53257,84.3,7.4,BC-D,Day Scholar,Hyderabad,English,2.5 L - 5 L
+24QR1A0350,Hemanth Patel,Male,2006-07-28,D05,B,2024,Convenor (EAPCET),59023,81.4,7.3,BC-D,Day Scholar,Nalgonda,Telugu,Above 10 L
+24QR1A0351,Mahesh Ponnala,Male,2005-06-17,D05,B,2024,Convenor (EAPCET),44103,88.8,7.6,EWS,Day Scholar,Khammam,English,2.5 L - 5 L
+24QR1A0352,Bharath Kumar,Male,2006-02-09,D05,B,2024,Management,,85.7,7.5,OC,Hostel,Sangareddy,English,Below 2.5 L
+24QR1A0353,Pranay Gadde,Male,2007-02-25,D05,B,2024,Management,,76.6,7.0,BC-B,Hostel,Hyderabad,English,Above 10 L
+24QR1A0354,Praneeth Anumula,Male,2006-12-26,D05,B,2024,Management,,94.8,8.7,BC-D,Day Scholar,Nalgonda,English,Below 2.5 L
+24QR1A0355,Sandeep Rao,Male,2007-02-17,D05,B,2024,Convenor (EAPCET),48275,85.5,8.5,BC-A,Hostel,Rangareddy,Telugu,2.5 L - 5 L
+24QR1A0356,Anil Bandi,Male,2005-12-02,D05,B,2024,Convenor (EAPCET),69053,75.6,7.0,OC,Day Scholar,Hyderabad,English,Below 2.5 L
+24QR1A0357,Karthik Jakkula,Male,2006-09-15,D05,B,2024,Convenor (EAPCET),49590,85.1,8.0,SC,Hostel,Karimnagar,English,Above 10 L
+24QR1A0358,Sumanth Varma,Male,2006-07-03,D05,B,2024,Convenor (EAPCET),37957,91.4,9.8,BC-B,Hostel,Khammam,English,2.5 L - 5 L
+24QR1A0359,Charan Mallela,Male,2007-02-10,D05,B,2024,Management,,81.0,7.2,OC,Hostel,Nizamabad,English,Above 10 L
+24QR1A0360,Pavan Chilukuri,Male,2006-01-17,D05,B,2024,Convenor (EAPCET),52920,77.7,7.9,OC,Day Scholar,Krishna,English,Below 2.5 L

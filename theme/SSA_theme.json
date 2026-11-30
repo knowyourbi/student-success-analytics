@@ -1,0 +1,26 @@
+{
+  "name": "Student Success Analytics",
+  "dataColors": ["#257DE0", "#F47230", "#00B894", "#F2A600", "#EE7FAC", "#008A17", "#6A4CE2", "#EC4647"],
+  "background": "#FFFFFF",
+  "foreground": "#191919",
+  "tableAccent": "#257DE0",
+  "good": "#2A8A3E",
+  "neutral": "#E0A106",
+  "bad": "#C93A3A",
+  "maximum": "#1757AC",
+  "center": "#9DC8F7",
+  "minimum": "#E6F0FD",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#191919" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#191919" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#5F6670" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 24, "color": "#191919" }
+  },
+  "visualStyles": {
+    "page": { "*": { "background": [{ "color": { "solid": { "color": "#F4F6F9" } }, "transparency": 0 }] } },
+    "*": { "*": {
+      "border": [{ "show": true, "color": { "solid": { "color": "#DFE3E8" } }, "radius": 8 }],
+      "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }]
+    } }
+  }
+}

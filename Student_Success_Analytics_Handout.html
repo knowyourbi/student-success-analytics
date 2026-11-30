@@ -1,0 +1,1497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Success Analytics – Power BI Mini Project Handout</title>
+<style>
+  :root { --ink:#1b1f24; --ink2:#55606e; --line:#dfe3e8; --bg:#ffffff; --soft:#f5f7fa; --accent:#1f5fae; --accent2:#b4531a;
+          --ok:#2a8a3e; --warn:#b97c00; --bad:#c93a3a; --code:#0f1720; --codebg:#f6f8fa; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: var(--ink); background: var(--bg); font: 15.5px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  .layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); }
+  /* ---------- sidebar TOC */
+  aside { position: sticky; top: 0; height: 100vh; overflow: auto; background: #14213d; color: #cfd8ea; padding: 18px 14px 40px; font-size: 13px; }
+  aside .t { color: #fff; font-weight: 700; font-size: 15px; line-height: 1.25; margin-bottom: 4px; }
+  aside .st { color: #93a3c4; font-size: 11.5px; margin-bottom: 14px; }
+  aside a { color: #cfd8ea; text-decoration: none; display: block; padding: 2px 6px; border-radius: 4px; }
+  aside a:hover { background: #22345e; color: #fff; }
+  aside .c { font-weight: 600; color: #fff; margin-top: 8px; }
+  aside .s { padding-left: 18px; font-size: 12.5px; }
+  /* ---------- content */
+  main { max-width: 1020px; padding: 32px 48px 80px; }
+  h1, h2, h3, h4 { line-height: 1.25; }
+  h1.chapter { font-size: 28px; margin: 64px 0 10px; padding-top: 12px; border-top: 4px solid var(--accent); color: #10294d; }
+  h1.chapter small { display: block; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  h2 { font-size: 21px; margin: 36px 0 8px; color: #10294d; }
+  h3 { font-size: 17px; margin: 26px 0 6px; }
+  h4 { font-size: 15px; margin: 18px 0 4px; color: #2b3a4f; }
+  p { margin: 8px 0 12px; }
+  a { color: var(--accent); }
+  ul, ol { padding-left: 24px; } li { margin: 3px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); font-weight: 600; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  code { font-family: Consolas, "Cascadia Code", monospace; font-size: 13.5px; background: var(--codebg); padding: 1px 5px; border-radius: 4px; }
+  pre { position: relative; background: var(--codebg); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px;
+        padding: 12px 14px; overflow: auto; font: 13.3px/1.5 Consolas, "Cascadia Code", monospace; color: var(--code); margin: 10px 0 16px; }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  pre .copy { position: absolute; top: 6px; right: 6px; font: 11.5px "Segoe UI", sans-serif; border: 1px solid var(--line); background: #fff;
+              border-radius: 4px; padding: 2px 8px; cursor: pointer; color: var(--ink2); }
+  pre .copy:hover { color: var(--accent); border-color: var(--accent); }
+  .kw { color: #0b57b5; font-weight: 600; } .cm { color: #6a737d; font-style: italic; } .st { color: #a33a00; }
+  figure { margin: 16px 0 22px; text-align: center; }
+  figure img { max-width: 100%; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  figcaption { font-size: 13px; color: var(--ink2); margin-top: 6px; font-style: italic; }
+  figure svg { max-width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+  .box { border: 1px solid var(--line); border-left: 5px solid var(--accent); background: #f4f8fd; border-radius: 6px; padding: 10px 14px; margin: 12px 0 16px; }
+  .box.tip { border-left-color: var(--ok); background: #f1faf3; } .box.warn { border-left-color: var(--warn); background: #fff8e6; }
+  .box.check { border-left-color: var(--accent2); background: #fdf4ee; }
+  .box > b:first-child { display: block; margin-bottom: 2px; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 38px; margin: 8px 0; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%;
+                        background: var(--accent); color: #fff; font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  .menu { font-weight: 600; color: #10294d; background: #eef3fa; border: 1px solid #d3deee; border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .thumbs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .thumbs a { text-decoration: none; color: var(--ink); font-size: 13px; }
+  .thumbs img { width: 100%; border: 1px solid var(--line); border-radius: 6px; }
+  .pill { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; background: #e8f0fb; color: #1f4e8c; border: 1px solid #c7d8f0; }
+  .flow { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 18px; }
+  .flow div { flex: 1 1 120px; background: #eef4fc; border: 1px solid #c7d8f0; border-radius: 8px; padding: 8px 10px; font-size: 13px; position: relative; }
+  .flow div b { display: block; color: #10294d; }
+  /* ---------- cover */
+  .cover { text-align: center; padding: 40px 20px 30px; border: 2px solid #10294d; border-radius: 10px; margin-top: 10px; }
+  .cover .tag { letter-spacing: 2px; text-transform: uppercase; font-size: 12.5px; color: var(--accent); font-weight: 700; }
+  .cover h1 { font-size: 34px; margin: 10px 0 4px; color: #10294d; }
+  .cover h2 { font-size: 19px; font-weight: 500; margin: 0 0 22px; color: var(--ink2); }
+  .cover .ph { color: #8a5a00; background: #fff7e0; padding: 0 4px; border-radius: 3px; }
+  .cover table { width: auto; margin: 14px auto; } .cover td { border: none; padding: 3px 10px; text-align: left; }
+  .toc { columns: 2; column-gap: 32px; font-size: 14px; } .toc a { text-decoration: none; } .toc div { break-inside: avoid; margin-bottom: 8px; }
+  .toc .s { padding-left: 16px; display: block; color: var(--ink2); }
+  .back-top { font-size: 12px; text-decoration: none; float: right; margin-top: -2px; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } aside { position: static; height: auto; } main { padding: 20px; } .grid2, .thumbs { grid-template-columns: 1fr; } }
+  @media print {
+    .layout { display: block; } aside, .copy, .back-top { display: none !important; } main { max-width: none; padding: 0; }
+    body { font-size: 11.5pt; } h1.chapter { page-break-before: always; margin-top: 0; } pre, figure, table, .box { page-break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="t">Student Success Analytics</div>
+  <div class="st">Power BI Mini Project · B.Tech III Year · Handout &amp; Lab Manual</div>
+  <a href="#cover">Cover &amp; Contents</a>
+  <a href="#kit">Project kit (files)</a>
+  <a class="c" href="#ch1">1. Introduction</a>
+  <a class="s" href="#s1-1">1.1 Project Description</a><a class="s" href="#s1-2">1.2 Abstract</a><a class="s" href="#s1-3">1.3 Problem Statement</a>
+  <a class="s" href="#s1-4">1.4 Objectives</a><a class="s" href="#s1-5">1.5 Learning Outcomes</a><a class="s" href="#s1-6">1.6 Scope</a>
+  <a class="s" href="#s1-7">1.7 Methodology</a><a class="s" href="#s1-8">1.8 Tools &amp; Technologies</a><a class="s" href="#s1-9">1.9 Organization of Report</a>
+  <a class="c" href="#ch2">2. Literature Survey</a>
+  <a class="s" href="#s2-1">2.1 Existing Systems</a><a class="s" href="#s2-2">2.2 Limitations</a><a class="s" href="#s2-3">2.3 Proposed System</a><a class="s" href="#s2-4">2.4 Summary</a>
+  <a class="c" href="#ch3">3. System Analysis</a>
+  <a class="s" href="#s3-1">3.1 Requirement Analysis</a><a class="s" href="#s3-2">3.2 Feasibility Study</a><a class="s" href="#s3-3">3.3 System Architecture</a>
+  <a class="c" href="#ch4">4. System Design</a>
+  <a class="s" href="#s4-1">4.1 Data Flow Diagrams</a><a class="s" href="#s4-2">4.2 UML Diagrams</a><a class="s" href="#s4-3">4.3 Database Design</a><a class="s" href="#s4-4">4.4 Interface Design</a>
+  <a class="c" href="#ch5">5. Implementation</a>
+  <a class="s" href="#s5-1">5.1 Module Description</a><a class="s" href="#s5-2">5.2 Code Snippets</a><a class="s" href="#s5-3">5.3 Integration &amp; Testing</a>
+  <a class="c" href="#ch6">6. Results &amp; Discussion</a>
+  <a class="s" href="#s6-1">6.1 Output Screens</a><a class="s" href="#s6-2">6.2 Performance Analysis</a><a class="s" href="#s6-3">6.3 Comparisons</a>
+  <a class="c" href="#ch7">7. Conclusion &amp; Future Work</a>
+  <a class="s" href="#s7-1">7.1 Conclusion</a><a class="s" href="#s7-2">7.2 Limitations</a><a class="s" href="#s7-3">7.3 Future Enhancements</a>
+  <a class="c" href="#ch8">8. References</a>
+  <a class="c" href="#ch9">9. Power BI Page Summaries</a>
+  <a class="c" href="#labA">Appendix A – Lab Manual</a>
+  <a class="s" href="#lab1">Lab 1 Import &amp; clean</a><a class="s" href="#lab2">Lab 2 Data model</a><a class="s" href="#lab3">Lab 3 Date table</a>
+  <a class="s" href="#lab4">Lab 4 Calculated columns</a><a class="s" href="#lab5">Lab 5 Measures</a><a class="s" href="#lab6">Lab 6 Theme &amp; navigation</a>
+  <a class="s" href="#lab7">Lab 7 Page 1 Home</a><a class="s" href="#lab8">Lab 8 Page 2 Overview</a><a class="s" href="#lab9">Lab 9 Page 3 Dept &amp; Course</a>
+  <a class="s" href="#lab10">Lab 10 Page 4 Attendance</a><a class="s" href="#lab11">Lab 11 Page 5 At-Risk</a><a class="s" href="#lab12">Lab 12 Page 6 Demographics</a>
+  <a class="s" href="#lab13">Lab 13 Page 7 Student 360</a><a class="s" href="#lab14">Lab 14 Test, publish, RLS</a>
+  <a class="c" href="#appB">Appendix B – Data Dictionary</a>
+  <a class="c" href="#appC">Appendix C – Expected Values</a>
+  <a class="c" href="#appD">Appendix D – Viva Questions</a>
+</aside>
+<main>
+
+<!-- ============================================================ COVER -->
+<section class="cover" id="cover">
+  <div class="tag">Power BI Mini Project · B.Tech III Year</div>
+  <h1>Student Success Analytics</h1>
+  <h2>A Data-Driven View of Academic Performance</h2>
+  <p>A mini project report submitted in partial fulfilment of the requirements for the award of the degree of<br><b>Bachelor of Technology</b> in <span class="ph">[Branch Name]</span></p>
+  <table>
+    <tr><td>Submitted by</td><td><span class="ph">[Student Name 1] – [Roll No]</span><br><span class="ph">[Student Name 2] – [Roll No]</span><br><span class="ph">[Student Name 3] – [Roll No]</span></td></tr>
+    <tr><td>Under the guidance of</td><td><span class="ph">[Guide Name], [Designation]</span></td></tr>
+    <tr><td>Department</td><td><span class="ph">[Department Name]</span></td></tr>
+    <tr><td>Institution</td><td><span class="ph">[College Name], [University]</span></td></tr>
+    <tr><td>Academic Year</td><td><span class="ph">2026–27</span></td></tr>
+  </table>
+  <p style="font-size:13px;color:#55606e">Text in <span class="ph">[brackets]</span> is a placeholder. Replace it with your own details before submission.</p>
+</section>
+
+<h2 id="contents">Table of Contents</h2>
+<div class="toc">
+  <div><a href="#ch1"><b>Chapter 1 – Introduction</b></a><a class="s" href="#s1-1">1.1 Project Description</a><a class="s" href="#s1-2">1.2 Abstract of the Project</a><a class="s" href="#s1-3">1.3 Problem Statement</a><a class="s" href="#s1-4">1.4 Objectives of the Project</a><a class="s" href="#s1-5">1.5 Learning Outcomes</a><a class="s" href="#s1-6">1.6 Scope of the Project</a><a class="s" href="#s1-7">1.7 Methodology Used</a><a class="s" href="#s1-8">1.8 Tools and Technologies Used</a><a class="s" href="#s1-9">1.9 Organization of the Report</a></div>
+  <div><a href="#ch2"><b>Chapter 2 – Literature Survey / Review</b></a><a class="s" href="#s2-1">2.1 Existing Systems</a><a class="s" href="#s2-2">2.2 Limitations of Existing Systems</a><a class="s" href="#s2-3">2.3 Proposed System</a><a class="s" href="#s2-4">2.4 Summary</a></div>
+  <div><a href="#ch3"><b>Chapter 3 – System Analysis</b></a><a class="s" href="#s3-1">3.1 Requirement Analysis</a><a class="s" href="#s3-2">3.2 Feasibility Study</a><a class="s" href="#s3-3">3.3 System Architecture / Design Overview</a></div>
+  <div><a href="#ch4"><b>Chapter 4 – System Design</b></a><a class="s" href="#s4-1">4.1 Data Flow Diagrams (DFD)</a><a class="s" href="#s4-2">4.2 UML Diagrams</a><a class="s" href="#s4-3">4.3 Database Design</a><a class="s" href="#s4-4">4.4 Interface Design</a></div>
+  <div><a href="#ch5"><b>Chapter 5 – Implementation</b></a><a class="s" href="#s5-1">5.1 Module Description</a><a class="s" href="#s5-2">5.2 Code Snippets</a><a class="s" href="#s5-3">5.3 Integration and Testing</a></div>
+  <div><a href="#ch6"><b>Chapter 6 – Results and Discussion</b></a><a class="s" href="#s6-1">6.1 Output Screens</a><a class="s" href="#s6-2">6.2 Performance Analysis</a><a class="s" href="#s6-3">6.3 Comparisons</a></div>
+  <div><a href="#ch7"><b>Chapter 7 – Conclusion and Future Work</b></a><a class="s" href="#s7-1">7.1 Conclusion</a><a class="s" href="#s7-2">7.2 Limitations</a><a class="s" href="#s7-3">7.3 Future Enhancements</a></div>
+  <div><a href="#ch8"><b>Chapter 8 – References / Bibliography</b></a></div>
+  <div><a href="#ch9"><b>Chapter 9 – Summary of the Power BI Pages</b></a></div>
+  <div><a href="#labA"><b>Appendix A – Step-by-Step Lab Manual (Labs 1–14)</b></a><a href="#appB"><b>Appendix B – Data Dictionary</b></a><a href="#appC"><b>Appendix C – Expected Values Checklist</b></a><a href="#appD"><b>Appendix D – Viva-Voce Questions</b></a></div>
+</div>
+
+<h3>List of Figures</h3>
+<table>
+  <tr><th>Figure</th><th>Title</th></tr>
+  <tr><td>1.1</td><td><a href="#fig1-1">Project methodology (phases)</a></td></tr>
+  <tr><td>3.1</td><td><a href="#fig3-1">System architecture</a></td></tr>
+  <tr><td>4.1 / 4.2</td><td><a href="#fig4-1">DFD Level 0 (context)</a> · <a href="#fig4-2">DFD Level 1</a></td></tr>
+  <tr><td>4.3 / 4.4 / 4.5</td><td><a href="#fig4-3">Use case diagram</a> · <a href="#fig4-4">Class diagram</a> · <a href="#fig4-5">Sequence diagram</a></td></tr>
+  <tr><td>4.6</td><td><a href="#fig4-6">Data model (star schema) – Power BI Model view</a></td></tr>
+  <tr><td>6.1 – 6.7</td><td><a href="#s6-1">Output screens of the seven report pages</a></td></tr>
+</table>
+
+<!-- ============================================================ KIT -->
+<h2 id="kit">Project Kit – What You Have Been Given</h2>
+<p>Everything for this project is in one folder. Keep the folder structure intact: the links in this handout are relative.</p>
+<table>
+  <tr><th>Folder / file</th><th>Contents</th><th>Used in</th></tr>
+  <tr><td><a href="data/">data/</a></td><td>9 CSV files – the realistic dataset: <a href="data/DimStudent.csv">DimStudent</a>, <a href="data/DimDepartment.csv">DimDepartment</a>, <a href="data/DimCourse.csv">DimCourse</a>, <a href="data/DimFaculty.csv">DimFaculty</a>, <a href="data/DimSemester.csv">DimSemester</a>, <a href="data/DimGrade.csv">DimGrade</a>, <a href="data/FactMarks.csv">FactMarks</a>, <a href="data/FactAttendance.csv">FactAttendance</a>, <a href="data/FactAssignments.csv">FactAssignments</a></td><td><a href="#lab1">Lab 1</a></td></tr>
+  <tr><td><a href="wireframes/index.html">wireframes/</a></td><td>7 interactive HTML wireframes (one per report page). Open <a href="wireframes/index.html">index.html</a> in a browser and use the left menu. Hover the charts to see values.</td><td><a href="#s4-4">4.4</a>, <a href="#lab7">Labs 7–13</a></td></tr>
+  <tr><td><a href="images/">images/</a></td><td><a href="images/data_model.png">data_model.png</a> (model diagram) and PNG screenshots of every wireframe</td><td><a href="#s4-3">4.3</a>, <a href="#s6-1">6.1</a></td></tr>
+  <tr><td><a href="scripts/">scripts/</a></td><td><a href="scripts/generate_data.py">generate_data.py</a> regenerates the dataset (Python standard library, seeded so the output is reproducible). <a href="scripts/render_images.ps1">render_images.ps1</a> re-creates the PNG images.</td><td><a href="#s5-2">5.2</a></td></tr>
+</table>
+<div class="box"><b>About the data</b>The dataset is <b>synthetic but realistic</b>. It models one B.Tech batch (admitted 2024) of a typical engineering college under a JNTU-style R22 scheme: 5 departments × 60 students, 4 completed semesters (I-I to II-II), 8 subjects per semester, internal 40 + external 60 marks, pass rule "external ≥ 21 <i>and</i> total ≥ 40", and grade points O=10 … C=5, F/Ab=0. Roll numbers, names and faculty are fictitious. Because no real student is described, the data can be shared freely.</div>
+
+<!-- ============================================================ CHAPTER 1 -->
+<h1 class="chapter" id="ch1"><small>Chapter 1</small>Introduction <a class="back-top" href="#contents">↑ contents</a></h1>
+
+<h2 id="s1-1">1.1 Project Description</h2>
+<p>Every engineering college generates large volumes of academic data each semester: internal and external marks, grades, attendance registers, assignment submissions and admission records. This data is usually stored in separate places (the examination cell's result sheets, the attendance module of the college ERP, the learning management system and the admission register). Because the data is scattered, it is mostly used for compliance reports rather than for <b>decisions</b>.</p>
+<p><b>Student Success Analytics</b> is a business-intelligence solution built with <b>Microsoft Power BI</b>. It brings these sources together into one star-schema data model and presents them as a <b>seven-page interactive report</b>. Principals, Heads of Department (HODs), faculty mentors and students can then see:</p>
+<ul>
+  <li><b>How the batch is performing</b>: CGPA, pass percentage, backlogs and grade distribution by department and semester.</li>
+  <li><b>Where the difficulty lies</b>: the subjects with the lowest pass rates, and how departments compare semester by semester.</li>
+  <li><b>Whether attendance and engagement affect results</b>: the 75% attendance rule, and the link between attendance, assignment discipline and CGPA.</li>
+  <li><b>Who needs help now</b>: a rule-based <b>Risk Score</b> flags students early, and a drill-through <b>Student 360</b> page shows each student's complete academic picture.</li>
+</ul>
+<p>The dataset represents one B.Tech batch of 300 students across five departments (CSE, CSE-AI&amp;ML, ECE, EEE and Mechanical) over four semesters. It contains 9,600 subject results, 38,400 monthly attendance records and 14,400 assignment records.</p>
+
+<h2 id="s1-2">1.2 Abstract of the Project</h2>
+<p><i>Academic institutions hold rich data about student performance, but it rarely reaches decision-makers in time to change outcomes. This project, "Student Success Analytics: A Data-Driven View of Academic Performance", designs and implements an interactive business-intelligence dashboard in Microsoft Power BI to monitor and improve student success in an undergraduate engineering programme. Data on students, departments, courses, faculty, semesters, grades, examination results, monthly attendance and assignment submissions is extracted as CSV files, then cleaned and shaped with Power Query and organised as a star-schema semantic model with three fact tables and seven dimension tables. More than thirty DAX measures and calculated columns implement academic rules such as credit-weighted SGPA/CGPA, pass percentage, backlog counts, attendance eligibility (75%) and a composite early-warning Risk Score that combines CGPA, attendance, backlogs and assignment submission. The report contains seven pages: Home, Executive Overview, Department &amp; Course Performance, Attendance &amp; Engagement, At-Risk Students, Demographics &amp; Admission Insights, and a drill-through Student 360 page. On a dataset of 300 students and about 63,000 fact rows, the solution shows a strong positive relationship between attendance and CGPA (average CGPA 7.99 for students with ≥ 85% attendance vs 4.92 below 65%), identifies the subjects with the lowest pass rates, and flags 51 high-risk students for mentoring. The project demonstrates how self-service BI can turn routine academic records into timely, actionable insight for HODs, mentors and management.</i></p>
+<p><b>Keywords:</b> Learning analytics, Power BI, DAX, star schema, student performance, early warning system, data visualization.</p>
+
+<h2 id="s1-3">1.3 Problem Statement</h2>
+<p>In most colleges, academic performance is reviewed <b>after</b> results are declared, using static spreadsheets prepared manually for each meeting. This causes several problems:</p>
+<ol>
+  <li><b>Fragmented data:</b> marks, attendance and assignment data live in different systems and formats, so no single view of a student exists.</li>
+  <li><b>Late intervention:</b> students who are slipping (falling attendance, missed submissions, accumulating backlogs) are noticed only after they have failed.</li>
+  <li><b>Manual, error-prone reporting:</b> HODs and the examination cell spend hours compiling pass-percentage and CGPA reports, and the figures often disagree between versions.</li>
+  <li><b>No drill-down:</b> a department-level pass percentage cannot be explored down to subject, faculty, section or individual student.</li>
+  <li><b>Unused patterns:</b> relationships between attendance, entry qualification, admission type and outcomes are not analysed, so support programmes are not targeted.</li>
+</ol>
+<div class="box"><b>Problem statement (one line)</b>To design and develop an interactive Power BI analytics solution that integrates student, examination, attendance and assignment data into a single trusted model. The solution should let academic stakeholders monitor performance, find difficult subjects, understand the drivers of success and identify at-risk students early enough to intervene.</div>
+
+<h2 id="s1-4">1.4 Objectives of the Project</h2>
+<ol>
+  <li>To collect and prepare realistic academic data (students, courses, faculty, marks, attendance, assignments) and clean it using <b>Power Query</b>.</li>
+  <li>To design a <b>star-schema data model</b> with correct relationships, a date table and sort orders, following dimensional-modelling best practice.</li>
+  <li>To implement academic business rules in <b>DAX</b>: credit-weighted SGPA/CGPA, pass %, backlogs, attendance %, submission % and department rank.</li>
+  <li>To build a composite <b>early-warning Risk Score</b> and classify students as High, Medium or Low risk.</li>
+  <li>To create a <b>seven-page interactive report</b> with slicers, navigation buttons, conditional formatting, tooltips and drill-through.</li>
+  <li>To analyse and present <b>insights</b>: department comparisons, the hardest subjects, the attendance–CGPA relationship and the effect of background factors.</li>
+  <li>To publish the report to the Power BI Service and demonstrate <b>role-based access</b> (Row-Level Security) for HODs.</li>
+</ol>
+
+<h2 id="s1-5">1.5 Learning Outcomes of the Project</h2>
+<p>After completing this project, a student will be able to:</p>
+<table>
+  <tr><th>#</th><th>Learning outcome</th><th>Bloom level</th></tr>
+  <tr><td>LO1</td><td>Explain the end-to-end BI workflow: source → ETL → model → visualization → sharing.</td><td>Understand</td></tr>
+  <tr><td>LO2</td><td>Import, profile, clean and transform data with Power Query (data types, nulls, renaming).</td><td>Apply</td></tr>
+  <tr><td>LO3</td><td>Design a star schema, choose relationship cardinality and direction, and avoid ambiguous filter paths.</td><td>Analyze / Create</td></tr>
+  <tr><td>LO4</td><td>Write DAX measures and calculated columns using CALCULATE, filter context, context transition, SUMX/AVERAGEX, RANKX, DIVIDE and variables.</td><td>Apply</td></tr>
+  <tr><td>LO5</td><td>Select an appropriate visual for each analytical question and apply design principles (layout, colour, consistency).</td><td>Evaluate</td></tr>
+  <tr><td>LO6</td><td>Build interactivity: slicers, edit interactions, page navigation, drill-through, tooltips and bookmarks.</td><td>Create</td></tr>
+  <tr><td>LO7</td><td>Validate report numbers against independent calculations and document test cases.</td><td>Evaluate</td></tr>
+  <tr><td>LO8</td><td>Publish, share and secure a report (Row-Level Security), and discuss the ethics of student data.</td><td>Apply / Evaluate</td></tr>
+</table>
+
+<h2 id="s1-6">1.6 Scope of the Project</h2>
+<div class="grid2">
+<div><h4>In scope</h4><ul>
+  <li>One B.Tech batch (2024 admission), 5 departments, 300 students.</li>
+  <li>Semesters I-I to II-II (4 semesters, 32 subjects per student).</li>
+  <li>Academic data: marks, grades, credits, attendance (monthly), assignments.</li>
+  <li>Background data: gender, admission type, Intermediate %, category, residence, income band.</li>
+  <li>Descriptive and diagnostic analytics plus a rule-based risk score.</li>
+  <li>Power BI Desktop report; publishing and RLS in the Power BI Service.</li>
+</ul></div>
+<div><h4>Out of scope</h4><ul>
+  <li>Live integration with a real college ERP or LMS (CSV extracts are used).</li>
+  <li>Supplementary (re-appear) examinations and revaluation results.</li>
+  <li>Machine-learning prediction models (suggested as <a href="#s7-3">future work</a>).</li>
+  <li>Placement, fee and hostel-management data.</li>
+  <li>Writing data back (the report is read-only).</li>
+</ul></div>
+</div>
+<p><b>Intended users:</b> Principal and management (overview), HODs (department and course), faculty mentors (at-risk list and Student 360), and the examination cell (results quality).</p>
+
+<h2 id="s1-7">1.7 Methodology Used</h2>
+<p>The project follows an <b>iterative BI development methodology</b>, adapted from CRISP-DM (Cross-Industry Standard Process for Data Mining) and Kimball's dimensional lifecycle. Each phase produces a deliverable, and the model and report are improved over short iterations based on feedback from "users" (your guide and classmates acting as HOD and mentor).</p>
+<div class="flow" id="fig1-1">
+  <div><b>1. Requirement study</b>Identify users, questions and KPIs (Ch. 3.1)</div>
+  <div><b>2. Data understanding</b>Sources, grain, data dictionary (App. B)</div>
+  <div><b>3. Data preparation</b>Power Query: types, nulls, names (Lab 1)</div>
+  <div><b>4. Data modelling</b>Star schema, relationships, date table (Labs 2–3)</div>
+  <div><b>5. Calculation layer</b>DAX columns &amp; measures (Labs 4–5)</div>
+  <div><b>6. Visualization</b>Wireframe → report pages (Labs 6–13)</div>
+  <div><b>7. Test &amp; deploy</b>Validate, publish, RLS (Lab 14)</div>
+</div>
+<p style="text-align:center;font-size:13px;color:#55606e;font-style:italic;margin-top:-8px">Figure 1.1 – Project methodology (phases are revisited iteratively)</p>
+<p>A <b>wireframe-first</b> approach is used for the interface. Every page is first sketched as an HTML wireframe (provided in <a href="wireframes/index.html">wireframes/</a>), reviewed, and only then built in Power BI. This keeps the visuals focused on the questions users actually ask.</p>
+
+<h2 id="s1-8">1.8 Tools and Technologies Used</h2>
+<table>
+  <tr><th>Category</th><th>Tool / technology</th><th>Purpose in this project</th></tr>
+  <tr><td>BI authoring</td><td><b>Microsoft Power BI Desktop</b> (free, latest monthly release)</td><td>Data import, modelling, DAX, report design</td></tr>
+  <tr><td>ETL</td><td><b>Power Query</b> (M language)</td><td>Cleaning and shaping the CSV files</td></tr>
+  <tr><td>Calculation</td><td><b>DAX</b> (Data Analysis Expressions)</td><td>Measures, calculated columns, date table, RLS rules</td></tr>
+  <tr><td>Storage engine</td><td>VertiPaq (in-memory columnar engine)</td><td>Fast, compressed storage of the model (Import mode)</td></tr>
+  <tr><td>Sharing</td><td><b>Power BI Service</b> (app.powerbi.com)</td><td>Publishing, scheduled refresh, sharing, Row-Level Security</td></tr>
+  <tr><td>Data source</td><td>CSV files (UTF-8); Microsoft Excel for inspection</td><td>Extracts representing the ERP, attendance system and LMS</td></tr>
+  <tr><td>Data generation</td><td>Python 3 (standard library only)</td><td>Reproducible synthetic dataset (<a href="scripts/generate_data.py">generate_data.py</a>)</td></tr>
+  <tr><td>Wireframes</td><td>HTML5, CSS3, JavaScript (SVG)</td><td>Low-fidelity page mock-ups before building in Power BI</td></tr>
+  <tr><td>Documentation</td><td>MS Word / this HTML handout; draw.io (optional) for diagrams</td><td>Project report, DFD and UML diagrams</td></tr>
+  <tr><td>Hardware</td><td>Windows 10/11 PC, 8 GB RAM (4 GB minimum), internet for publishing</td><td>Power BI Desktop runs on Windows only</td></tr>
+</table>
+
+<h2 id="s1-9">1.9 Organization of the Report</h2>
+<ul>
+  <li><b>Chapter 1</b> introduces the project, problem, objectives, scope, methodology and tools.</li>
+  <li><b>Chapter 2</b> surveys existing approaches to academic reporting and learning analytics, their limitations, and the proposed system.</li>
+  <li><b>Chapter 3</b> analyses functional and non-functional requirements, feasibility and the overall architecture.</li>
+  <li><b>Chapter 4</b> presents the design: DFDs, UML diagrams, the database (data model) design and the interface (wireframe) design.</li>
+  <li><b>Chapter 5</b> describes the implementation modules, key code (Power Query and DAX) and testing.</li>
+  <li><b>Chapter 6</b> shows the output screens and discusses findings, performance and comparisons.</li>
+  <li><b>Chapter 7</b> concludes with limitations and future enhancements. <b>Chapter 8</b> lists references. <b>Chapter 9</b> summarises each Power BI page.</li>
+  <li><b>Appendices</b> contain the step-by-step lab manual, the data dictionary, the expected-values checklist and viva questions.</li>
+</ul>
+
+<!-- ============================================================ CHAPTER 2 -->
+<h1 class="chapter" id="ch2"><small>Chapter 2</small>Literature Survey / Review <a class="back-top" href="#contents">↑ contents</a></h1>
+
+<h2 id="s2-1">2.1 Existing Systems</h2>
+<h4>(a) Manual registers and spreadsheets</h4>
+<p>Many departments still maintain attendance registers and compile results in Excel workbooks prepared by class teachers. Reports such as "subject-wise pass percentage" are produced manually before each department meeting.</p>
+<h4>(b) College ERP / Student Information Systems</h4>
+<p>Commercial and university portals (examination result portals, college ERPs) store marks and attendance and produce fixed reports such as mark memos, attendance shortage lists and consolidated result sheets. They are designed for <i>transactions</i> (recording data), not for <i>analysis</i>.</p>
+<h4>(c) Learning Management System reports</h4>
+<p>LMS platforms such as Moodle and Google Classroom report activity logs and assignment status per course. Their analytics are limited to a single course and do not combine with examination data.</p>
+<h4>(d) Learning analytics and early-warning research</h4>
+<p>Learning analytics is defined as "the measurement, collection, analysis and reporting of data about learners and their contexts, for purposes of understanding and optimising learning" [2]. Purdue University's <b>Course Signals</b> system [1] combined grades, effort (LMS activity) and prior academic history into a traffic-light risk indicator shown to students and instructors, and reported improved retention and grades. Reviews of educational data mining [3][11] show that attendance, internal assessment and prior qualification are consistently among the strongest predictors of outcomes. Ferguson [4] notes that the main challenges are integrating data, keeping the analysis actionable, and ethics.</p>
+<h4>(e) Self-service BI tools</h4>
+<p>Tools such as Microsoft Power BI, Tableau and Google Looker Studio let non-programmers build interactive dashboards on a modelled dataset. Kimball's dimensional modelling [5] and Microsoft's star-schema guidance [8] provide the modelling foundation, and dashboard-design literature [12][13] guides visual choices.</p>
+
+<h2 id="s2-2">2.2 Limitations of Existing Systems</h2>
+<table>
+  <tr><th>Existing approach</th><th>Key limitations</th></tr>
+  <tr><td>Manual registers / Excel</td><td>Time-consuming; error-prone; inconsistent versions; no interactivity; hard to scale beyond one class.</td></tr>
+  <tr><td>ERP / SIS fixed reports</td><td>Static, predefined formats; no cross-filtering; data siloed by module; reports show <i>what</i> happened, not <i>why</i>.</td></tr>
+  <tr><td>LMS reports</td><td>Course-level only; not linked to marks or attendance; rarely reviewed by HODs.</td></tr>
+  <tr><td>Research early-warning systems</td><td>Often proprietary or expensive; need custom development; not tailored to Indian university rules (75% attendance, R22 grading, credits).</td></tr>
+  <tr><td>Generic dashboards</td><td>Without a proper data model, KPIs such as CGPA are averaged incorrectly (simple average instead of credit-weighted), which gives misleading numbers.</td></tr>
+</table>
+
+<h2 id="s2-3">2.3 Proposed System</h2>
+<p>The proposed <b>Student Success Analytics</b> system is a Power BI solution that:</p>
+<ul>
+  <li><b>Integrates</b> student, course, faculty, marks, attendance and assignment data into one <b>star-schema</b> model (3 fact and 7 dimension tables).</li>
+  <li><b>Encodes academic rules correctly in DAX</b>: credit-weighted SGPA/CGPA, the pass rule, backlogs, 75% attendance eligibility, and rank within department.</li>
+  <li>Provides an <b>early-warning Risk Score</b> (inspired by Course Signals) using transparent rules that mentors can explain to students.</li>
+  <li>Offers <b>interactive exploration</b> from batch → department → semester → subject → student through slicers, cross-filtering and drill-through.</li>
+  <li>Is <b>low-cost</b> (Power BI Desktop is free) and <b>refreshable</b>: replacing the CSV files with new extracts updates every page.</li>
+  <li>Supports <b>secure sharing</b>: each HOD sees only their department through Row-Level Security.</li>
+</ul>
+<table>
+  <tr><th>Aspect</th><th>Existing system</th><th>Proposed system</th></tr>
+  <tr><td>Data integration</td><td>Separate files/modules</td><td>Single model with relationships</td></tr>
+  <tr><td>Time to produce a report</td><td>Hours (manual)</td><td>Seconds (refresh)</td></tr>
+  <tr><td>Interactivity</td><td>None</td><td>Slicers, cross-filter, drill-through, tooltips</td></tr>
+  <tr><td>Early warning</td><td>After failure</td><td>Risk score from current indicators</td></tr>
+  <tr><td>CGPA accuracy</td><td>Simple averages, often wrong</td><td>Credit-weighted DAX measure</td></tr>
+  <tr><td>Access control</td><td>Email attachments</td><td>Role-based (RLS) sharing</td></tr>
+</table>
+
+<h2 id="s2-4">2.4 Summary</h2>
+<p>The literature shows that combining attendance, assessment and engagement indicators supports early identification of struggling students, and that a well-designed dimensional model is essential for accurate analytics. Existing college systems record this data but do not analyse it together. The proposed Power BI solution fills this gap with a low-cost, interactive and rule-transparent analytics layer built on standard star-schema and DAX practice.</p>
+
+<!-- ============================================================ CHAPTER 3 -->
+<h1 class="chapter" id="ch3"><small>Chapter 3</small>System Analysis <a class="back-top" href="#contents">↑ contents</a></h1>
+
+<h2 id="s3-1">3.1 Requirement Analysis</h2>
+<h3>3.1.1 Stakeholders and their key questions</h3>
+<table>
+  <tr><th>Stakeholder</th><th>Key questions</th><th>Answered on page</th></tr>
+  <tr><td>Principal / Management</td><td>How is the batch performing overall? Which department needs attention?</td><td>Executive Overview</td></tr>
+  <tr><td>HOD</td><td>Which subjects have low pass rates? How does my department trend across semesters?</td><td>Department &amp; Course</td></tr>
+  <tr><td>Faculty mentor</td><td>Which of my students are at risk, and why?</td><td>At-Risk, Student 360</td></tr>
+  <tr><td>Examination cell</td><td>What is the grade distribution and the backlog count?</td><td>Executive Overview</td></tr>
+  <tr><td>Academic committee</td><td>Does attendance affect results? Do background factors matter?</td><td>Attendance, Demographics</td></tr>
+</table>
+<h3>3.1.2 Functional requirements</h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th></tr>
+  <tr><td>FR1</td><td>The system shall import student, department, course, faculty, semester, grade, marks, attendance and assignment data from CSV files.</td></tr>
+  <tr><td>FR2</td><td>The system shall clean data (data types, blanks → null, consistent names) before loading.</td></tr>
+  <tr><td>FR3</td><td>The system shall calculate SGPA and CGPA as credit-weighted grade-point averages.</td></tr>
+  <tr><td>FR4</td><td>The system shall calculate Pass %, backlog count, all-clear %, attendance %, submission % and on-time %.</td></tr>
+  <tr><td>FR5</td><td>The system shall compute a Risk Score per student and classify it as High / Medium / Low.</td></tr>
+  <tr><td>FR6</td><td>The system shall allow filtering by department, semester, section, gender, course type, residence and risk category.</td></tr>
+  <tr><td>FR7</td><td>The system shall list the hardest subjects (lowest pass %) and show subject-level results with faculty.</td></tr>
+  <tr><td>FR8</td><td>The system shall show the attendance trend by month against the 75% rule.</td></tr>
+  <tr><td>FR9</td><td>The system shall allow drill-through from any student to a Student 360 page.</td></tr>
+  <tr><td>FR10</td><td>The system shall provide page navigation from a Home page and a navigation pane.</td></tr>
+  <tr><td>FR11</td><td>The system shall restrict each HOD to their own department's data (RLS).</td></tr>
+  <tr><td>FR12</td><td>The system shall refresh all visuals when the source files are replaced.</td></tr>
+</table>
+<h3>3.1.3 Non-functional requirements</h3>
+<table>
+  <tr><th>ID</th><th>Category</th><th>Requirement</th></tr>
+  <tr><td>NFR1</td><td>Performance</td><td>Each visual should render in under 2 seconds on a standard laptop (Import mode).</td></tr>
+  <tr><td>NFR2</td><td>Usability</td><td>A first-time user should find any page within 2 clicks; consistent layout, colours and titles.</td></tr>
+  <tr><td>NFR3</td><td>Accuracy</td><td>KPIs must match independent calculations (see <a href="#appC">Appendix C</a>).</td></tr>
+  <tr><td>NFR4</td><td>Security &amp; privacy</td><td>Personal data is visible only to authorised roles; the report is shared through workspace permissions and RLS.</td></tr>
+  <tr><td>NFR5</td><td>Maintainability</td><td>Measures are kept in a dedicated table, named clearly and commented; no hard-coded department lists.</td></tr>
+  <tr><td>NFR6</td><td>Scalability</td><td>The model should handle more batches and years without redesign (add rows, not columns).</td></tr>
+  <tr><td>NFR7</td><td>Accessibility</td><td>Colour is never the only signal: risk levels carry text and icons, and charts have titles and data labels.</td></tr>
+  <tr><td>NFR8</td><td>Portability</td><td>The report opens in Power BI Desktop, the Power BI Service and the Power BI mobile app.</td></tr>
+</table>
+<h3>3.1.4 Hardware and software requirements</h3>
+<div class="grid2">
+<table><tr><th colspan="2">Hardware</th></tr><tr><td>Processor</td><td>Intel i3 / Ryzen 3 or better</td></tr><tr><td>RAM</td><td>8 GB recommended (4 GB minimum)</td></tr><tr><td>Disk</td><td>2 GB free</td></tr><tr><td>Display</td><td>1366 × 768 or higher</td></tr></table>
+<table><tr><th colspan="2">Software</th></tr><tr><td>OS</td><td>Windows 10 / 11 (64-bit)</td></tr><tr><td>BI</td><td>Power BI Desktop (Microsoft Store or download)</td></tr><tr><td>Browser</td><td>Edge / Chrome (wireframes, Power BI Service)</td></tr><tr><td>Optional</td><td>Python 3.x, MS Excel</td></tr></table>
+</div>
+
+<h2 id="s3-2">3.2 Feasibility Study</h2>
+<table>
+  <tr><th>Type</th><th>Assessment</th><th>Verdict</th></tr>
+  <tr><td>Technical</td><td>Power BI Desktop handles millions of rows in Import mode; this model has about 63,000 fact rows (≈3.4 MB of CSV). All required features (DAX, drill-through, RLS) are built in. Students already know basic Excel and SQL concepts.</td><td>Feasible</td></tr>
+  <tr><td>Economic</td><td>Power BI Desktop is free. Publishing needs a Power BI Pro/Fabric licence, which many institutions get through Microsoft 365 Education; the free tier can be used for personal publishing. No server is needed.</td><td>Feasible</td></tr>
+  <tr><td>Operational</td><td>The report answers questions HODs and mentors already ask. Navigation is button-driven and needs no training beyond a 10-minute demo.</td><td>Feasible</td></tr>
+  <tr><td>Schedule</td><td>8 weeks (see the plan below), within one semester's mini-project window.</td><td>Feasible</td></tr>
+  <tr><td>Legal / ethical</td><td>Student records are personal data under India's Digital Personal Data Protection Act, 2023. This project uses synthetic data. A real deployment needs consent and purpose limitation, role-based access, and must never use the risk score to penalise students.</td><td>Feasible with safeguards</td></tr>
+</table>
+<h4>Project schedule (8 weeks)</h4>
+<table>
+  <tr><th>Week</th><th>Activity</th><th>Deliverable</th></tr>
+  <tr><td>1</td><td>Problem study, literature survey, requirements</td><td>Synopsis, Ch. 1–2</td></tr>
+  <tr><td>2</td><td>Data understanding, data dictionary, wireframes</td><td>Ch. 3, wireframes</td></tr>
+  <tr><td>3</td><td>Power Query cleaning, data model, date table</td><td>Labs 1–3, model diagram</td></tr>
+  <tr><td>4</td><td>Calculated columns and DAX measures</td><td>Labs 4–5</td></tr>
+  <tr><td>5–6</td><td>Report pages, navigation, drill-through</td><td>Labs 6–13</td></tr>
+  <tr><td>7</td><td>Testing, validation, publishing, RLS</td><td>Lab 14, test cases</td></tr>
+  <tr><td>8</td><td>Documentation, presentation, viva preparation</td><td>Final report and demo</td></tr>
+</table>
+
+<h2 id="s3-3">3.3 System Architecture / Design Overview</h2>
+<p>The solution follows a layered BI architecture. Source systems produce CSV extracts. Power Query cleans and loads them into an in-memory semantic model (star schema + DAX). The report layer presents seven pages. The Power BI Service handles publishing, scheduled refresh, sharing and Row-Level Security.</p>
+<figure id="fig3-1"><svg class="diag" data-diag="arch" viewBox="0 0 980 360"></svg><figcaption>Figure 3.1 – System architecture of Student Success Analytics</figcaption></figure>
+<table>
+  <tr><th>Layer</th><th>Components</th><th>Responsibility</th></tr>
+  <tr><td>1. Data source</td><td>Exam cell / ERP (students, marks), attendance system, LMS (assignments) → 9 CSV files</td><td>Provide raw, transactional data</td></tr>
+  <tr><td>2. Data preparation</td><td>Power Query (M)</td><td>Type conversion, null handling, renaming, validation</td></tr>
+  <tr><td>3. Semantic model</td><td>Star schema in VertiPaq, DAX date table, calculated columns, measures</td><td>Single source of truth for all KPIs</td></tr>
+  <tr><td>4. Presentation</td><td>7 report pages, slicers, buttons, drill-through, tooltips</td><td>Interactive analysis</td></tr>
+  <tr><td>5. Distribution &amp; security</td><td>Power BI Service workspace, app, scheduled refresh, RLS roles</td><td>Controlled sharing with stakeholders</td></tr>
+</table>
+
+<!-- ============================================================ CHAPTER 4 -->
+<h1 class="chapter" id="ch4"><small>Chapter 4</small>System Design <a class="back-top" href="#contents">↑ contents</a></h1>
+
+<h2 id="s4-1">4.1 Data Flow Diagrams (DFD)</h2>
+<p>DFDs show how data moves through the system. Circles are <b>processes</b>, rectangles are <b>external entities</b> and open-ended boxes are <b>data stores</b>.</p>
+<h3>4.1.1 Level 0 – Context diagram</h3>
+<figure id="fig4-1"><svg class="diag" data-diag="dfd0" viewBox="0 0 900 380"></svg><figcaption>Figure 4.1 – DFD Level 0 (context diagram)</figcaption></figure>
+<h3>4.1.2 Level 1 – Major processes</h3>
+<figure id="fig4-2"><svg class="diag" data-diag="dfd1" viewBox="0 0 980 440"></svg><figcaption>Figure 4.2 – DFD Level 1</figcaption></figure>
+<table>
+  <tr><th>Process</th><th>Input</th><th>Output</th></tr>
+  <tr><td>1.0 Ingest &amp; clean</td><td>Raw CSV extracts</td><td>Typed, validated tables</td></tr>
+  <tr><td>2.0 Model &amp; calculate</td><td>Clean tables</td><td>Star schema + measures (CGPA, Pass %, Risk Score)</td></tr>
+  <tr><td>3.0 Visualize &amp; interact</td><td>Measures, user filters</td><td>Report pages, drill-through views</td></tr>
+  <tr><td>4.0 Publish &amp; secure</td><td>PBIX file, roles</td><td>Shared report/app with RLS, scheduled refresh</td></tr>
+</table>
+
+<h2 id="s4-2">4.2 UML Diagrams</h2>
+<h3>4.2.1 Use case diagram</h3>
+<figure id="fig4-3"><svg class="diag" data-diag="usecase" viewBox="0 0 980 470"></svg><figcaption>Figure 4.3 – Use case diagram</figcaption></figure>
+<table>
+  <tr><th>Actor</th><th>Description</th></tr>
+  <tr><td>Principal / Management</td><td>Views the institution-level overview and department comparisons.</td></tr>
+  <tr><td>HOD</td><td>Analyses department, subjects and faculty; restricted to own department by RLS.</td></tr>
+  <tr><td>Faculty Mentor</td><td>Monitors at-risk students and opens Student 360 for counselling.</td></tr>
+  <tr><td>Data Administrator</td><td>Refreshes data, publishes the report and manages roles.</td></tr>
+</table>
+<h3>4.2.2 Class diagram</h3>
+<p>Each table in the model is treated as a class: columns are attributes and the main DAX measures are operations. Multiplicities match the relationships in the data model.</p>
+<figure id="fig4-4"><svg class="diag" data-diag="class" viewBox="0 0 1000 560"></svg><figcaption>Figure 4.4 – Class diagram (entity classes of the analytics model)</figcaption></figure>
+<h3>4.2.3 Sequence diagram – filtering and drill-through</h3>
+<figure id="fig4-5"><svg class="diag" data-diag="seq" viewBox="0 0 980 520"></svg><figcaption>Figure 4.5 – Sequence diagram: a mentor filters the At-Risk page and drills through to Student 360</figcaption></figure>
+
+<h2 id="s4-3">4.3 Database Design</h2>
+<p>The model is a <b>star schema</b>, the design Microsoft recommends for Power BI [8]. <b>Fact tables</b> store measurable events at a defined grain. <b>Dimension tables</b> store descriptive attributes used for filtering and grouping. All relationships are <b>one-to-many (1:*)</b> with <b>single</b> cross-filter direction (dimension → fact).</p>
+<figure id="fig4-6"><a href="images/data_model.png"><img src="images/data_model.png" alt="Power BI data model diagram showing three fact tables (FactAttendance, FactMarks, FactAssignments) in the centre connected to seven dimension tables"></a>
+<figcaption>Figure 4.6 – Data model (star schema) as seen in Power BI Model view. Click to open full size.</figcaption></figure>
+<h3>4.3.1 Tables and grain</h3>
+<table>
+  <tr><th>Table</th><th>Type</th><th>Grain (one row per…)</th><th class="n">Rows</th><th>Primary key</th></tr>
+  <tr><td>FactMarks</td><td>Fact</td><td>student × course (one exam result)</td><td class="n">9,600</td><td>MarkID</td></tr>
+  <tr><td>FactAttendance</td><td>Fact</td><td>student × course × month</td><td class="n">38,400</td><td>AttendanceID</td></tr>
+  <tr><td>FactAssignments</td><td>Fact</td><td>student × theory course × assignment (2 per course)</td><td class="n">14,400</td><td>AssignmentID</td></tr>
+  <tr><td>DimStudent</td><td>Dimension</td><td>student</td><td class="n">300</td><td>StudentID</td></tr>
+  <tr><td>DimDepartment</td><td>Dimension</td><td>department</td><td class="n">5</td><td>DepartmentID</td></tr>
+  <tr><td>DimCourse</td><td>Dimension</td><td>course offering (department × semester × subject)</td><td class="n">160</td><td>CourseID</td></tr>
+  <tr><td>DimFaculty</td><td>Dimension</td><td>faculty member</td><td class="n">40</td><td>FacultyID</td></tr>
+  <tr><td>DimSemester</td><td>Dimension</td><td>semester</td><td class="n">4</td><td>SemesterID</td></tr>
+  <tr><td>DimGrade</td><td>Dimension</td><td>grade letter</td><td class="n">8</td><td>Grade</td></tr>
+  <tr><td>DimDate</td><td>Dimension (DAX)</td><td>calendar day (1 Jul 2024 – 30 Jun 2026)</td><td class="n">730</td><td>Date</td></tr>
+</table>
+<h3>4.3.2 Relationships</h3>
+<table>
+  <tr><th>#</th><th>From (one side)</th><th>To (many side)</th><th>Cardinality</th><th>Direction</th></tr>
+  <tr><td>1</td><td>DimDepartment[DepartmentID]</td><td>DimStudent[DepartmentID]</td><td>1 : *</td><td>Single</td></tr>
+  <tr><td>2–4</td><td>DimStudent[StudentID]</td><td>FactMarks, FactAttendance, FactAssignments [StudentID]</td><td>1 : *</td><td>Single</td></tr>
+  <tr><td>5–7</td><td>DimCourse[CourseID]</td><td>FactMarks, FactAttendance, FactAssignments [CourseID]</td><td>1 : *</td><td>Single</td></tr>
+  <tr><td>8–10</td><td>DimSemester[SemesterID]</td><td>FactMarks, FactAttendance, FactAssignments [SemesterID]</td><td>1 : *</td><td>Single</td></tr>
+  <tr><td>11</td><td>DimFaculty[FacultyID]</td><td>FactMarks[FacultyID]</td><td>1 : *</td><td>Single</td></tr>
+  <tr><td>12</td><td>DimGrade[Grade]</td><td>FactMarks[Grade]</td><td>1 : *</td><td>Single</td></tr>
+  <tr><td>13</td><td>DimDate[Date]</td><td>FactAttendance[MonthStartDate]</td><td>1 : *</td><td>Single</td></tr>
+  <tr><td>14</td><td>DimDate[Date]</td><td>FactAssignments[DueDate]</td><td>1 : *</td><td>Single</td></tr>
+</table>
+<div class="box warn"><b>Design decision – relationships deliberately NOT created</b>DimCourse and DimFaculty both contain a <code>DepartmentID</code>, and DimCourse contains a <code>SemesterID</code>. Linking them to DimDepartment/DimSemester would create a second filter path to the fact tables (for example Department → Course → FactMarks <i>and</i> Department → Student → FactMarks). Power BI would then set one relationship as inactive, or the results would become ambiguous. Department analysis therefore always uses the <b>student's</b> department, which is the correct business meaning: "how are CSE students doing".</div>
+<h3>4.3.3 Normalisation note</h3>
+<p>Operational databases are normalised (3NF) to avoid update anomalies. Analytical star schemas are intentionally <b>denormalised</b>: for example, a course's credits sit in DimCourse rather than in a separate credits table. This gives fewer joins, simpler DAX and better compression in VertiPaq. DimStudent → DimDepartment is a small "snowflake" kept for clarity. It could be flattened by merging DeptCode into DimStudent in Power Query. The full column list is in <a href="#appB">Appendix B – Data Dictionary</a>.</p>
+
+<h2 id="s4-4">4.4 Interface Design</h2>
+<p>The interface was designed <b>wireframe-first</b>. Each page was mocked up in HTML with the real numbers from the dataset, and each visual is labelled with the Power BI visual to use. Open the <a href="wireframes/index.html">interactive wireframes</a> to explore them (hover over charts for tooltips).</p>
+<h4>Design principles applied</h4>
+<ul>
+  <li><b>16:9 canvas (1280 × 720)</b>, the default Power BI page size, with a fixed <b>left navigation pane</b> on every page.</li>
+  <li><b>Top-down reading order (Z-pattern):</b> title and slicers → KPI cards → main charts → detail tables.</li>
+  <li><b>One question per visual</b>, stated in its title (for example "Pass % by department").</li>
+  <li><b>Consistent colours:</b> one fixed colour per department everywhere; red/amber/green reserved <i>only</i> for risk, always with a text label or icon.</li>
+  <li><b>Right chart for the job:</b> lines for trends over semesters/months, bars for comparisons, scatter for relationships, a matrix with colour scale for two-way comparisons, tables for lists to act on.</li>
+  <li><b>Reference lines</b> for rules (75% attendance, CGPA 6.0) so users immediately see who is below the threshold.</li>
+</ul>
+<div class="thumbs">
+  <a href="wireframes/index.html"><img src="images/wf_p1_home.png" alt="Home page wireframe"><br>Page 1 – Home</a>
+  <a href="wireframes/p2_overview.html"><img src="images/wf_p2_overview.png" alt="Executive Overview wireframe"><br>Page 2 – Executive Overview</a>
+  <a href="wireframes/p3_department_course.html"><img src="images/wf_p3_department_course.png" alt="Department and Course wireframe"><br>Page 3 – Department &amp; Course</a>
+  <a href="wireframes/p4_attendance_engagement.html"><img src="images/wf_p4_attendance.png" alt="Attendance and Engagement wireframe"><br>Page 4 – Attendance &amp; Engagement</a>
+  <a href="wireframes/p5_at_risk.html"><img src="images/wf_p5_at_risk.png" alt="At-Risk Students wireframe"><br>Page 5 – At-Risk Students</a>
+  <a href="wireframes/p6_demographics.html"><img src="images/wf_p6_demographics.png" alt="Demographics wireframe"><br>Page 6 – Demographics &amp; Admission</a>
+  <a href="wireframes/p7_student360.html"><img src="images/wf_p7_student360.png" alt="Student 360 wireframe"><br>Page 7 – Student 360 (drill-through)</a>
+</div>
+<h4>Colour theme</h4>
+<table>
+  <tr><th>Role</th><th>Colour</th><th>Hex</th></tr>
+  <tr><td>Navigation pane / headings</td><td><span style="background:#1d2b4a;color:#fff;padding:0 10px">■</span></td><td>#1D2B4A</td></tr>
+  <tr><td>Primary data colour / CSE</td><td><span style="color:#257de0">■■■</span></td><td>#257DE0</td></tr>
+  <tr><td>CSM · ECE · EEE · MECH</td><td><span style="color:#f47230">■</span> <span style="color:#00b894">■</span> <span style="color:#f2a600">■</span> <span style="color:#ee7fac">■</span></td><td>#F47230 · #00B894 · #F2A600 · #EE7FAC</td></tr>
+  <tr><td>Risk High / Medium / Low</td><td><span style="color:#c93a3a">■</span> <span style="color:#e0a106">■</span> <span style="color:#2a8a3e">■</span></td><td>#C93A3A · #E0A106 · #2A8A3E</td></tr>
+  <tr><td>Page background / cards</td><td><span style="background:#f4f6f9;border:1px solid #ddd;padding:0 10px">&nbsp;</span> <span style="background:#fff;border:1px solid #ddd;padding:0 10px">&nbsp;</span></td><td>#F4F6F9 · #FFFFFF</td></tr>
+</table>
+
+<!-- ============================================================ CHAPTER 5 -->
+<h1 class="chapter" id="ch5"><small>Chapter 5</small>Implementation <a class="back-top" href="#contents">↑ contents</a></h1>
+
+<h2 id="s5-1">5.1 Module Description</h2>
+<table>
+  <tr><th>Module</th><th>Description</th><th>Lab</th></tr>
+  <tr><td><b>M1 – Data acquisition</b></td><td>Generates or collects the nine CSV extracts. In this project <a href="scripts/generate_data.py">generate_data.py</a> simulates realistic data: student ability is linked to Intermediate % and department, attendance affects marks, harder subjects (Mathematics, EMF, DAA) have lower pass rates, and assignment behaviour follows ability and attendance.</td><td>–</td></tr>
+  <tr><td><b>M2 – Data preparation (ETL)</b></td><td>Power Query imports each file, promotes headers, sets data types (Date, Whole number, Decimal, Text), converts blank EAPCETRank/Score/SubmissionDate to null, and checks keys for uniqueness.</td><td><a href="#lab1">1</a></td></tr>
+  <tr><td><b>M3 – Data modelling</b></td><td>Creates 14 one-to-many relationships, the DAX date table, sort-by-column settings, hides technical keys and organises a dedicated <code>_Measures</code> table.</td><td><a href="#lab2">2</a>, <a href="#lab3">3</a></td></tr>
+  <tr><td><b>M4 – Calculation layer</b></td><td>Student-level calculated columns (Student CGPA, Risk Score, Risk Category, bands) and about 30 measures (GPA, CGPA, Pass %, Attendance %, Dept Rank, dynamic titles).</td><td><a href="#lab4">4</a>, <a href="#lab5">5</a></td></tr>
+  <tr><td><b>M5 – Visualization</b></td><td>Seven report pages built from the wireframes, using cards, line, column, bar, scatter, donut, matrix and table visuals with conditional formatting.</td><td><a href="#lab7">7–13</a></td></tr>
+  <tr><td><b>M6 – Interactivity</b></td><td>Slicers, edit interactions, navigation buttons, drill-through to Student 360, tooltips and a "clear all slicers" button.</td><td><a href="#lab6">6</a>, <a href="#lab13">13</a></td></tr>
+  <tr><td><b>M7 – Deployment &amp; security</b></td><td>Publish to the Power BI Service, configure RLS roles (HOD per department), test as role, schedule refresh.</td><td><a href="#lab14">14</a></td></tr>
+</table>
+
+<h2 id="s5-2">5.2 Code Snippets</h2>
+<h4>(a) Data generation – the marks model (Python, excerpt from generate_data.py)</h4>
+<pre><code># percentage score depends on ability, subject difficulty, faculty, attendance and semester
+pct = (64.5 + 10 * s["ability"] + c["diff"] + fac["effect"] + 0.32 * (att_pct - 80)
+       + SEM_EFFECT[c["SemesterID"]] + trend * (c["SemesterID"] - 2.5) + random.gauss(0, 7))
+internal = int(clip(round(40 * pct / 100 + 5 + random.gauss(0, 2.5)), 6, 40))
+external = int(clip(round(60 * pct / 100 - 4 + random.gauss(0, 4)), 0, 60))
+total = internal + external
+# JNTU-style pass rule: external >= 21 (35%) AND total >= 40
+if external >= 21 and total >= 40:
+    (grade, gp), result = grade_of(total), "Pass"
+else:
+    grade, gp, result = "F", 0, "Fail"</code></pre>
+<h4>(b) Power Query (M) – cleaning DimStudent</h4>
+<pre><code>let
+    Source   = Csv.Document(File.Contents("C:\SSA\data\DimStudent.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+    Headers  = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+    Blanks   = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"EAPCETRank"}),
+    Typed    = Table.TransformColumnTypes(Blanks, {
+                 {"StudentID", type text}, {"StudentName", type text}, {"Gender", type text},
+                 {"DateOfBirth", type date}, {"DepartmentID", type text}, {"Section", type text},
+                 {"BatchYear", Int64.Type}, {"AdmissionType", type text}, {"EAPCETRank", Int64.Type},
+                 {"IntermediatePct", type number}, {"SSCGPA", type number}, {"Category", type text},
+                 {"Residence", type text}, {"HomeDistrict", type text}, {"SchoolMedium", type text},
+                 {"ParentIncomeBand", type text}}),
+    Trimmed  = Table.TransformColumns(Typed, {{"StudentName", Text.Trim, type text}})
+in
+    Trimmed</code></pre>
+<h4>(c) DAX – credit-weighted GPA and CGPA</h4>
+<pre><code>Credit Points = SUMX ( FactMarks, FactMarks[GradePoint] * RELATED ( DimCourse[Credits] ) )
+
+Credits Registered = SUMX ( FactMarks, RELATED ( DimCourse[Credits] ) )
+
+GPA = DIVIDE ( [Credit Points], [Credits Registered] )      -- SGPA when one semester is in context
+
+CGPA = CALCULATE ( [GPA], REMOVEFILTERS ( DimSemester ) )   -- all semesters, ignores semester slicer</code></pre>
+<h4>(d) DAX – Risk Score (calculated column in DimStudent)</h4>
+<pre><code>Risk Score =
+VAR _cgpa = DimStudent[Student CGPA]
+VAR _att  = DimStudent[Student Attendance %]
+VAR _back = DimStudent[Student Backlogs]
+VAR _sub  = DimStudent[Student Submission %]
+RETURN
+    IF ( _cgpa &lt; 6, 35, 0 )
+        + IF ( _att &lt; 0.75, 30, 0 )
+        + IF ( _back &gt;= 3, 25, 0 )
+        + IF ( _sub &lt; 0.70, 10, 0 )</code></pre>
+<h4>(e) DAX – rank within department (handles the drill-through context correctly)</h4>
+<pre><code>Dept Rank =
+VAR _dept = SELECTEDVALUE ( DimStudent[DepartmentID] )
+RETURN
+    IF (
+        HASONEVALUE ( DimStudent[StudentID] ),
+        RANKX ( FILTER ( ALL ( DimStudent ), DimStudent[DepartmentID] = _dept ), [CGPA] )
+    )</code></pre>
+<p>The complete set of DAX is in <a href="#lab3">Lab 3</a> (date table), <a href="#lab4">Lab 4</a> (calculated columns) and <a href="#lab5">Lab 5</a> (measures).</p>
+
+<h2 id="s5-3">5.3 Integration and Testing</h2>
+<p><b>Integration</b> happens in three steps. The nine queries load into one model. The relationships connect the dimensions to the facts. The measures are then used across all seven pages, with drill-through linking Page 5 to Page 7. Testing used three levels:</p>
+<ul>
+  <li><b>Unit testing (data &amp; measures):</b> each table's row count and key uniqueness; each measure checked against an independent calculation (Python/Excel). The expected values are in <a href="#appC">Appendix C</a>.</li>
+  <li><b>Integration testing (filters):</b> slicers, cross-highlighting and drill-through return consistent numbers across pages.</li>
+  <li><b>User acceptance testing:</b> a "HOD" and a "mentor" (classmates) complete tasks such as "find the three weakest subjects in ECE" and give feedback.</li>
+</ul>
+<table>
+  <tr><th>TC</th><th>Test case</th><th>Steps</th><th>Expected result</th><th>Actual / Status</th></tr>
+  <tr><td>TC01</td><td>Row counts after load</td><td>Table view → check row count in the status bar</td><td>FactMarks 9,600 · FactAttendance 38,400 · FactAssignments 14,400 · DimStudent 300</td><td>[fill]</td></tr>
+  <tr><td>TC02</td><td>Key uniqueness</td><td>Power Query → Column profile on StudentID / CourseID</td><td>Distinct = Unique = row count</td><td>[fill]</td></tr>
+  <tr><td>TC03</td><td>Total Students card</td><td>Page 2, no filters</td><td>300</td><td>[fill]</td></tr>
+  <tr><td>TC04</td><td>Average CGPA</td><td>Page 2, no filters</td><td>6.96</td><td>[fill]</td></tr>
+  <tr><td>TC05</td><td>Pass %</td><td>Page 2, no filters</td><td>94.7%</td><td>[fill]</td></tr>
+  <tr><td>TC06</td><td>Department slicer</td><td>Select CSE</td><td>Avg CGPA 7.15, Pass % 95.9%, Students 60</td><td>[fill]</td></tr>
+  <tr><td>TC07</td><td>Semester GPA</td><td>Overview line chart, all departments</td><td>I-I 6.73 · I-II 7.09 · II-I 6.78 · II-II 7.25</td><td>[fill]</td></tr>
+  <tr><td>TC08</td><td>Attendance rule</td><td>Page 4 card "Students below 75%"</td><td>42</td><td>[fill]</td></tr>
+  <tr><td>TC09</td><td>Risk classification</td><td>Page 5 cards</td><td>High 51 · Medium 28 · Low 221</td><td>[fill]</td></tr>
+  <tr><td>TC10</td><td>Drill-through</td><td>Page 5 → right-click 24QR1A0203 → Drill through → Student 360</td><td>Sahithi Pinnamaneni, EEE, CGPA 5.95, 1 backlog, Medium risk</td><td>[fill]</td></tr>
+  <tr><td>TC11</td><td>Divide-by-zero safety</td><td>Filter a combination with no rows (e.g. Lab + Semester filter on Assignments)</td><td>Visuals show blank, not an error</td><td>[fill]</td></tr>
+  <tr><td>TC12</td><td>Row-Level Security</td><td>Modeling → View as → role HOD_CSE</td><td>Only CSE data visible; Total Students = 60</td><td>[fill]</td></tr>
+  <tr><td>TC13</td><td>Navigation</td><td>Ctrl + click each Home tile / nav button</td><td>Opens the correct page</td><td>[fill]</td></tr>
+  <tr><td>TC14</td><td>Refresh</td><td>Replace the CSVs with regenerated data → Refresh</td><td>All visuals update with no errors</td><td>[fill]</td></tr>
+</table>
+<p class="box tip"><b>Tip</b>Record the "Actual" column from <b>your</b> Power BI file. If a number differs, check the measure against Lab 5 and the filters on the visual (visual-level filters are the most common cause).</p>
+
+<!-- ============================================================ CHAPTER 6 -->
+<h1 class="chapter" id="ch6"><small>Chapter 6</small>Results and Discussion <a class="back-top" href="#contents">↑ contents</a></h1>
+
+<h2 id="s6-1">6.1 Output Screens</h2>
+<div class="box warn"><b>Replace these with your own screenshots</b>The figures below are the wireframes, drawn with the same data your Power BI report will show, so your numbers should match. For the final report, take a screenshot of each Power BI page (<span class="menu">File → Export → Export to PDF</span> or Win + Shift + S) and replace the images, keeping the figure numbers and captions.</div>
+<figure><a href="wireframes/index.html"><img src="images/wf_p1_home.png" alt="Home page"></a><figcaption>Figure 6.1 – Page 1: Home / navigation</figcaption></figure>
+<figure><a href="wireframes/p2_overview.html"><img src="images/wf_p2_overview.png" alt="Executive overview page"></a><figcaption>Figure 6.2 – Page 2: Executive Overview</figcaption></figure>
+<figure><a href="wireframes/p3_department_course.html"><img src="images/wf_p3_department_course.png" alt="Department and course page"></a><figcaption>Figure 6.3 – Page 3: Department &amp; Course Performance</figcaption></figure>
+<figure><a href="wireframes/p4_attendance_engagement.html"><img src="images/wf_p4_attendance.png" alt="Attendance page"></a><figcaption>Figure 6.4 – Page 4: Attendance &amp; Engagement</figcaption></figure>
+<figure><a href="wireframes/p5_at_risk.html"><img src="images/wf_p5_at_risk.png" alt="At-risk page"></a><figcaption>Figure 6.5 – Page 5: At-Risk Students (Early Warning)</figcaption></figure>
+<figure><a href="wireframes/p6_demographics.html"><img src="images/wf_p6_demographics.png" alt="Demographics page"></a><figcaption>Figure 6.6 – Page 6: Demographics &amp; Admission Insights</figcaption></figure>
+<figure><a href="wireframes/p7_student360.html"><img src="images/wf_p7_student360.png" alt="Student 360 page"></a><figcaption>Figure 6.7 – Page 7: Student 360 (drill-through)</figcaption></figure>
+
+<h3>6.1.1 Key findings from the dashboard</h3>
+<table>
+  <tr><th>#</th><th>Finding</th><th>Evidence (page)</th><th>Suggested action</th></tr>
+  <tr><td>1</td><td>The batch is healthy overall: average CGPA <b>6.96</b>, pass rate <b>94.7%</b>. But only <b>51.3%</b> of students are all-clear, and there are <b>506</b> backlogs in total.</td><td>Overview</td><td>Track all-clear %, not just pass %.</td></tr>
+  <tr><td>2</td><td>CSE leads (CGPA 7.15, pass 95.9%). <b>MECH</b> has the lowest CGPA (6.72), the lowest attendance (79.8%) and the most high-risk students (16).</td><td>Overview, Dept &amp; Course</td><td>Department-level mentoring drive in MECH.</td></tr>
+  <tr><td>3</td><td>GPA dips in the odd semesters: I-I <b>6.73</b> and II-I <b>6.78</b>, against <b>7.09</b> and <b>7.25</b> in the even semesters. These are the transition into engineering and the first core-subject semester.</td><td>Overview, matrix</td><td>Bridge course before I-I; extra tutorials in II-I.</td></tr>
+  <tr><td>4</td><td>Mathematics-type subjects are the hardest: Discrete Mathematics (CSE) and Applied Physics (MECH) at <b>81.7%</b> pass, and Matrices &amp; Calculus has the lowest pass rate among first-year common subjects (<b>87.7%</b>).</td><td>Dept &amp; Course</td><td>Remedial classes and question banks for these subjects.</td></tr>
+  <tr><td>5</td><td>Labs pass at <b>99.1%</b> vs theory <b>93.3%</b>. Backlogs come almost entirely from theory papers.</td><td>Dept &amp; Course</td><td>Focus support on theory examinations.</td></tr>
+  <tr><td>6</td><td>Attendance and CGPA move together: students with ≥ 85% attendance average <b>7.99</b>, against <b>4.92</b> for those below 65%. <b>42</b> students are below the 75% rule.</td><td>Attendance</td><td>Weekly attendance alerts to mentors and parents.</td></tr>
+  <tr><td>7</td><td>Attendance dips in December (<b>79.0%</b>) and May (<b>79.4%</b>), the pre-examination and festival months.</td><td>Attendance</td><td>Schedule revision sessions instead of new topics.</td></tr>
+  <tr><td>8</td><td>Only <b>64.3%</b> of assignments are submitted on time; <b>20.5%</b> are never submitted.</td><td>Attendance</td><td>LMS reminders; count submission in internals.</td></tr>
+  <tr><td>9</td><td>Entry marks are the strongest background signal: Intermediate ≥ 90% → CGPA <b>7.79</b>, below 70% → <b>4.99</b>. Convenor admits average 7.07 vs Management 6.67. Gender, residence and income show little difference (within about 0.3).</td><td>Demographics</td><td>Bridge courses for low-entry-score admits.</td></tr>
+  <tr><td>10</td><td><b>51</b> students (17%) are High risk and <b>28</b> are Medium. Most High-risk students combine low attendance with 3+ backlogs.</td><td>At-Risk</td><td>Assign mentors; review fortnightly.</td></tr>
+</table>
+<div class="box"><b>Correlation is not causation</b>The attendance–CGPA relationship is strong, but this data cannot prove that attendance <i>causes</i> better grades: motivated students may simply attend more. Present the findings as associations that justify interventions to be tested.</div>
+
+<h2 id="s6-2">6.2 Performance Analysis</h2>
+<h4>(a) Model size and refresh</h4>
+<table>
+  <tr><th>Item</th><th class="n">Value</th></tr>
+  <tr><td>Source data (9 CSV files)</td><td class="n">≈ 3.4 MB</td></tr>
+  <tr><td>Total rows loaded</td><td class="n">≈ 63,250</td></tr>
+  <tr><td>Storage mode</td><td class="n">Import (VertiPaq, columnar compression)</td></tr>
+  <tr><td>Expected PBIX size</td><td class="n">roughly 1 MB (record yours: <span class="menu">File → Info</span> or file properties)</td></tr>
+  <tr><td>Full refresh time</td><td class="n">a few seconds on a typical laptop (record yours)</td></tr>
+</table>
+<h4>(b) Visual response time – measure with Performance Analyzer</h4>
+<ol class="steps">
+  <li>Open <span class="menu">View → Performance analyzer</span> → <b>Start recording</b>.</li>
+  <li>Go to a page and click <b>Refresh visuals</b>. Each visual lists <i>DAX query</i>, <i>Visual display</i> and <i>Other</i> times in milliseconds.</li>
+  <li>Record the slowest visual on each page in the table below. On this model, every visual should stay well under the 2-second target (NFR1).</li>
+</ol>
+<table>
+  <tr><th>Page</th><th>Slowest visual</th><th class="n">DAX query (ms)</th><th class="n">Total (ms)</th><th>Meets NFR1?</th></tr>
+  <tr><td>Executive Overview</td><td>[fill]</td><td class="n">[fill]</td><td class="n">[fill]</td><td>[fill]</td></tr>
+  <tr><td>Dept &amp; Course</td><td>[fill]</td><td class="n">[fill]</td><td class="n">[fill]</td><td>[fill]</td></tr>
+  <tr><td>Attendance</td><td>[fill – usually the scatter]</td><td class="n">[fill]</td><td class="n">[fill]</td><td>[fill]</td></tr>
+  <tr><td>At-Risk</td><td>[fill]</td><td class="n">[fill]</td><td class="n">[fill]</td><td>[fill]</td></tr>
+  <tr><td>Student 360</td><td>[fill]</td><td class="n">[fill]</td><td class="n">[fill]</td><td>[fill]</td></tr>
+</table>
+<h4>(c) Optimisation techniques used</h4>
+<ul>
+  <li><b>Star schema with single-direction relationships</b>: short, unambiguous filter paths.</li>
+  <li><b>Student-level values as calculated columns</b> (Risk Score, CGPA band): computed once at refresh, so slicing by risk is instant.</li>
+  <li><b>DIVIDE()</b> instead of "/": safe and optimised for blanks and zero.</li>
+  <li><b>Variables (VAR)</b> in DAX so expressions are evaluated once.</li>
+  <li><b>Filtering columns, not tables</b>: <code>CALCULATE([x], FactMarks[Result] = "Pass")</code> instead of <code>FILTER(FactMarks, …)</code>.</li>
+  <li><b>Correct data types</b> (whole numbers, dates) and hidden unused key columns. This improves compression and reduces confusion.</li>
+  <li><b>Fewer visuals per page</b> (≤ 8), as each visual sends at least one query.</li>
+</ul>
+
+<h2 id="s6-3">6.3 Comparisons</h2>
+<h4>(a) Proposed system vs existing approaches</h4>
+<table>
+  <tr><th>Criterion</th><th>Manual Excel</th><th>ERP fixed reports</th><th>Proposed Power BI</th></tr>
+  <tr><td>Time to prepare a department review</td><td>3–4 hours</td><td>30–60 min (export + format)</td><td>Under 1 minute (refresh + filter)</td></tr>
+  <tr><td>Combines marks + attendance + assignments</td><td>Manual VLOOKUPs</td><td>No</td><td>Yes (one model)</td></tr>
+  <tr><td>Credit-weighted CGPA</td><td>Often wrong</td><td>Yes</td><td>Yes (DAX)</td></tr>
+  <tr><td>Interactive drill-down to student</td><td>No</td><td>Limited</td><td>Yes (drill-through)</td></tr>
+  <tr><td>Early-warning risk flag</td><td>No</td><td>No</td><td>Yes</td></tr>
+  <tr><td>Role-based access</td><td>No</td><td>Yes</td><td>Yes (RLS)</td></tr>
+  <tr><td>Cost</td><td>Low</td><td>High (licence)</td><td>Low (Desktop free)</td></tr>
+</table>
+<p style="font-size:13px;color:#55606e">Timings for the manual and ERP approaches are typical estimates for discussion. Replace them with figures from your own department if available.</p>
+<h4>(b) Department comparison (from the model)</h4>
+<table>
+  <tr><th>Dept</th><th class="n">Avg CGPA</th><th class="n">Pass %</th><th class="n">Attendance %</th><th class="n">All-clear %</th><th class="n">High risk</th></tr>
+  <tr><td>CSE</td><td class="n">7.15</td><td class="n">95.9%</td><td class="n">83.0%</td><td class="n" id="ac-CSE"></td><td class="n">5</td></tr>
+  <tr><td>CSM</td><td class="n">7.05</td><td class="n">94.6%</td><td class="n">83.5%</td><td class="n" id="ac-CSM"></td><td class="n">9</td></tr>
+  <tr><td>ECE</td><td class="n">6.86</td><td class="n">93.9%</td><td class="n">82.1%</td><td class="n" id="ac-ECE"></td><td class="n">13</td></tr>
+  <tr><td>EEE</td><td class="n">7.03</td><td class="n">95.2%</td><td class="n">83.2%</td><td class="n" id="ac-EEE"></td><td class="n">8</td></tr>
+  <tr><td>MECH</td><td class="n">6.72</td><td class="n">94.0%</td><td class="n">79.8%</td><td class="n" id="ac-MECH"></td><td class="n">16</td></tr>
+</table>
+
+<!-- ============================================================ CHAPTER 7 -->
+<h1 class="chapter" id="ch7"><small>Chapter 7</small>Conclusion and Future Work <a class="back-top" href="#contents">↑ contents</a></h1>
+<h2 id="s7-1">7.1 Conclusion</h2>
+<p>This project designed and implemented <b>Student Success Analytics</b>, an interactive Power BI solution that turns routine academic records into actionable insight. Nine data sources were cleaned in Power Query and modelled as a star schema with three fact tables and seven dimensions. About thirty DAX measures and calculated columns implement academic rules correctly, including credit-weighted SGPA/CGPA, the pass rule, attendance eligibility and rank within department. The seven-page report lets management, HODs and mentors move from a batch-level overview to a single student in two clicks.</p>
+<p>The analysis showed that attendance and entry qualification are strongly associated with CGPA, that mathematics-heavy subjects and odd semesters are the main pressure points, and that 51 students (17%) need immediate support. The transparent, rule-based risk score makes it possible to act <i>before</i> results are declared, which the existing manual and ERP-based approaches cannot do. The project met all its objectives and gave practical experience of the complete BI lifecycle.</p>
+<h2 id="s7-2">7.2 Limitations</h2>
+<ul>
+  <li><b>Synthetic data:</b> patterns are realistic but simulated. Conclusions must be re-validated on real institutional data.</li>
+  <li><b>Single batch, four semesters:</b> no year-on-year or cross-batch comparison yet.</li>
+  <li><b>No supplementary results:</b> a backlog stays a backlog even if the student later cleared it.</li>
+  <li><b>Rule-based risk score:</b> the weights (35/30/25/10) are expert judgement, not learned from outcomes.</li>
+  <li><b>Batch (CSV) refresh:</b> the data is only as fresh as the latest extract; there is no live ERP connection.</li>
+  <li><b>Department via student:</b> courses taught by another department (for example Mathematics faculty teaching CSE) are attributed to the student's department.</li>
+</ul>
+<h2 id="s7-3">7.3 Future Enhancements</h2>
+<ol>
+  <li><b>Predictive model:</b> train a logistic regression or decision-tree model (Python or Azure ML) on past batches to predict failure probability, and show it next to the rule-based score.</li>
+  <li><b>Live data:</b> connect to the college ERP database (SQL Server or MySQL) through an on-premises data gateway with scheduled refresh, or use Microsoft Fabric.</li>
+  <li><b>Multiple batches and years:</b> add BatchYear slicers, year-on-year trends and cohort analysis.</li>
+  <li><b>Supplementary exam handling:</b> an <code>AttemptNo</code> column and an "is latest attempt" flag to track backlog clearance.</li>
+  <li><b>Dynamic RLS:</b> map faculty emails to departments or mentees so that each mentor sees only their own students (USERPRINCIPALNAME()).</li>
+  <li><b>Alerts:</b> Power BI data alerts or Power Automate flows that email mentors when a student's risk becomes High.</li>
+  <li><b>Natural-language Q&amp;A and Copilot</b> so users can ask "which ECE subjects have pass % below 85?".</li>
+  <li><b>Placement and skills data</b> to link academic performance with career outcomes.</li>
+  <li><b>Student-facing mobile view</b> with each student's own progress (mobile layout + RLS).</li>
+</ol>
+
+<!-- ============================================================ CHAPTER 8 -->
+<h1 class="chapter" id="ch8"><small>Chapter 8</small>References / Bibliography <a class="back-top" href="#contents">↑ contents</a></h1>
+<ol>
+  <li>Arnold, K. E., &amp; Pistilli, M. D. (2012). Course Signals at Purdue: Using learning analytics to increase student success. <i>Proceedings of the 2nd International Conference on Learning Analytics and Knowledge (LAK '12)</i>, 267–270. ACM.</li>
+  <li>Siemens, G., &amp; Long, P. (2011). Penetrating the fog: Analytics in learning and education. <i>EDUCAUSE Review</i>, 46(5), 30–40.</li>
+  <li>Romero, C., &amp; Ventura, S. (2010). Educational data mining: A review of the state of the art. <i>IEEE Transactions on Systems, Man, and Cybernetics, Part C</i>, 40(6), 601–618.</li>
+  <li>Ferguson, R. (2012). Learning analytics: Drivers, developments and challenges. <i>International Journal of Technology Enhanced Learning</i>, 4(5/6), 304–317.</li>
+  <li>Kimball, R., &amp; Ross, M. (2013). <i>The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling</i> (3rd ed.). Wiley.</li>
+  <li>Russo, M., &amp; Ferrari, A. (2019). <i>The Definitive Guide to DAX</i> (2nd ed.). Microsoft Press.</li>
+  <li>Microsoft. <i>Power BI documentation</i>. <a href="https://learn.microsoft.com/power-bi/">https://learn.microsoft.com/power-bi/</a></li>
+  <li>Microsoft. <i>Understand star schema and the importance for Power BI</i>. <a href="https://learn.microsoft.com/power-bi/guidance/star-schema">https://learn.microsoft.com/power-bi/guidance/star-schema</a></li>
+  <li>Microsoft. <i>DAX function reference</i>. <a href="https://learn.microsoft.com/dax/">https://learn.microsoft.com/dax/</a></li>
+  <li>Microsoft. <i>Set up drillthrough in Power BI reports</i>. <a href="https://learn.microsoft.com/power-bi/create-reports/desktop-drillthrough">https://learn.microsoft.com/power-bi/create-reports/desktop-drillthrough</a></li>
+  <li>Baker, R. S., &amp; Inventado, P. S. (2014). Educational data mining and learning analytics. In J. A. Larusson &amp; B. White (Eds.), <i>Learning Analytics: From Research to Practice</i> (pp. 61–75). Springer.</li>
+  <li>Few, S. (2013). <i>Information Dashboard Design: Displaying Data for At-a-Glance Monitoring</i> (2nd ed.). Analytics Press.</li>
+  <li>Knaflic, C. N. (2015). <i>Storytelling with Data: A Data Visualization Guide for Business Professionals</i>. Wiley.</li>
+  <li>Microsoft. <i>Row-level security (RLS) with Power BI</i>. <a href="https://learn.microsoft.com/fabric/security/service-admin-row-level-security">https://learn.microsoft.com/fabric/security/service-admin-row-level-security</a></li>
+  <li>Ministry of Education, Government of India (2020). <i>National Education Policy 2020</i>.</li>
+  <li>Government of India (2023). <i>The Digital Personal Data Protection Act, 2023</i>.</li>
+  <li>Jawaharlal Nehru Technological University Hyderabad. <i>B.Tech R22 Academic Regulations</i> (grading, credits and attendance rules used to model the dataset).</li>
+</ol>
+
+<!-- ============================================================ CHAPTER 9 -->
+<h1 class="chapter" id="ch9"><small>Chapter 9</small>Summary of the Power BI Pages <a class="back-top" href="#contents">↑ contents</a></h1>
+<table>
+  <tr><th style="width:24%">Page</th><th>Summary</th></tr>
+  <tr><td><b>1. Home</b><br><a href="wireframes/index.html">wireframe</a> · <a href="#lab7">lab</a></td><td>The landing page introduces the project and the batch (300 students, 5 departments, 160 courses) and provides six navigation tiles. Each tile is a button with a page-navigation action, so users reach any analysis in one click.</td></tr>
+  <tr><td><b>2. Executive Overview</b><br><a href="wireframes/p2_overview.html">wireframe</a> · <a href="#lab8">lab</a></td><td>Six KPI cards summarise the batch: students, average CGPA, pass %, backlogs, attendance % and high-risk count. A line chart compares semester GPA by department, while column and bar charts show pass % by department, the grade distribution and the indicative class (distinction/first/second) earned.</td></tr>
+  <tr><td><b>3. Department &amp; Course</b><br><a href="wireframes/p3_department_course.html">wireframe</a> · <a href="#lab9">lab</a></td><td>A department scorecard and a colour-scaled department × semester GPA matrix show where each department stands. The ten hardest theory subjects, with faculty, pass % and fail counts, plus a first-year common-subject comparison, tell HODs which subjects need remedial support.</td></tr>
+  <tr><td><b>4. Attendance &amp; Engagement</b><br><a href="wireframes/p4_attendance_engagement.html">wireframe</a> · <a href="#lab10">lab</a></td><td>Tracks monthly attendance against the 75% eligibility line and counts students below it. A scatter of attendance vs CGPA (one dot per student), average CGPA by attendance band and an assignment-status donut show how attendance and engagement relate to results.</td></tr>
+  <tr><td><b>5. At-Risk Students</b><br><a href="wireframes/p5_at_risk.html">wireframe</a> · <a href="#lab11">lab</a></td><td>The early-warning page classifies every student as High, Medium or Low risk from CGPA, attendance, backlogs and assignment submission. A stacked bar shows risk by department, and an action table (with icons) lists the students needing attention. Right-clicking any of them drills through to Student 360.</td></tr>
+  <tr><td><b>6. Demographics &amp; Admission</b><br><a href="wireframes/p6_demographics.html">wireframe</a> · <a href="#lab12">lab</a></td><td>Compares average CGPA across background factors: Intermediate % band, admission type, parent income, gender, residence and school medium, plus the category mix. It shows that entry marks matter far more than other factors, which helps target bridge courses fairly.</td></tr>
+  <tr><td><b>7. Student 360 (drill-through)</b><br><a href="wireframes/p7_student360.html">wireframe</a> · <a href="#lab13">lab</a></td><td>A single-student view reached by drill-through. It shows the profile, CGPA, rank in department, attendance, backlogs and risk badge, then SGPA by semester against the department average, attendance by semester, the latest semester's results and the list of backlog subjects. Mentors use it in counselling sessions.</td></tr>
+</table>
+
+<!-- ============================================================ APPENDIX A – LAB MANUAL -->
+<h1 class="chapter" id="labA"><small>Appendix A</small>Step-by-Step Lab Manual <a class="back-top" href="#contents">↑ contents</a></h1>
+<p>Follow the labs in order: each one builds on the previous. Menu paths are shown like <span class="menu">Home → Get data</span>. Every DAX block has a <b>Copy</b> button. Estimated total time is 10–12 lab hours.</p>
+<div class="box"><b>Before you start</b>
+<ol style="margin:4px 0 0">
+  <li>Install <b>Power BI Desktop</b> (Microsoft Store, or the download from powerbi.microsoft.com). Use the latest version.</li>
+  <li>Copy the project folder to a short path, for example <code>C:\SSA\</code>, so the CSVs are at <code>C:\SSA\data\</code>.</li>
+  <li>Open <a href="wireframes/index.html">wireframes/index.html</a> in a second window. You will copy each page from it.</li>
+  <li>In Power BI Desktop: <span class="menu">File → Options and settings → Options → Regional settings</span> → set the locale to <b>English (India)</b> or English (United States). The CSV dates are ISO format (yyyy-mm-dd), so either works.</li>
+</ol></div>
+
+<!-- ---------------- LAB 1 -->
+<h2 id="lab1">Lab 1 – Import and Clean the Data (Power Query)</h2>
+<ol class="steps">
+  <li>Open Power BI Desktop → <span class="menu">Home → Get data → Text/CSV</span> → choose <code>DimStudent.csv</code> → click <b>Transform Data</b> (not Load).</li>
+  <li>In the Power Query Editor, check that the first row became headers. If not: <span class="menu">Home → Use First Row as Headers</span>.</li>
+  <li>Repeat <span class="menu">Home → New Source → Text/CSV</span> for the other eight files. You now have 9 queries in the left pane.</li>
+  <li>Set data types (click the type icon at the left of each column header). Use the table below.</li>
+  <li><b>DimStudent[EAPCETRank]</b> is blank for Management students. Select the column → <span class="menu">Transform → Replace Values</span> → find value: leave empty, replace with: <code>null</code>. Then set the type to Whole Number.</li>
+  <li>Do the same for <b>FactAssignments[Score]</b> and <b>FactAssignments[SubmissionDate]</b> (blank when "Not Submitted").</li>
+  <li>Turn on profiling: <span class="menu">View → Column quality</span>, <span class="menu">Column distribution</span>, <span class="menu">Column profile</span>, and change "Column profiling based on top 1000 rows" (status bar) to <b>entire data set</b>. Check that the key columns show <i>Distinct = Unique = row count</i> and 0% errors.</li>
+  <li><span class="menu">Home → Close &amp; Apply</span>. Then in <b>Table view</b>, confirm the row counts (status bar, bottom left): FactMarks 9,600 · FactAttendance 38,400 · FactAssignments 14,400 · DimStudent 300 · DimCourse 160 · DimFaculty 40 · DimDepartment 5 · DimSemester 4 · DimGrade 8.</li>
+  <li>Save the file as <code>Student_Success_Analytics.pbix</code>.</li>
+</ol>
+<table>
+  <tr><th>Table</th><th>Columns and the data type to set</th></tr>
+  <tr><td>DimStudent</td><td>DateOfBirth → Date · BatchYear, EAPCETRank → Whole Number · IntermediatePct, SSCGPA → Decimal · all others → Text</td></tr>
+  <tr><td>DimCourse</td><td>SemesterID → Whole Number · Credits → <b>Decimal</b> (labs are 1.5) · others → Text</td></tr>
+  <tr><td>DimFaculty</td><td>ExperienceYears → Whole Number · others → Text</td></tr>
+  <tr><td>DimDepartment</td><td>Intake, EstablishedYear → Whole Number · others → Text</td></tr>
+  <tr><td>DimSemester</td><td>SemesterID → Whole Number · StartDate, EndDate, ExamStartDate, ResultDate → Date · others → Text</td></tr>
+  <tr><td>DimGrade</td><td>GradePoint, MinMarks, MaxMarks, SortOrder → Whole Number · Grade, Remarks → Text</td></tr>
+  <tr><td>FactMarks</td><td>SemesterID, InternalMarks, ExternalMarks, TotalMarks, GradePoint → Whole Number · ResultDate → Date · others → Text</td></tr>
+  <tr><td>FactAttendance</td><td>SemesterID, ClassesConducted, ClassesAttended → Whole Number · MonthStartDate → Date · others → Text</td></tr>
+  <tr><td>FactAssignments</td><td>SemesterID, AssignmentNo, MaxScore, Score → Whole Number · DueDate, SubmissionDate → Date · others → Text</td></tr>
+</table>
+<div class="box warn"><b>Common mistake</b>If Power BI guesses <code>Grade</code> values such as "A+" correctly but turns <code>StudentID</code> into a number, IDs with letters will become errors. Roll numbers are always <b>Text</b>.</div>
+<div class="box check"><b>Checkpoint 1</b>9 tables loaded, row counts match, no error rows in Column quality.</div>
+
+<!-- ---------------- LAB 2 -->
+<h2 id="lab2">Lab 2 – Build the Data Model</h2>
+<ol class="steps">
+  <li>Open <b>Model view</b> (third icon on the left). Power BI may have auto-detected some relationships. Open <span class="menu">Home → Manage relationships</span> and <b>delete any that are not in the list below</b>, especially any linking DimCourse or DimFaculty to DimDepartment or DimSemester.</li>
+  <li>Create the 12 relationships that don't involve DimDate by dragging the key from the dimension onto the matching column in the fact (or use <span class="menu">Manage relationships → New</span>). DimDate is added in Lab 3.</li>
+  <li>For each relationship, check <b>Cardinality = One to many (1:*)</b>, <b>Cross filter direction = Single</b>, and <b>Make this relationship active</b> ticked.</li>
+</ol>
+<table>
+  <tr><th>One side (dimension)</th><th>Many side (fact)</th></tr>
+  <tr><td>DimDepartment[DepartmentID]</td><td>DimStudent[DepartmentID]</td></tr>
+  <tr><td>DimStudent[StudentID]</td><td>FactMarks[StudentID] · FactAttendance[StudentID] · FactAssignments[StudentID]</td></tr>
+  <tr><td>DimCourse[CourseID]</td><td>FactMarks[CourseID] · FactAttendance[CourseID] · FactAssignments[CourseID]</td></tr>
+  <tr><td>DimSemester[SemesterID]</td><td>FactMarks[SemesterID] · FactAttendance[SemesterID] · FactAssignments[SemesterID]</td></tr>
+  <tr><td>DimFaculty[FacultyID]</td><td>FactMarks[FacultyID]</td></tr>
+  <tr><td>DimGrade[Grade]</td><td>FactMarks[Grade]</td></tr>
+</table>
+<ol class="steps" start="4">
+  <li><b>Sort-by-column</b> (Table view → select column → <span class="menu">Column tools → Sort by column</span>):
+    <code>DimSemester[SemesterName]</code> by <code>SemesterID</code>; <code>DimGrade[Grade]</code> by <code>SortOrder</code>. Without this, semesters sort alphabetically (I-I, I-II, II-I, II-II happens to work, but grades would sort A, A+, Ab, B…).</li>
+  <li><b>Hide foreign keys in fact tables</b> (right-click → <i>Hide in report view</i>): StudentID, CourseID, SemesterID, FacultyID, Grade, MonthStartDate, DueDate in the fact tables. Users then always filter through dimensions.</li>
+  <li><b>Create a measure table:</b> <span class="menu">Home → Enter data</span> → name it <code>_Measures</code> → Load. You will put all measures here (Lab 5). After adding the first measure, delete its dummy "Column1"; the table icon changes to a calculator.</li>
+  <li><b>Format columns:</b> IntermediatePct → 1 decimal; Credits → 1 decimal; DimStudent[DateOfBirth] → dd-mm-yyyy.</li>
+  <li>Arrange the diagram like <a href="images/data_model.png">Figure 4.6</a> (facts in the middle). Take a screenshot for your report.</li>
+</ol>
+<div class="box check"><b>Checkpoint 2</b>12 active 1:* single-direction relationships; no dotted (inactive) lines; Model view matches Figure 4.6 (without DimDate yet).</div>
+
+<!-- ---------------- LAB 3 -->
+<h2 id="lab3">Lab 3 – Create the Date Table (DAX)</h2>
+<ol class="steps">
+  <li><span class="menu">Modeling → New table</span> and paste:</li>
+</ol>
+<pre><code>DimDate =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2024, 7, 1 ), DATE ( 2026, 6, 30 ) ),   -- AY 2024-25 and 2025-26
+    "Year", YEAR ( [Date] ),
+    "MonthNo", MONTH ( [Date] ),
+    "MonthName", FORMAT ( [Date], "MMM" ),
+    "Month-Year", FORMAT ( [Date], "MMM YY" ),
+    "YearMonth", YEAR ( [Date] ) * 100 + MONTH ( [Date] ),
+    "Quarter", "Q" &amp; QUARTER ( [Date] ),
+    "AcademicYear",
+        IF (
+            MONTH ( [Date] ) &gt;= 7,
+            YEAR ( [Date] ) &amp; "-" &amp; RIGHT ( YEAR ( [Date] ) + 1, 2 ),
+            YEAR ( [Date] ) - 1 &amp; "-" &amp; RIGHT ( YEAR ( [Date] ), 2 )
+        )
+)</code></pre>
+<ol class="steps" start="2">
+  <li>Select DimDate → <span class="menu">Table tools → Mark as date table</span> → Date column = <code>Date</code>.</li>
+  <li>Sort <code>Month-Year</code> by <code>YearMonth</code>, and <code>MonthName</code> by <code>MonthNo</code>.</li>
+  <li>Create the relationships <code>DimDate[Date]</code> → <code>FactAttendance[MonthStartDate]</code> and <code>DimDate[Date]</code> → <code>FactAssignments[DueDate]</code> (1:*, single).</li>
+</ol>
+<div class="box"><b>Why not CALENDARAUTO()?</b>CALENDARAUTO scans <i>every</i> date column in the model, including DimStudent[DateOfBirth] (2005–2007). It would produce years of irrelevant dates. An explicit range keeps the table small and the slicers clean.</div>
+
+<!-- ---------------- LAB 4 -->
+<h2 id="lab4">Lab 4 – Calculated Columns in DimStudent</h2>
+<p>These columns hold a <b>fixed value per student</b> (across all semesters), so they can be used on axes, legends and slicers. Create the measures of Lab 5 first: the columns below reference them. In practice, do Lab 5 sections A–C, then return here. Select DimStudent → <span class="menu">Table tools → New column</span> for each.</p>
+<pre><code>Student CGPA = [CGPA]
+
+Student Attendance % = [Attendance %]
+
+Student Backlogs = [Backlog Count] + 0          -- "+ 0" turns BLANK into 0
+
+Student Submission % = [Submission %]</code></pre>
+<div class="box"><b>Concept – context transition</b>A measure used inside a calculated column is wrapped in an implicit CALCULATE. That converts the current row (this student) into a filter, so <code>[CGPA]</code> returns <i>this student's</i> CGPA. Because DimStudent is on the one side of its relationships (StudentID is unique), Power BI uses only StudentID for the transition. That is why these columns do not cause a circular dependency. <b>Create the relationships (Lab 2) before these columns.</b></div>
+<pre><code>Risk Score =
+VAR _cgpa = DimStudent[Student CGPA]
+VAR _att  = DimStudent[Student Attendance %]
+VAR _back = DimStudent[Student Backlogs]
+VAR _sub  = DimStudent[Student Submission %]
+RETURN
+    IF ( _cgpa &lt; 6, 35, 0 )          -- low CGPA
+        + IF ( _att &lt; 0.75, 30, 0 )  -- below attendance rule
+        + IF ( _back &gt;= 3, 25, 0 )   -- 3 or more backlogs
+        + IF ( _sub &lt; 0.70, 10, 0 )  -- poor assignment discipline
+
+Risk Category =
+SWITCH ( TRUE (),
+    DimStudent[Risk Score] &gt;= 70, "High",
+    DimStudent[Risk Score] &gt;= 30, "Medium",
+    "Low"
+)
+
+Risk Sort = SWITCH ( DimStudent[Risk Category], "High", 1, "Medium", 2, 3 )
+
+CGPA Class =
+SWITCH ( TRUE (),
+    DimStudent[Student CGPA] &gt;= 7.5, "First Class with Distinction",
+    DimStudent[Student CGPA] &gt;= 6.5, "First Class",
+    DimStudent[Student CGPA] &gt;= 5.5, "Second Class",
+    DimStudent[Student CGPA] &gt;= 5.0, "Pass Class",
+    "Below Pass"
+)
+
+CGPA Class Sort =
+SWITCH ( DimStudent[CGPA Class],
+    "First Class with Distinction", 1, "First Class", 2, "Second Class", 3, "Pass Class", 4, 5 )
+
+Attendance Band =
+SWITCH ( TRUE (),
+    DimStudent[Student Attendance %] &gt;= 0.85, "&gt;= 85%",
+    DimStudent[Student Attendance %] &gt;= 0.75, "75-85%",
+    DimStudent[Student Attendance %] &gt;= 0.65, "65-75%",
+    "&lt; 65%"
+)
+
+Attendance Band Sort =
+SWITCH ( DimStudent[Attendance Band], "&lt; 65%", 1, "65-75%", 2, "75-85%", 3, 4 )
+
+Intermediate Band =
+SWITCH ( TRUE (),
+    DimStudent[IntermediatePct] &gt;= 90, "&gt;= 90",
+    DimStudent[IntermediatePct] &gt;= 80, "80-90",
+    DimStudent[IntermediatePct] &gt;= 70, "70-80",
+    "&lt; 70"
+)
+
+Intermediate Band Sort =
+SWITCH ( DimStudent[Intermediate Band], "&lt; 70", 1, "70-80", 2, "80-90", 3, 4 )
+
+Income Sort =
+SWITCH ( DimStudent[ParentIncomeBand], "Below 2.5 L", 1, "2.5 L - 5 L", 2, "5 L - 10 L", 3, 4 )</code></pre>
+<ol class="steps">
+  <li>Set <b>Sort by column</b>: Risk Category by Risk Sort, CGPA Class by CGPA Class Sort, Attendance Band by Attendance Band Sort, Intermediate Band by Intermediate Band Sort, ParentIncomeBand by Income Sort. Then hide the five sort columns.</li>
+  <li>Format: Student CGPA → 2 decimals; Student Attendance % and Student Submission % → Percentage, 1 decimal.</li>
+</ol>
+<div class="box check"><b>Checkpoint 4</b>In Table view, filter Risk Category: High = 51 rows, Medium = 28, Low = 221. Student 24QR1A0203 has Student CGPA 5.95 and Risk Score 45.</div>
+
+<!-- ---------------- LAB 5 -->
+<h2 id="lab5">Lab 5 – DAX Measures</h2>
+<p>Select the <code>_Measures</code> table → <span class="menu">Table tools → New measure</span>, paste one measure at a time, and set the format shown in the comment (<span class="menu">Measure tools → Format</span>). You can group them into display folders (Model view → measure → Properties → Display folder): <i>Results</i>, <i>GPA</i>, <i>Attendance</i>, <i>Assignments</i>, <i>Risk</i>, <i>Titles</i>.</p>
+<h3>A. Results</h3>
+<pre><code>Total Students = COUNTROWS ( DimStudent )                                   -- Whole number
+
+Subject Attempts = COUNTROWS ( FactMarks )                                  -- Whole number
+
+Subjects Passed = CALCULATE ( COUNTROWS ( FactMarks ), FactMarks[Result] = "Pass" )
+
+Backlog Count = CALCULATE ( COUNTROWS ( FactMarks ), FactMarks[Result] = "Fail" )   -- includes Absent
+
+Pass % = DIVIDE ( [Subjects Passed], [Subject Attempts] )                   -- Percentage, 1 dp
+
+Avg Marks = AVERAGE ( FactMarks[TotalMarks] )                               -- Decimal, 1 dp
+
+Avg Internal = AVERAGE ( FactMarks[InternalMarks] )                         -- out of 40
+
+Avg External = AVERAGE ( FactMarks[ExternalMarks] )                         -- out of 60
+
+All-Clear Students =
+COUNTROWS ( FILTER ( VALUES ( DimStudent[StudentID] ), [Backlog Count] = 0 ) )   -- BLANK = 0 is TRUE
+
+All-Clear % = DIVIDE ( [All-Clear Students], [Total Students] )            -- Percentage, 1 dp</code></pre>
+<h3>B. GPA and rank</h3>
+<pre><code>Credits Registered = SUMX ( FactMarks, RELATED ( DimCourse[Credits] ) )
+
+Credits Earned = CALCULATE ( [Credits Registered], FactMarks[Result] = "Pass" )
+
+Credit Points = SUMX ( FactMarks, FactMarks[GradePoint] * RELATED ( DimCourse[Credits] ) )
+
+GPA = DIVIDE ( [Credit Points], [Credits Registered] )                     -- Decimal, 2 dp (SGPA per semester)
+
+CGPA = CALCULATE ( [GPA], REMOVEFILTERS ( DimSemester ) )                  -- Decimal, 2 dp
+
+Avg CGPA = AVERAGEX ( VALUES ( DimStudent[StudentID] ), [CGPA] )           -- Decimal, 2 dp
+
+GPA Change vs Prev Sem =
+VAR _sem  = MAX ( DimSemester[SemesterID] )
+VAR _prev = CALCULATE ( [GPA], DimSemester[SemesterID] = _sem - 1 )
+RETURN IF ( NOT ISBLANK ( _prev ), [GPA] - _prev )                        -- +0.00;-0.00
+
+Dept Avg GPA =
+VAR _dept = SELECTEDVALUE ( DimStudent[DepartmentID] )
+RETURN
+    CALCULATE ( [GPA], REMOVEFILTERS ( DimStudent ), DimStudent[DepartmentID] = _dept )
+
+Dept Rank =
+VAR _dept = SELECTEDVALUE ( DimStudent[DepartmentID] )
+RETURN
+    IF (
+        HASONEVALUE ( DimStudent[StudentID] ),
+        RANKX ( FILTER ( ALL ( DimStudent ), DimStudent[DepartmentID] = _dept ), [CGPA] )
+    )</code></pre>
+<div class="box"><b>Why credit-weighted?</b>A 4-credit Mathematics paper must count more than a 1.5-credit lab. <code>AVERAGE(GradePoint)</code> would treat them equally and overstate the GPA of students who do well in labs. In this model a failed subject counts as 0 grade points over its registered credits, so CGPA reflects backlogs. (Some universities compute SGPA only after all subjects are cleared; mention this in your viva.)</div>
+<div class="box warn"><b>Why not ALLEXCEPT in Dept Rank?</b><code>RANKX(ALLEXCEPT(DimStudent, DimStudent[DepartmentID]), [CGPA])</code> looks right, but on the drill-through page the filter is on <i>StudentID</i>, not DepartmentID. ALLEXCEPT removes the StudentID filter and finds no department filter to keep, so it ranks against all 300 students. Capturing the department in a variable first gives the correct rank within the department.</div>
+<h3>C. Attendance and assignments</h3>
+<pre><code>Classes Conducted = SUM ( FactAttendance[ClassesConducted] )
+
+Classes Attended = SUM ( FactAttendance[ClassesAttended] )
+
+Attendance % = DIVIDE ( [Classes Attended], [Classes Conducted] )          -- Percentage, 1 dp
+
+Students Below 75% =
+COUNTROWS ( FILTER ( VALUES ( DimStudent[StudentID] ), [Attendance %] &lt; 0.75 ) )
+
+Assignments Total = COUNTROWS ( FactAssignments )
+
+Submission % =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( FactAssignments ), FactAssignments[Status] &lt;&gt; "Not Submitted" ),
+    [Assignments Total]
+)                                                                          -- Percentage, 1 dp
+
+On-Time % =
+DIVIDE ( CALCULATE ( COUNTROWS ( FactAssignments ), FactAssignments[Status] = "On Time" ), [Assignments Total] )
+
+Avg Assignment Score = AVERAGE ( FactAssignments[Score] )                  -- out of 10, blanks ignored</code></pre>
+<h3>D. Risk</h3>
+<pre><code>High Risk Students = CALCULATE ( [Total Students], DimStudent[Risk Category] = "High" )
+
+Medium Risk Students = CALCULATE ( [Total Students], DimStudent[Risk Category] = "Medium" )
+
+Low Risk Students = CALCULATE ( [Total Students], DimStudent[Risk Category] = "Low" )
+
+At-Risk % = DIVIDE ( [High Risk Students] + [Medium Risk Students], [Total Students] )
+
+Risk Colour =
+SWITCH ( SELECTEDVALUE ( DimStudent[Risk Category] ),
+    "High", "#C93A3A", "Medium", "#E0A106", "Low", "#2A8A3E", "#55606E" )</code></pre>
+<h3>E. Dynamic titles</h3>
+<pre><code>Page Title =
+"Academic Performance – "
+    &amp; IF (
+        ISFILTERED ( DimDepartment[DeptCode] ),
+        CONCATENATEX ( VALUES ( DimDepartment[DeptCode] ), DimDepartment[DeptCode], ", " ),
+        "All Departments"
+    )
+
+Student Title =
+SELECTEDVALUE ( DimStudent[StudentName], "Select a student" )
+    &amp; "  |  " &amp; SELECTEDVALUE ( DimStudent[StudentID] )</code></pre>
+<div class="box check"><b>Checkpoint 5</b>Put these measures in a <b>Card</b> each on a blank page and compare: Total Students 300 · Avg CGPA 6.96 · Pass % 94.7% · Backlog Count 506 · Attendance % 82.3% · Students Below 75% 42 · Submission % 79.5% · On-Time % 64.3%. The full list is in <a href="#appC">Appendix C</a>. Delete the test page afterwards.</div>
+
+<!-- ---------------- LAB 6 -->
+<h2 id="lab6">Lab 6 – Theme, Page Setup and Navigation Pane</h2>
+<ol class="steps">
+  <li><span class="menu">View → Themes → Browse for themes</span> → select <a href="theme/SSA_theme.json">theme/SSA_theme.json</a>. This applies the department colours, the light-grey page background and white rounded visual cards.</li>
+  <li>Create 7 pages (rename by double-clicking the tab): <i>Home</i>, <i>Executive Overview</i>, <i>Department &amp; Course</i>, <i>Attendance &amp; Engagement</i>, <i>At-Risk Students</i>, <i>Demographics</i>, <i>Student 360</i>. Keep the canvas at <span class="menu">Format page → Canvas settings → 16:9</span>.</li>
+  <li>On the Home page draw the navigation pane: <span class="menu">Insert → Shapes → Rectangle</span>, position 0,0, size 176 × 720, fill <b>#1D2B4A</b>, no border. Add a text box "Student Success Analytics" in white.</li>
+  <li><span class="menu">Insert → Buttons → Navigator → Page navigator</span>. Power BI creates one button per page. In <span class="menu">Format → Visual → Grid layout</span> set Orientation = <b>Vertical</b>. Under <i>Pages</i>, turn off <b>Show hidden pages</b>. Style: text white; <i>Selected</i> state fill #257DE0; <i>Hover</i> state fill #2B3D66.</li>
+  <li>Add a <b>Clear all slicers</b> button: <span class="menu">Insert → Buttons → Clear all slicers</span>. Place it at the bottom of the pane.</li>
+  <li>Select the rectangle, title, navigator and button → <span class="menu">Ctrl + C</span> → paste on every other page (Power BI asks to sync; it keeps the same position).</li>
+  <li>Slicers that should apply to all pages (Department): <span class="menu">View → Sync slicers</span> → tick <i>Sync</i> for the pages where the slicer appears.</li>
+</ol>
+<div class="box tip"><b>Tip</b>In Power BI Desktop, press <b>Ctrl + click</b> to follow a button. In the Power BI Service a normal click works.</div>
+
+<!-- ---------------- LAB 7 -->
+<h2 id="lab7">Lab 7 – Page 1: Home <span class="pill">wireframe: <a href="wireframes/index.html">index.html</a></span></h2>
+<ol class="steps">
+  <li>Banner: <span class="menu">Insert → Shapes → Rectangle</span> across the top, fill #1D2B4A → add a text box with the title (24 pt, white) and subtitle (12 pt).</li>
+  <li>Four <b>Card</b> visuals: Total Students, plus three text cards (Departments 5, Courses 160, Result records 9,600). For text cards use <span class="menu">Insert → Text box</span>, or measures such as <code>Courses = COUNTROWS(DimCourse)</code>.</li>
+  <li>Six tiles: <span class="menu">Insert → Buttons → Blank</span>. Under <span class="menu">Format → Button → Text</span>, type "Executive Overview" plus a short description. Under <span class="menu">Action</span> turn on → Type = <b>Page navigation</b> → Destination = the page. Repeat for each page.</li>
+  <li>Add a text box at the bottom with usage instructions (copy from the wireframe).</li>
+</ol>
+
+<!-- ---------------- LAB 8 -->
+<h2 id="lab8">Lab 8 – Page 2: Executive Overview <span class="pill">wireframe: <a href="wireframes/p2_overview.html">p2_overview.html</a></span></h2>
+<table>
+  <tr><th>#</th><th>Visual</th><th>Fields (drag into the wells)</th><th>Formatting</th></tr>
+  <tr><td>1</td><td>Text box / Card (title)</td><td>Card with measure <code>Page Title</code></td><td>Callout 18 pt bold, left aligned, no background</td></tr>
+  <tr><td>2–5</td><td>Slicer × 4</td><td>DimDepartment[DeptCode] · DimSemester[SemesterName] · DimStudent[Section] · DimStudent[Gender]</td><td>Slicer settings → Style = <b>Dropdown</b>; multi-select with Ctrl</td></tr>
+  <tr><td>6–11</td><td>Card (new) × 6</td><td>Total Students · Avg CGPA · Pass % · Backlog Count · Attendance % · High Risk Students</td><td>Reference label for subtitles (e.g. All-Clear % under Backlogs); High Risk card: red left accent bar</td></tr>
+  <tr><td>12</td><td>Line chart</td><td>X-axis: DimSemester[SemesterName] · Y-axis: <code>GPA</code> · Legend: DimDepartment[DeptCode]</td><td>Y-axis range 6 → 8; Markers on; title "SGPA trend by semester and department"</td></tr>
+  <tr><td>13</td><td>Clustered column</td><td>X-axis: DeptCode · Y-axis: <code>Pass %</code></td><td>Y-axis start 0.8 (80%); Data labels on; tooltip add <code>Backlog Count</code></td></tr>
+  <tr><td>14</td><td>Clustered column</td><td>X-axis: DimGrade[Grade] · Y-axis: <code>Subject Attempts</code></td><td>Columns → Colour → turn on "Show all" → F and Ab = #C93A3A; Data labels on</td></tr>
+  <tr><td>15</td><td>Clustered bar</td><td>Y-axis: DimStudent[CGPA Class] · X-axis: <code>Total Students</code></td><td>Sort by CGPA Class (ascending sort order); Data labels on</td></tr>
+</table>
+<ol class="steps">
+  <li><b>Edit interactions:</b> select the Semester slicer → <span class="menu">Format → Edit interactions</span> → click the <b>None</b> icon on the line chart, so the trend always shows all four semesters.</li>
+  <li>Check: with no filters the cards read 300 · 6.96 · 94.7% · 506 · 82.3% · 51.</li>
+</ol>
+
+<!-- ---------------- LAB 9 -->
+<h2 id="lab9">Lab 9 – Page 3: Department &amp; Course <span class="pill">wireframe: <a href="wireframes/p3_department_course.html">p3_department_course.html</a></span></h2>
+<table>
+  <tr><th>#</th><th>Visual</th><th>Fields</th><th>Formatting</th></tr>
+  <tr><td>1–3</td><td>Slicers</td><td>DeptCode · SemesterName · DimCourse[CourseType]</td><td>Dropdown</td></tr>
+  <tr><td>4</td><td>Table – Department scorecard</td><td>DeptCode · Total Students · Avg CGPA · Pass % · Attendance % · All-Clear % · Backlog Count · High Risk Students</td><td>Cell elements → High Risk Students → Font colour by rules (&gt; 10 red)</td></tr>
+  <tr><td>5</td><td>Matrix – GPA heat map</td><td>Rows: DeptCode · Columns: SemesterName · Values: <code>GPA</code></td><td>Cell elements → Background colour → <b>Gradient</b> (lowest #E6F0FD → highest #1757AC); turn off row/column subtotals</td></tr>
+  <tr><td>6</td><td>Table – 10 hardest subjects</td><td>DimCourse[CourseID] · CourseName · DeptCode · SemesterName · DimFaculty[FacultyName] · Pass % · Avg Marks · Backlog Count</td><td>Filter pane (this visual): CourseType = Theory; CourseID → Filter type <b>Top N</b> → <b>Bottom 10</b> by <code>Pass %</code>. Pass % → Data bars</td></tr>
+  <tr><td>7</td><td>Clustered bar – first-year subjects</td><td>Y-axis: DimCourse[CourseName] · X-axis: <code>Pass %</code></td><td>Visual filters: SemesterName in {I-I, I-II}; CourseType = Theory. Sort ascending by Pass %. X-axis start 0.8</td></tr>
+  <tr><td>8–9</td><td>Card × 2</td><td><code>Pass %</code> with visual filter CourseType = Theory / = Lab</td><td>Titles "Theory pass %" and "Lab pass %"</td></tr>
+</table>
+<div class="box"><b>Why include CourseID in the hardest-subjects table?</b>Five departments share course <i>names</i> such as "Matrices and Calculus". Top N on CourseName would merge them. CourseID keeps each department's offering separate. When several courses tie at the same pass % (for example 85.0%), the 10th row may differ from the wireframe.</div>
+
+<!-- ---------------- LAB 10 -->
+<h2 id="lab10">Lab 10 – Page 4: Attendance &amp; Engagement <span class="pill">wireframe: <a href="wireframes/p4_attendance_engagement.html">p4_attendance_engagement.html</a></span></h2>
+<table>
+  <tr><th>#</th><th>Visual</th><th>Fields</th><th>Formatting</th></tr>
+  <tr><td>1–3</td><td>Slicers</td><td>DeptCode · SemesterName · DimStudent[Residence]</td><td>Dropdown</td></tr>
+  <tr><td>4–7</td><td>Card × 4</td><td>Attendance % · Students Below 75% · Submission % · On-Time %</td><td>"Below 75%" card with red accent</td></tr>
+  <tr><td>8</td><td>Line chart</td><td>X-axis: DimDate[Month-Year] · Y-axis: <code>Attendance %</code></td><td>X-axis type Categorical; Y-axis 0.70 → 0.90. <b>Analytics pane</b> (magnifier icon) → <b>Constant line</b> = 0.75, red dashed, label "75% eligibility rule"</td></tr>
+  <tr><td>9</td><td>Scatter chart</td><td>Values: DimStudent[StudentID] · X-axis: <code>Attendance %</code> · Y-axis: <code>CGPA</code> · Tooltips: StudentName, DeptCode</td><td>Analytics → X-axis constant line 0.75 and Y-axis constant line 6, both red dashed; marker size 6</td></tr>
+  <tr><td>10</td><td>Clustered column</td><td>X-axis: DimStudent[Attendance Band] · Y-axis: <code>Avg CGPA</code> · Tooltips: Total Students</td><td>Y-axis 0 → 10; data labels</td></tr>
+  <tr><td>11</td><td>Donut chart</td><td>Legend: FactAssignments[Status] · Values: <code>Assignments Total</code></td><td>Colours: On Time #257DE0, Late #F2A600, Not Submitted #C93A3A; Detail labels = category + percent</td></tr>
+</table>
+<div class="box tip"><b>Insight to write down</b>Read the bands: ≥ 85% attendance → Avg CGPA 7.99, &lt; 65% → 4.92. This is the strongest single chart in the report for your viva.</div>
+
+<!-- ---------------- LAB 11 -->
+<h2 id="lab11">Lab 11 – Page 5: At-Risk Students <span class="pill">wireframe: <a href="wireframes/p5_at_risk.html">p5_at_risk.html</a></span></h2>
+<table>
+  <tr><th>#</th><th>Visual</th><th>Fields</th><th>Formatting</th></tr>
+  <tr><td>1–3</td><td>Slicers</td><td>DeptCode · DimStudent[Risk Category] (default select High + Medium) · Section</td><td>Risk slicer as Tile/Buttons style</td></tr>
+  <tr><td>4–7</td><td>Card × 4</td><td>High Risk Students · Medium Risk Students · Low Risk Students · At-Risk %</td><td>Edit interactions: Risk slicer → <b>None</b> on these cards so they always show all three counts</td></tr>
+  <tr><td>8</td><td>Stacked bar</td><td>Y-axis: DeptCode · X-axis: Total Students · Legend: Risk Category</td><td>Colours High #C93A3A, Medium #E0A106, Low #2A8A3E; data labels; Edit interactions: Risk slicer → None</td></tr>
+  <tr><td>9</td><td>Table – action list</td><td>StudentID · StudentName · DeptCode · Student CGPA · Student Attendance % · Student Backlogs · Student Submission % · Risk Score · Risk Category</td><td>Sort by Risk Score descending. Cell elements: <b>Icons</b> on Risk Score (rules ≥ 70 red ▲, ≥ 30 amber ●, else green ✔); <b>Font colour → Field value</b> = <code>Risk Colour</code> on Risk Category; font colour rules for CGPA &lt; 6, Attendance &lt; 0.75, Backlogs ≥ 3 → red</td></tr>
+  <tr><td>10</td><td>Text box</td><td>Risk rules (copy from the wireframe)</td><td>Explains the score, which keeps it transparent and ethical</td></tr>
+</table>
+<p>The table will list 79 students (High + Medium). To match the wireframe exactly, add a Top N filter: StudentID → Top 15 by Risk Score. Students tied at the same score may appear in a different order.</p>
+
+<!-- ---------------- LAB 12 -->
+<h2 id="lab12">Lab 12 – Page 6: Demographics &amp; Admission <span class="pill">wireframe: <a href="wireframes/p6_demographics.html">p6_demographics.html</a></span></h2>
+<table>
+  <tr><th>#</th><th>Visual</th><th>Fields</th><th>Formatting</th></tr>
+  <tr><td>1–3</td><td>Slicers</td><td>DeptCode · DimStudent[Category] · DimStudent[HomeDistrict]</td><td>Dropdown</td></tr>
+  <tr><td>4</td><td>Clustered column</td><td>X: DimStudent[Intermediate Band] · Y: <code>Avg CGPA</code> · Tooltips: Total Students</td><td>Y 0 → 10</td></tr>
+  <tr><td>5</td><td>Clustered bar</td><td>Y: DimStudent[AdmissionType] · X: <code>Avg CGPA</code></td><td>X 0 → 10</td></tr>
+  <tr><td>6</td><td>Clustered column</td><td>X: DimStudent[ParentIncomeBand] · Y: <code>Avg CGPA</code></td><td>Sorted by Income Sort (Lab 4)</td></tr>
+  <tr><td>7</td><td>Clustered bar + <b>field parameter</b></td><td>See steps below · X: <code>Avg CGPA</code></td><td>Lets one chart switch between Gender / Residence / School medium</td></tr>
+  <tr><td>8</td><td>Clustered column</td><td>X: DimStudent[Category] · Y: Total Students · Tooltips: Avg CGPA</td><td>Data labels</td></tr>
+  <tr><td>9</td><td>Smart narrative or Text box</td><td><span class="menu">Insert → Smart narrative</span>, or type the insights</td><td>Include the "support, not labels" note</td></tr>
+</table>
+<ol class="steps">
+  <li><span class="menu">Modeling → New parameter → Fields</span> → name <code>Compare By</code> → add DimStudent[Gender], DimStudent[Residence], DimStudent[SchoolMedium] → tick <i>Add slicer to this page</i> → Create.</li>
+  <li>Put <code>Compare By</code> on the Y-axis of visual 7 and <code>Avg CGPA</code> on the X-axis. Choosing a value in the new slicer switches the chart's category.</li>
+</ol>
+<div class="box warn"><b>Ethics reminder</b>Background factors (category, income, gender) should be used to <b>allocate support</b>, never to predict or label individual students. Say this explicitly in your report and viva.</div>
+
+<!-- ---------------- LAB 13 -->
+<h2 id="lab13">Lab 13 – Page 7: Student 360 (Drill-through) <span class="pill">wireframe: <a href="wireframes/p7_student360.html">p7_student360.html</a></span></h2>
+<ol class="steps">
+  <li>On the Student 360 page, select the page canvas (click empty space) → in the <b>Visualizations</b> pane find <b>Drill through</b> → drag <code>DimStudent[StudentID]</code> into "Add drill-through fields here". Keep <i>Keep all filters</i> on.</li>
+  <li>Power BI adds a <b>Back</b> button automatically (top left). Keep it.</li>
+  <li>Right-click the page tab → <b>Hide page</b>. Users reach it only by drill-through, so it never shows "all students" by mistake.</li>
+  <li>Build the visuals:</li>
+</ol>
+<table>
+  <tr><th>#</th><th>Visual</th><th>Fields</th><th>Formatting</th></tr>
+  <tr><td>1</td><td>Card (title)</td><td><code>Student Title</code></td><td>18 pt bold</td></tr>
+  <tr><td>2</td><td>Card – risk badge</td><td>DimStudent[Risk Category] (First)</td><td>Callout value → Colour → fx → Field value = <code>Risk Colour</code></td></tr>
+  <tr><td>3</td><td>Multi-row card</td><td>Gender · AdmissionType · IntermediatePct · Residence · HomeDistrict</td><td>Title "Profile"</td></tr>
+  <tr><td>4–8</td><td>Card × 5</td><td>CGPA · Dept Rank · Attendance % · Backlog Count · Submission %</td><td>Conditional colour: CGPA &lt; 6 red; Attendance &lt; 0.75 red</td></tr>
+  <tr><td>9</td><td>Line chart</td><td>X: SemesterName · Y: <code>GPA</code> and <code>Dept Avg GPA</code></td><td>Dept Avg GPA line: grey, dashed (Lines → Series → Line style); Y 4 → 10</td></tr>
+  <tr><td>10</td><td>Clustered column</td><td>X: SemesterName · Y: <code>Attendance %</code></td><td>Analytics → Constant line 0.75; Columns colour rule: &lt; 0.75 red</td></tr>
+  <tr><td>11</td><td>Table – semester results</td><td>CourseName · CourseType · Credits · TotalMarks · Grade · Result</td><td>Visual filter SemesterName = II-II; font colour rule Result = "Fail" → red, "Pass" → green. Set TotalMarks to <b>Don't summarize</b></td></tr>
+  <tr><td>12</td><td>Table – backlog subjects</td><td>CourseName · SemesterName · TotalMarks · Grade</td><td>Visual filter FactMarks[Result] = Fail</td></tr>
+</table>
+<ol class="steps" start="5">
+  <li><b>Test:</b> go to the At-Risk page → right-click any row → <span class="menu">Drill through → Student 360</span>. For 24QR1A0203 you should see Sahithi Pinnamaneni, EEE, CGPA 5.95, Dept Rank 51, attendance 80.8%, 1 backlog (Data Structures, I-II), Medium risk.</li>
+  <li>Drill-through also works from the scatter chart (Page 4) and any table that contains StudentID.</li>
+</ol>
+<div class="box tip"><b>Optional – report page tooltip</b>Create a small page (Page information → Allow use as tooltip, canvas "Tooltip") with a student's CGPA, attendance and risk. Then on the scatter chart set <span class="menu">Format → Properties → Tooltips → Type = Report page</span>. Hovering a dot shows a mini profile.</div>
+
+<!-- ---------------- LAB 14 -->
+<h2 id="lab14">Lab 14 – Test, Publish and Secure (RLS)</h2>
+<h4>A. Validate</h4>
+<ol class="steps">
+  <li>Run the test cases in <a href="#s5-3">Section 5.3</a> and compare with <a href="#appC">Appendix C</a>. Fill in the "Actual" column.</li>
+  <li>Run <span class="menu">View → Performance analyzer</span> on each page and record the timings in <a href="#s6-2">Section 6.2</a>.</li>
+</ol>
+<h4>B. Row-Level Security (one role per HOD)</h4>
+<ol class="steps">
+  <li><span class="menu">Modeling → Manage roles → New</span> → name <code>HOD_CSE</code> → table <b>DimDepartment</b> → switch to the DAX editor and enter:</li>
+</ol>
+<pre><code>[DeptCode] = "CSE"</code></pre>
+<ol class="steps" start="2">
+  <li>Repeat for HOD_CSM, HOD_ECE, HOD_EEE and HOD_MECH. The filter flows DimDepartment → DimStudent → all fact tables.</li>
+  <li>Test: <span class="menu">Modeling → View as → HOD_CSE</span>. Total Students should be 60 and only CSE should appear. Stop viewing afterwards.</li>
+</ol>
+<h4>C. Publish</h4>
+<ol class="steps">
+  <li><span class="menu">Home → Publish</span> → sign in with your college Microsoft 365 account → choose <i>My workspace</i> or a project workspace.</li>
+  <li>In the Power BI Service open the <b>semantic model</b> → <span class="menu">… → Security</span> → add HOD users or groups to each role.</li>
+  <li>Data refresh: for local CSV files, install the <b>on-premises data gateway (personal mode)</b>, or move the CSVs to OneDrive/SharePoint and connect with <i>Get data → SharePoint folder</i>. Then set a <b>scheduled refresh</b> (for example daily at 7 AM).</li>
+  <li>Optional: <span class="menu">Workspace → Create app</span> to package the report for HODs and mentors.</li>
+</ol>
+<div class="box check"><b>Final submission checklist</b>☐ PBIX file · ☐ 7 pages working, navigation tested · ☐ drill-through tested · ☐ test-case table filled · ☐ screenshots in Chapter 6 · ☐ model diagram · ☐ report document · ☐ 10-minute demo prepared.</div>
+
+<!-- ============================================================ APPENDIX B -->
+<h1 class="chapter" id="appB"><small>Appendix B</small>Data Dictionary <a class="back-top" href="#contents">↑ contents</a></h1>
+<p>Click a table name to open its CSV. <b>PK</b> = primary key, <b>FK</b> = foreign key.</p>
+<h3><a href="data/DimStudent.csv">DimStudent</a> (300 rows)</h3>
+<table><tr><th>Column</th><th>Type</th><th>Description / example</th></tr>
+<tr><td>StudentID (PK)</td><td>Text</td><td>Hall-ticket style roll number: 24 (batch) + QR (college) + 1A + branch code + serial, e.g. <code>24QR1A0507</code></td></tr>
+<tr><td>StudentName</td><td>Text</td><td>Full name (fictitious)</td></tr>
+<tr><td>Gender</td><td>Text</td><td>Male / Female</td></tr>
+<tr><td>DateOfBirth</td><td>Date</td><td>2005–2007</td></tr>
+<tr><td>DepartmentID (FK)</td><td>Text</td><td>→ DimDepartment</td></tr>
+<tr><td>Section</td><td>Text</td><td>A / B (30 students each)</td></tr>
+<tr><td>BatchYear</td><td>Whole</td><td>2024</td></tr>
+<tr><td>AdmissionType</td><td>Text</td><td>Convenor (EAPCET) / Management</td></tr>
+<tr><td>EAPCETRank</td><td>Whole (nullable)</td><td>State entrance rank; null for Management quota</td></tr>
+<tr><td>IntermediatePct</td><td>Decimal</td><td>12th-class percentage (58–99)</td></tr>
+<tr><td>SSCGPA</td><td>Decimal</td><td>10th-class GPA (7.0–10.0)</td></tr>
+<tr><td>Category</td><td>Text</td><td>OC, BC-A, BC-B, BC-D, BC-E, SC, ST, EWS</td></tr>
+<tr><td>Residence</td><td>Text</td><td>Hostel / Day Scholar</td></tr>
+<tr><td>HomeDistrict</td><td>Text</td><td>e.g. Hyderabad, Warangal, Karimnagar</td></tr>
+<tr><td>SchoolMedium</td><td>Text</td><td>English / Telugu</td></tr>
+<tr><td>ParentIncomeBand</td><td>Text</td><td>Below 2.5 L, 2.5 L - 5 L, 5 L - 10 L, Above 10 L (per year)</td></tr></table>
+
+<h3><a href="data/DimDepartment.csv">DimDepartment</a> (5) · <a href="data/DimSemester.csv">DimSemester</a> (4) · <a href="data/DimGrade.csv">DimGrade</a> (8)</h3>
+<table><tr><th>Table.Column</th><th>Type</th><th>Description</th></tr>
+<tr><td>DimDepartment.DepartmentID (PK)</td><td>Text</td><td>D01–D05</td></tr>
+<tr><td>DimDepartment.DeptCode</td><td>Text</td><td>CSE, CSM (CSE-AI&amp;ML), ECE, EEE, MECH</td></tr>
+<tr><td>DimDepartment.DepartmentName / HODName / Block</td><td>Text</td><td>Full name, Head of Department, building block</td></tr>
+<tr><td>DimDepartment.Intake / EstablishedYear</td><td>Whole</td><td>Sanctioned intake (60), year started</td></tr>
+<tr><td>DimSemester.SemesterID (PK)</td><td>Whole</td><td>1–4</td></tr>
+<tr><td>DimSemester.SemesterName</td><td>Text</td><td>I-I, I-II, II-I, II-II (Year-Semester)</td></tr>
+<tr><td>DimSemester.YearOfStudy / AcademicYear</td><td>Text</td><td>"I Year", "2024-25"</td></tr>
+<tr><td>DimSemester.StartDate / EndDate / ExamStartDate / ResultDate</td><td>Date</td><td>Academic calendar</td></tr>
+<tr><td>DimGrade.Grade (PK)</td><td>Text</td><td>O, A+, A, B+, B, C, F, Ab</td></tr>
+<tr><td>DimGrade.GradePoint</td><td>Whole</td><td>10, 9, 8, 7, 6, 5, 0, 0</td></tr>
+<tr><td>DimGrade.MinMarks / MaxMarks</td><td>Whole</td><td>Marks range (O ≥ 90, A+ 80–89, A 70–79, B+ 60–69, B 50–59, C 40–49)</td></tr>
+<tr><td>DimGrade.SortOrder / Remarks</td><td>Whole / Text</td><td>Display order; Outstanding … Fail, Absent</td></tr></table>
+
+<h3><a href="data/DimCourse.csv">DimCourse</a> (160) · <a href="data/DimFaculty.csv">DimFaculty</a> (40)</h3>
+<table><tr><th>Table.Column</th><th>Type</th><th>Description</th></tr>
+<tr><td>DimCourse.CourseID (PK)</td><td>Text</td><td>Dept-SemSeq, e.g. <code>CSE-402</code> (Design and Analysis of Algorithms)</td></tr>
+<tr><td>DimCourse.CourseCode / CourseName</td><td>Text</td><td>Short code; subject title</td></tr>
+<tr><td>DimCourse.DepartmentID / SemesterID</td><td>Text / Whole</td><td>Offering department and semester (descriptive, <b>not related</b>; see 4.3.2)</td></tr>
+<tr><td>DimCourse.CourseType</td><td>Text</td><td>Theory / Lab</td></tr>
+<tr><td>DimCourse.Credits</td><td>Decimal</td><td>2, 3 or 4 for theory; 1.5 for labs (≈ 22 per semester)</td></tr>
+<tr><td>DimCourse.Category</td><td>Text</td><td>BS (Basic Science), ES (Engineering Science), HS (Humanities), PC (Professional Core)</td></tr>
+<tr><td>DimFaculty.FacultyID (PK)</td><td>Text</td><td>F001–F040</td></tr>
+<tr><td>DimFaculty.FacultyName / Designation / Qualification</td><td>Text</td><td>e.g. Dr. K. Srinivas, Associate Professor, Ph.D</td></tr>
+<tr><td>DimFaculty.DepartmentID / ExperienceYears / Gender</td><td>Text / Whole / Text</td><td>Home department, years of experience, M/F</td></tr></table>
+
+<h3><a href="data/FactMarks.csv">FactMarks</a> (9,600)</h3>
+<table><tr><th>Column</th><th>Type</th><th>Description</th></tr>
+<tr><td>MarkID (PK)</td><td>Text</td><td>M00001…</td></tr>
+<tr><td>StudentID, CourseID, FacultyID, SemesterID (FK)</td><td>Text / Whole</td><td>Who, which subject, taught by whom, which semester</td></tr>
+<tr><td>ResultDate</td><td>Date</td><td>Date results were declared</td></tr>
+<tr><td>InternalMarks</td><td>Whole</td><td>Continuous internal evaluation, out of 40</td></tr>
+<tr><td>ExternalMarks</td><td>Whole</td><td>Semester-end examination, out of 60 (0 if absent)</td></tr>
+<tr><td>TotalMarks</td><td>Whole</td><td>Internal + External, out of 100</td></tr>
+<tr><td>Grade (FK) / GradePoint</td><td>Text / Whole</td><td>Letter grade and its points</td></tr>
+<tr><td>Result</td><td>Text</td><td>Pass if External ≥ 21 and Total ≥ 40, else Fail (Absent = Fail)</td></tr></table>
+
+<h3><a href="data/FactAttendance.csv">FactAttendance</a> (38,400) · <a href="data/FactAssignments.csv">FactAssignments</a> (14,400)</h3>
+<table><tr><th>Table.Column</th><th>Type</th><th>Description</th></tr>
+<tr><td>FactAttendance.AttendanceID (PK)</td><td>Text</td><td>A000001…</td></tr>
+<tr><td>FactAttendance.StudentID, CourseID, SemesterID (FK)</td><td>Text / Whole</td><td>Student, subject, semester</td></tr>
+<tr><td>FactAttendance.MonthStartDate (FK)</td><td>Date</td><td>1st of the month (4 teaching months per semester)</td></tr>
+<tr><td>FactAttendance.ClassesConducted / ClassesAttended</td><td>Whole</td><td>Theory 10–14 periods per month, labs 4 sessions</td></tr>
+<tr><td>FactAssignments.AssignmentID (PK)</td><td>Text</td><td>AS00001…</td></tr>
+<tr><td>FactAssignments.StudentID, CourseID, SemesterID (FK)</td><td>Text / Whole</td><td>Theory courses only</td></tr>
+<tr><td>FactAssignments.AssignmentNo</td><td>Whole</td><td>1 or 2</td></tr>
+<tr><td>FactAssignments.DueDate (FK) / SubmissionDate</td><td>Date</td><td>Submission date is null if not submitted</td></tr>
+<tr><td>FactAssignments.Status</td><td>Text</td><td>On Time / Late / Not Submitted</td></tr>
+<tr><td>FactAssignments.MaxScore / Score</td><td>Whole</td><td>10; score is null if not submitted</td></tr></table>
+
+<!-- ============================================================ APPENDIX C -->
+<h1 class="chapter" id="appC"><small>Appendix C</small>Expected Values Checklist <a class="back-top" href="#contents">↑ contents</a></h1>
+<p>These values were calculated independently from the CSV files by <a href="scripts/generate_data.py">generate_data.py</a>, using the same rules as the DAX. With no filters applied, your report should show exactly these numbers. If you regenerate the data with a different random seed, the numbers will change.</p>
+<div class="grid2">
+<table><tr><th>Measure (no filters)</th><th class="n">Expected</th></tr>
+<tr><td>Total Students</td><td class="n">300</td></tr>
+<tr><td>Subject Attempts</td><td class="n">9,600</td></tr>
+<tr><td>Avg CGPA</td><td class="n">6.96</td></tr>
+<tr><td>Pass %</td><td class="n">94.7%</td></tr>
+<tr><td>Backlog Count</td><td class="n">506</td></tr>
+<tr><td>All-Clear %</td><td class="n">51.3%</td></tr>
+<tr><td>Avg Marks</td><td class="n">68.6</td></tr>
+<tr><td>Attendance %</td><td class="n">82.3%</td></tr>
+<tr><td>Students Below 75%</td><td class="n">42</td></tr>
+<tr><td>Submission %</td><td class="n">79.5%</td></tr>
+<tr><td>On-Time %</td><td class="n">64.3%</td></tr>
+<tr><td>High / Medium / Low Risk</td><td class="n">51 / 28 / 221</td></tr>
+<tr><td>At-Risk %</td><td class="n">26.3%</td></tr></table>
+<table><tr><th>Breakdown</th><th class="n">Expected</th></tr>
+<tr><td>GPA by semester (I-I, I-II, II-I, II-II)</td><td class="n">6.73 · 7.09 · 6.78 · 7.25</td></tr>
+<tr><td>Pass % by semester</td><td class="n">93.9 · 95.5 · 93.7 · 95.8</td></tr>
+<tr><td>Grades O / A+ / A / B+ / B / C / F / Ab</td><td class="n">852 / 1,581 / 2,178 / 2,338 / 1,607 / 538 / 438 / 68</td></tr>
+<tr><td>Theory / Lab pass %</td><td class="n">93.3% / 99.1%</td></tr>
+<tr><td>Avg CGPA by attendance band (&lt;65, 65–75, 75–85, ≥85)</td><td class="n">4.92 · 5.65 · 6.57 · 7.99</td></tr>
+<tr><td>Students per attendance band</td><td class="n">13 · 29 · 142 · 116</td></tr>
+<tr><td>Avg CGPA by Intermediate band (&lt;70, 70–80, 80–90, ≥90)</td><td class="n">4.99 · 6.13 · 7.17 · 7.79</td></tr>
+<tr><td>Assignments On Time / Late / Not Submitted</td><td class="n">9,256 / 2,192 / 2,952</td></tr>
+<tr><td>CGPA Class (Distinction, First, Second, Pass, Below)</td><td class="n">113 · 96 · 45 · 18 · 28</td></tr>
+<tr><td>Topper</td><td class="n">24QR1A0218 Joel Sharma (EEE) 9.69</td></tr></table>
+</div>
+<table><tr><th>Dept</th><th class="n">Students</th><th class="n">Avg CGPA</th><th class="n">Pass %</th><th class="n">Attendance %</th><th class="n">All-Clear %</th><th class="n">Backlogs</th><th class="n">High</th><th class="n">Medium</th><th class="n">Low</th></tr>
+<tr><td>CSE</td><td class="n">60</td><td class="n">7.15</td><td class="n">95.9%</td><td class="n">83.0%</td><td class="n">41.7%</td><td class="n">78</td><td class="n">5</td><td class="n">8</td><td class="n">47</td></tr>
+<tr><td>CSM</td><td class="n">60</td><td class="n">7.05</td><td class="n">94.6%</td><td class="n">83.5%</td><td class="n">51.7%</td><td class="n">103</td><td class="n">9</td><td class="n">5</td><td class="n">46</td></tr>
+<tr><td>ECE</td><td class="n">60</td><td class="n">6.86</td><td class="n">93.9%</td><td class="n">82.1%</td><td class="n">55.0%</td><td class="n">117</td><td class="n">13</td><td class="n">2</td><td class="n">45</td></tr>
+<tr><td>EEE</td><td class="n">60</td><td class="n">7.03</td><td class="n">95.2%</td><td class="n">83.2%</td><td class="n">58.3%</td><td class="n">93</td><td class="n">8</td><td class="n">5</td><td class="n">47</td></tr>
+<tr><td>MECH</td><td class="n">60</td><td class="n">6.72</td><td class="n">94.0%</td><td class="n">79.8%</td><td class="n">50.0%</td><td class="n">115</td><td class="n">16</td><td class="n">8</td><td class="n">36</td></tr></table>
+<div class="box tip"><b>Interesting discussion point</b>CSE has the <i>fewest</i> backlogs (78) but the <i>lowest</i> all-clear % (41.7%). Its backlogs are spread thinly across many students (one or two each), whereas ECE's 117 backlogs are concentrated in fewer students. Pass % alone hides this. That is why the report shows both measures.</div>
+
+<!-- ============================================================ APPENDIX D -->
+<h1 class="chapter" id="appD"><small>Appendix D</small>Viva-Voce Questions (with hints) <a class="back-top" href="#contents">↑ contents</a></h1>
+<ol>
+  <li><b>What is a star schema, and why is it preferred in Power BI?</b> Facts in the centre, dimensions around them; simple filter paths, smaller model, simpler DAX, better performance.</li>
+  <li><b>What is the grain of FactAttendance?</b> One row per student × course × month.</li>
+  <li><b>Difference between a calculated column and a measure?</b> A column is computed at refresh, stored per row, and usable in slicers/axes. A measure is computed at query time in the current filter context and is not stored.</li>
+  <li><b>What is filter context? What is row context?</b> Filters coming from visuals, slicers and CALCULATE vs the current row during iteration (calculated columns, SUMX).</li>
+  <li><b>What does CALCULATE do?</b> It evaluates an expression in a modified filter context, and performs context transition when used in row context.</li>
+  <li><b>Why use SUMX for credit points instead of SUM?</b> GradePoint × Credits must be multiplied row by row before summing.</li>
+  <li><b>Why DIVIDE instead of "/"?</b> It handles division by zero and blanks safely.</li>
+  <li><b>Why is CGPA defined with REMOVEFILTERS(DimSemester)?</b> CGPA is cumulative, so it must ignore the semester slicer; GPA respects it (SGPA).</li>
+  <li><b>Why didn't you relate DimCourse to DimDepartment?</b> It would create an ambiguous second filter path to the facts.</li>
+  <li><b>What is the purpose of marking a date table?</b> It enables time-intelligence functions and tells Power BI the table has unique, contiguous dates.</li>
+  <li><b>How does drill-through work?</b> The target page has a drill-through field (StudentID); right-clicking a data point passes that filter to the page.</li>
+  <li><b>What is Row-Level Security?</b> DAX filter rules per role that restrict which rows a user sees; tested with "View as".</li>
+  <li><b>How did you validate your numbers?</b> Independent calculations (Python/Excel), row counts, key uniqueness, and test cases.</li>
+  <li><b>How is the Risk Score calculated? Is it fair?</b> Weighted rules (35/30/25/10). It is transparent and used only for support. Future work: a validated predictive model.</li>
+  <li><b>Which visual would you use for a trend, a comparison, a relationship and a part-to-whole?</b> Line; bar/column; scatter; donut/stacked bar (few categories).</li>
+  <li><b>What is the difference between Import and DirectQuery?</b> Import copies data into VertiPaq (fast, needs refresh); DirectQuery queries the source live (fresh, slower, some DAX limits).</li>
+  <li><b>What does "Edit interactions" do?</b> It controls whether selecting one visual filters, highlights, or does nothing to another.</li>
+  <li><b>How would you make this live for a real college?</b> Connect to the ERP database through a gateway, schedule refresh, use dynamic RLS, and get consent and approvals under the DPDP Act.</li>
+</ol>
+<p style="margin-top:40px;color:#55606e;font-size:13px;text-align:center">— End of handout —<br>Student Success Analytics · Power BI Mini Project · dataset and wireframes generated for teaching use</p>
+
+</main>
+</div>
+
+<script>
+/* ---------- copy buttons on code blocks */
+document.querySelectorAll("pre").forEach(pre => {
+  const b = document.createElement("button"); b.className = "copy"; b.textContent = "Copy";
+  b.onclick = () => { navigator.clipboard.writeText(pre.querySelector("code").innerText).then(() => { b.textContent = "Copied ✓"; setTimeout(() => b.textContent = "Copy", 1500); }); };
+  pre.appendChild(b);
+});
+/* ---------- all-clear % in section 6.3 */
+const AC = { CSE: "41.7%", CSM: "51.7%", ECE: "55.0%", EEE: "58.3%", MECH: "50.0%" };
+for (const k in AC) { const c = document.getElementById("ac-" + k); if (c) c.textContent = AC[k]; }
+
+/* ---------- tiny diagram engine (SVG) for architecture, DFD and UML figures */
+const NS = "http://www.w3.org/2000/svg";
+function mk(p, tag, a, text) { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); if (text != null) n.textContent = text; p.appendChild(n); return n; }
+const STY = {
+  box:   { fill: "#eef4fc", stroke: "#2b5797" }, proc: { fill: "#fff4e6", stroke: "#b4531a" }, ext: { fill: "#f3f4f6", stroke: "#4b5563" },
+  store: { fill: "#f6fbf3", stroke: "#2a8a3e" }, uc: { fill: "#eef4fc", stroke: "#2b5797" }, dark: { fill: "#1d2b4a", stroke: "#1d2b4a" },
+  cls:   { fill: "#ffffff", stroke: "#2b5797" }
+};
+function lines(p, x, y, txt, opt = {}) {
+  const arr = String(txt).split("\n"), lh = opt.lh || 15, y0 = y - (arr.length - 1) * lh / 2;
+  arr.forEach((t, i) => mk(p, "text", { x, y: y0 + i * lh + 4, "text-anchor": opt.anchor || "middle", "font-size": opt.size || 12.5,
+    "font-weight": i === 0 && opt.boldFirst ? 700 : (opt.weight || 400), fill: opt.fill || "#1b1f24", "font-family": "Segoe UI, sans-serif" }, t));
+}
+function draw(svg, nodes, edges, title) {
+  const defs = mk(svg, "defs", {});
+  const m = mk(defs, "marker", { id: "ar-" + svg.dataset.diag, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" });
+  mk(m, "path", { d: "M0,0 L10,5 L0,10 z", fill: "#4b5563" });
+  const N = {}; nodes.forEach(n => N[n.id] = n);
+  // groups / boundaries first
+  nodes.filter(n => n.t === "group").forEach(n => { mk(svg, "rect", { x: n.x, y: n.y, width: n.w, height: n.h, rx: 10, fill: n.fill || "#fafbfc", stroke: "#c3cad4", "stroke-dasharray": n.dash ? "6 4" : "" });
+    lines(svg, n.x + 10, n.y + 16, n.label, { anchor: "start", size: 12, weight: 700, fill: "#55606e" }); });
+  // edges
+  edges.forEach(([a, b, label, o = {}]) => {
+    const A = N[a], B = N[b]; const ca = [A.x + A.w / 2, A.y + A.h / 2], cb = [B.x + B.w / 2, B.y + B.h / 2];
+    const clip = (n, c, to) => { const dx = to[0] - c[0], dy = to[1] - c[1]; if (!dx && !dy) return c;
+      let t; if (n.t === "proc" || n.t === "uc") t = 1 / Math.sqrt((dx / (n.w / 2)) ** 2 + (dy / (n.h / 2)) ** 2);
+      else t = Math.min(Math.abs((n.w / 2) / (dx || 1e-9)), Math.abs((n.h / 2) / (dy || 1e-9)));
+      return [c[0] + dx * t, c[1] + dy * t]; };
+    const p1 = clip(A, ca, o.toPt || cb), p2 = clip(B, cb, o.fromPt || ca);
+    const off = o.off || 0, nx = -(p2[1] - p1[1]), ny = p2[0] - p1[0], len = Math.hypot(nx, ny) || 1;
+    const s = [p1[0] + nx / len * off, p1[1] + ny / len * off], e = [p2[0] + nx / len * off, p2[1] + ny / len * off];
+    mk(svg, "line", { x1: s[0], y1: s[1], x2: e[0], y2: e[1], stroke: "#4b5563", "stroke-width": 1.4, "stroke-dasharray": o.dash ? "5 4" : "",
+      "marker-end": o.noArrow ? "" : `url(#ar-${svg.dataset.diag})`, "marker-start": o.both ? `url(#ar-${svg.dataset.diag})` : "" });
+    if (label) { const mx = (s[0] + e[0]) / 2 + (o.lx || 0), my = (s[1] + e[1]) / 2 + (o.ly || 0);
+      const g = mk(svg, "g", {}); const arr = label.split("\n");
+      arr.forEach((t, i) => mk(g, "text", { x: mx, y: my + 4 + (i - (arr.length - 1) / 2) * 13, "text-anchor": "middle", "font-size": 11, fill: "#374151",
+        stroke: "#fff", "stroke-width": 4, "paint-order": "stroke", "font-family": "Segoe UI, sans-serif" }, t)); }
+  });
+  // nodes
+  nodes.filter(n => n.t !== "group").forEach(n => {
+    const st = STY[n.t] || STY.box, cx = n.x + n.w / 2, cy = n.y + n.h / 2;
+    if (n.t === "proc" || n.t === "uc") mk(svg, "ellipse", { cx, cy, rx: n.w / 2, ry: n.h / 2, fill: st.fill, stroke: st.stroke, "stroke-width": 1.6 });
+    else if (n.t === "store") { mk(svg, "rect", { x: n.x, y: n.y, width: n.w, height: n.h, fill: st.fill, stroke: "none" });
+      mk(svg, "path", { d: `M${n.x + n.w},${n.y} H${n.x} V${n.y + n.h} H${n.x + n.w}`, fill: "none", stroke: st.stroke, "stroke-width": 1.6 });
+      mk(svg, "line", { x1: n.x + 34, y1: n.y, x2: n.x + 34, y2: n.y + n.h, stroke: st.stroke, "stroke-width": 1.2 }); }
+    else if (n.t === "actor") { const ax = cx, ay = n.y + 8; mk(svg, "circle", { cx: ax, cy: ay + 8, r: 8, fill: "#fff", stroke: "#1b1f24", "stroke-width": 1.5 });
+      mk(svg, "path", { d: `M${ax},${ay + 16} V${ay + 40} M${ax - 14},${ay + 24} H${ax + 14} M${ax},${ay + 40} L${ax - 11},${ay + 56} M${ax},${ay + 40} L${ax + 11},${ay + 56}`, stroke: "#1b1f24", "stroke-width": 1.5, fill: "none" });
+      lines(svg, cx, n.y + n.h - 6, n.label, { size: 12, weight: 600 }); return; }
+    else if (n.t === "cls") { mk(svg, "rect", { x: n.x, y: n.y, width: n.w, height: n.h, fill: "#fff", stroke: st.stroke, "stroke-width": 1.4 });
+      mk(svg, "rect", { x: n.x, y: n.y, width: n.w, height: 24, fill: "#1f4e8c" });
+      mk(svg, "text", { x: cx, y: n.y + 16, "text-anchor": "middle", "font-size": 12.5, "font-weight": 700, fill: "#fff", "font-family": "Segoe UI, sans-serif" }, n.label);
+      let y = n.y + 40; n.attrs.forEach(a => { mk(svg, "text", { x: n.x + 8, y, "font-size": 11, fill: "#1b1f24", "font-family": "Consolas, monospace" }, a); y += 14; });
+      mk(svg, "line", { x1: n.x, x2: n.x + n.w, y1: y - 8, y2: y - 8, stroke: st.stroke }); y += 6;
+      (n.ops || []).forEach(a => { mk(svg, "text", { x: n.x + 8, y, "font-size": 11, fill: "#6b21a8", "font-family": "Consolas, monospace" }, a); y += 14; }); return; }
+    else mk(svg, "rect", { x: n.x, y: n.y, width: n.w, height: n.h, rx: n.t === "ext" ? 2 : 8, fill: st.fill, stroke: st.stroke, "stroke-width": 1.6 });
+    lines(svg, n.store ? cx + 17 : (n.t === "store" ? cx + 17 : cx), cy, n.label, { boldFirst: true, size: n.size || 12.5, fill: n.t === "dark" ? "#fff" : "#1b1f24" });
+  });
+}
+const D = {
+  arch: [[
+    { id: "g1", t: "group", x: 10, y: 10, w: 200, h: 340, label: "1  Data sources" },
+    { id: "g2", t: "group", x: 230, y: 10, w: 170, h: 340, label: "2  Preparation" },
+    { id: "g3", t: "group", x: 420, y: 10, w: 180, h: 340, label: "3  Semantic model" },
+    { id: "g4", t: "group", x: 620, y: 10, w: 170, h: 340, label: "4  Presentation" },
+    { id: "g5", t: "group", x: 810, y: 10, w: 160, h: 340, label: "5  Users" },
+    { id: "erp", t: "ext", x: 25, y: 45, w: 170, h: 52, label: "Exam cell / ERP\nstudents, marks, courses" },
+    { id: "att", t: "ext", x: 25, y: 120, w: 170, h: 52, label: "Attendance system\nmonthly registers" },
+    { id: "lms", t: "ext", x: 25, y: 195, w: 170, h: 52, label: "LMS\nassignment submissions" },
+    { id: "csv", t: "store", x: 35, y: 275, w: 150, h: 46, label: "9 CSV extracts" },
+    { id: "pq", t: "proc", x: 240, y: 140, w: 150, h: 90, label: "Power Query\nclean · type · shape" },
+    { id: "model", t: "box", x: 432, y: 95, w: 156, h: 70, label: "Star schema\n3 facts · 7 dims" },
+    { id: "dax", t: "box", x: 432, y: 200, w: 156, h: 70, label: "DAX layer\n~30 measures + Risk" },
+    { id: "rep", t: "box", x: 632, y: 95, w: 146, h: 70, label: "Report – 7 pages\nPower BI Desktop" },
+    { id: "svc", t: "dark", x: 632, y: 200, w: 146, h: 80, label: "Power BI Service\npublish · refresh\nshare · RLS" },
+    { id: "u1", t: "ext", x: 825, y: 45, w: 130, h: 40, label: "Principal" },
+    { id: "u2", t: "ext", x: 825, y: 110, w: 130, h: 40, label: "HODs" },
+    { id: "u3", t: "ext", x: 825, y: 175, w: 130, h: 40, label: "Faculty mentors" },
+    { id: "u4", t: "ext", x: 825, y: 240, w: 130, h: 40, label: "Exam cell" }
+  ], [
+    ["erp", "csv", "", { noArrow: false }], ["att", "csv", ""], ["lms", "csv", ""], ["csv", "pq", "import"], ["pq", "model", "load"], ["model", "dax", "", { noArrow: true }],
+    ["dax", "rep", "queries"], ["rep", "svc", "publish"], ["svc", "u1", ""], ["svc", "u2", ""], ["svc", "u3", ""], ["svc", "u4", ""]
+  ]],
+  dfd0: [[
+    { id: "p0", t: "proc", x: 340, y: 130, w: 220, h: 120, label: "0.0\nStudent Success\nAnalytics System" },
+    { id: "ex", t: "ext", x: 30, y: 40, w: 170, h: 50, label: "Examination Cell" },
+    { id: "at", t: "ext", x: 30, y: 165, w: 170, h: 50, label: "Attendance System" },
+    { id: "lm", t: "ext", x: 30, y: 290, w: 170, h: 50, label: "LMS" },
+    { id: "mg", t: "ext", x: 700, y: 40, w: 170, h: 50, label: "Principal / HOD" },
+    { id: "mt", t: "ext", x: 700, y: 165, w: 170, h: 50, label: "Faculty Mentor" },
+    { id: "ad", t: "ext", x: 700, y: 290, w: 170, h: 50, label: "Data Administrator" }
+  ], [
+    ["ex", "p0", "marks, grades,\nstudent & course data"], ["at", "p0", "monthly attendance"], ["lm", "p0", "assignment status"],
+    ["p0", "mg", "KPIs &\nreports", { off: 14, lx: 30, ly: 4 }], ["mg", "p0", "filters", { off: 14, lx: -34, ly: -14 }],
+    ["p0", "mt", "at-risk list,\nStudent 360"], ["ad", "p0", "refresh, roles", { off: 0 }]
+  ]],
+  dfd1: [[
+    { id: "src", t: "ext", x: 10, y: 190, w: 140, h: 56, label: "Source systems\n(Exam, Attendance, LMS)" },
+    { id: "d1", t: "store", x: 185, y: 40, w: 170, h: 44, label: "D1  CSV files" },
+    { id: "p1", t: "proc", x: 190, y: 170, w: 150, h: 96, label: "1.0\nIngest & clean\n(Power Query)" },
+    { id: "p2", t: "proc", x: 420, y: 170, w: 150, h: 96, label: "2.0\nModel & calculate\n(DAX)" },
+    { id: "d2", t: "store", x: 400, y: 360, w: 190, h: 44, label: "D2  Semantic model" },
+    { id: "p3", t: "proc", x: 650, y: 40, w: 150, h: 96, label: "3.0\nVisualize &\ninteract" },
+    { id: "p4", t: "proc", x: 650, y: 290, w: 150, h: 96, label: "4.0\nPublish &\nsecure (RLS)" },
+    { id: "usr", t: "ext", x: 850, y: 60, w: 120, h: 56, label: "HOD / Mentor\n/ Principal" },
+    { id: "adm", t: "ext", x: 850, y: 310, w: 120, h: 56, label: "Data\nAdministrator" }
+  ], [
+    ["src", "d1", "extracts", { lx: -20 }], ["d1", "p1", "raw rows", { lx: 28 }], ["p1", "p2", "clean tables", { ly: -14 }], ["p2", "d2", "tables,\nmeasures", { lx: -34 }],
+    ["d2", "p3", "query results", { lx: 34, ly: 10 }], ["usr", "p3", "selections", { off: 9, ly: -12 }], ["p3", "usr", "visuals", { off: 9, ly: 14 }],
+    ["adm", "p4", "roles,\nschedule", { ly: -24 }], ["p4", "d2", "refresh", { ly: -12 }], ["p4", "usr", "shared app", { lx: 26 }]
+  ]],
+  usecase: [[
+    { id: "sys", t: "group", x: 230, y: 15, w: 520, h: 440, label: "Student Success Analytics (Power BI)", fill: "#fbfcfe" },
+    { id: "a1", t: "actor", x: 40, y: 30, w: 120, h: 90, label: "Principal" },
+    { id: "a2", t: "actor", x: 40, y: 175, w: 120, h: 90, label: "HOD" },
+    { id: "a3", t: "actor", x: 40, y: 330, w: 120, h: 90, label: "Faculty Mentor" },
+    { id: "a4", t: "actor", x: 830, y: 175, w: 130, h: 90, label: "Data Administrator" },
+    { id: "u1", t: "uc", x: 290, y: 45, w: 190, h: 44, label: "View KPI overview" },
+    { id: "u2", t: "uc", x: 290, y: 115, w: 190, h: 44, label: "Filter by dept / semester" },
+    { id: "u3", t: "uc", x: 290, y: 185, w: 190, h: 44, label: "Analyze dept & courses" },
+    { id: "u4", t: "uc", x: 290, y: 255, w: 190, h: 44, label: "Monitor attendance" },
+    { id: "u5", t: "uc", x: 290, y: 325, w: 190, h: 44, label: "Identify at-risk students" },
+    { id: "u6", t: "uc", x: 290, y: 395, w: 190, h: 44, label: "Drill through to Student 360" },
+    { id: "u7", t: "uc", x: 530, y: 120, w: 195, h: 44, label: "Refresh dataset" },
+    { id: "u8", t: "uc", x: 530, y: 210, w: 195, h: 44, label: "Publish & manage roles (RLS)" },
+    { id: "u9", t: "uc", x: 530, y: 300, w: 195, h: 44, label: "Export / print report" }
+  ], [
+    ["a1", "u1", "", { noArrow: true }], ["a1", "u2", "", { noArrow: true }], ["a1", "u9", "", { noArrow: true }],
+    ["a2", "u2", "", { noArrow: true }], ["a2", "u3", "", { noArrow: true }], ["a2", "u4", "", { noArrow: true }], ["a2", "u5", "", { noArrow: true }],
+    ["a3", "u5", "", { noArrow: true }], ["a3", "u6", "", { noArrow: true }], ["a3", "u4", "", { noArrow: true }],
+    ["a4", "u7", "", { noArrow: true }], ["a4", "u8", "", { noArrow: true }],
+    ["u6", "u5", "«extend»", { dash: true, lx: 38 }]
+  ]],
+  class: [[
+    { id: "dep", t: "cls", x: 20, y: 20, w: 190, h: 120, label: "Department", attrs: ["+DepartmentID", "+DeptCode", "+DepartmentName", "+HODName"], ops: ["+AvgCGPA()"] },
+    { id: "stu", t: "cls", x: 20, y: 215, w: 210, h: 230, label: "Student", attrs: ["+StudentID", "+StudentName", "+Gender", "+AdmissionType", "+IntermediatePct", "+Section", "+Residence"], ops: ["+CGPA()", "+AttendancePct()", "+Backlogs()", "+RiskScore()", "+DeptRank()"] },
+    { id: "mrk", t: "cls", x: 330, y: 160, w: 200, h: 175, label: "Mark", attrs: ["+MarkID", "+InternalMarks", "+ExternalMarks", "+TotalMarks", "+GradePoint", "+Result"], ops: ["+IsPass()", "+CreditPoints()"] },
+    { id: "att", t: "cls", x: 330, y: 20, w: 200, h: 115, label: "Attendance", attrs: ["+AttendanceID", "+MonthStartDate", "+ClassesConducted", "+ClassesAttended"], ops: ["+Pct()"] },
+    { id: "asg", t: "cls", x: 330, y: 380, w: 200, h: 145, label: "Assignment", attrs: ["+AssignmentID", "+AssignmentNo", "+DueDate", "+SubmissionDate", "+Status", "+Score"], ops: ["+IsOnTime()"] },
+    { id: "crs", t: "cls", x: 640, y: 20, w: 200, h: 130, label: "Course", attrs: ["+CourseID", "+CourseName", "+CourseType", "+Credits", "+Category"], ops: ["+PassPct()"] },
+    { id: "fac", t: "cls", x: 640, y: 200, w: 200, h: 115, label: "Faculty", attrs: ["+FacultyID", "+FacultyName", "+Designation", "+ExperienceYears"], ops: [] },
+    { id: "grd", t: "cls", x: 640, y: 360, w: 160, h: 85, label: "Grade", attrs: ["+Grade", "+GradePoint", "+MinMarks"], ops: [] },
+    { id: "sem", t: "cls", x: 850, y: 230, w: 140, h: 100, label: "Semester", attrs: ["+SemesterID", "+SemesterName", "+AcademicYear"], ops: ["+GPA()"] }
+  ], [
+    ["dep", "stu", "1   ..   *", { noArrow: true }], ["stu", "mrk", "1 .. *", { noArrow: true }], ["stu", "att", "1 .. *", { noArrow: true }], ["stu", "asg", "1 .. *", { noArrow: true }],
+    ["crs", "mrk", "1 .. *", { noArrow: true }], ["crs", "att", "1 .. *", { noArrow: true }], ["crs", "asg", "1 .. *", { noArrow: true, lx: 30 }],
+    ["fac", "mrk", "1 .. *", { noArrow: true }], ["grd", "mrk", "1 .. *", { noArrow: true }], ["sem", "mrk", "1 .. *", { noArrow: true, lx: 60, ly: 10 }]
+  ]]
+};
+/* sequence diagram */
+function seq(svg) {
+  const L = [["Faculty Mentor", 70], ["Report page", 250], ["Visual / slicer", 430], ["Semantic model\n(VertiPaq + DAX)", 630], ["Power Query /\nCSV source", 850]];
+  const defs = mk(svg, "defs", {}); const m = mk(defs, "marker", { id: "ar-seq", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto" });
+  mk(m, "path", { d: "M0,0 L10,5 L0,10 z", fill: "#374151" });
+  L.forEach(([n, x]) => { mk(svg, "rect", { x: x - 70, y: 12, width: 140, height: 44, rx: 6, fill: "#eef4fc", stroke: "#2b5797", "stroke-width": 1.5 });
+    lines(svg, x, 34, n, { size: 12, weight: 600 }); mk(svg, "line", { x1: x, x2: x, y1: 56, y2: 505, stroke: "#9aa3ae", "stroke-dasharray": "5 4" }); });
+  const X = i => L[i][1]; let y = 85;
+  const msg = (a, b, t, ret) => { const yy = y; if (a === b) { mk(svg, "path", { d: `M${X(a)},${yy} h40 v18 h-40`, fill: "none", stroke: "#374151", "stroke-width": 1.3, "marker-end": "url(#ar-seq)" });
+      mk(svg, "text", { x: X(a) + 48, y: yy + 13, "font-size": 11.5, fill: "#1b1f24", "font-family": "Segoe UI, sans-serif" }, t); y += 40; return; }
+    mk(svg, "line", { x1: X(a), x2: X(b) + (b > a ? -2 : 2), y1: yy, y2: yy, stroke: "#374151", "stroke-width": 1.3, "stroke-dasharray": ret ? "5 4" : "", "marker-end": "url(#ar-seq)" });
+    mk(svg, "text", { x: (X(a) + X(b)) / 2, y: yy - 6, "text-anchor": "middle", "font-size": 11.5, fill: "#1b1f24", "font-family": "Segoe UI, sans-serif" }, t); y += 34; };
+  msg(0, 2, "1: select Department = MECH"); msg(2, 1, "2: apply filter to page", false); msg(1, 3, "3: DAX queries for each visual");
+  msg(3, 3, "4: evaluate Risk Score, Attendance %…"); msg(3, 1, "5: result sets", true); msg(1, 0, "6: updated visuals (MECH at-risk list)", true);
+  msg(0, 1, "7: right-click student → Drill through"); msg(1, 3, "8: queries with StudentID filter"); msg(3, 1, "9: student data", true);
+  msg(1, 0, "10: Student 360 page", true);
+  mk(svg, "line", { x1: 20, x2: 960, y1: y - 6, y2: y - 6, stroke: "#c3cad4" });
+  mk(svg, "text", { x: 24, y: y + 8, "font-size": 11, fill: "#55606e", "font-family": "Segoe UI, sans-serif" }, "scheduled (daily)"); y += 18;
+  msg(3, 4, "11: refresh – re-import CSV"); msg(4, 3, "12: clean tables, recompute columns", true);
+}
+document.querySelectorAll("svg.diag").forEach(svg => { const k = svg.dataset.diag; if (k === "seq") seq(svg); else if (D[k]) draw(svg, D[k][0], D[k][1]); });
+</script>
+</body>
+</html>
