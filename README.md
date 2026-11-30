@@ -9,11 +9,12 @@ A complete **Power BI mini project kit** for B.Tech III-year students. It includ
 | Folder / file | Contents |
 |---|---|
 | [`Student_Success_Analytics_Handout.html`](Student_Success_Analytics_Handout.html) | The handout: report chapters 1–9, lab manual (Labs 1–14), data dictionary, expected values, viva questions. Also available as a [PDF](Student_Success_Analytics_Handout.pdf). |
+| [`Power BI report/`](Power%20BI%20report/) | **Finished reference report** (Power BI Project, `.pbip`): model, 42 DAX measures, RLS roles and all 7 pages. See its [README](Power%20BI%20report/README.md) for how to open it |
 | [`data/`](data/) | 9 CSV files (~63,000 rows): students, departments, courses, faculty, semesters, grades, marks, monthly attendance, assignments |
 | [`wireframes/`](wireframes/) | 7 interactive HTML wireframes, one per Power BI page |
 | [`images/`](images/) | Data model diagram and screenshots of every wireframe |
 | [`theme/SSA_theme.json`](theme/SSA_theme.json) | Power BI report theme (colours match the wireframes) |
-| [`scripts/`](scripts/) | `generate_data.py` regenerates the dataset (Python 3, standard library only); `render_images.ps1` re-creates the PNGs |
+| [`scripts/`](scripts/) | `generate_data.py` regenerates the dataset (Python 3, standard library only); `build_powerbi_report.py` regenerates the Power BI project; `render_images.ps1` re-creates the PNGs |
 
 ## View online
 
@@ -28,6 +29,7 @@ If GitHub Pages is enabled for this repository, open:
 2. Open `Student_Success_Analytics_Handout.html` in a browser.
 3. Install **Power BI Desktop** and follow **Appendix A – Lab Manual** (Labs 1–14).
 4. Check your numbers against **Appendix C – Expected Values** (for example: 300 students, average CGPA 6.96, pass 94.7%).
+5. Compare with the finished report: open `Power BI report/Student_Success_Analytics.pbip` and click **Refresh**.
 
 ## The report (7 pages)
 

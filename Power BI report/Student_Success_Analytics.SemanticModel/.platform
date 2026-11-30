@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Student_Success_Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cd1d398f-5380-54c1-bf7a-ec7402dafd6e"
+  }
+}

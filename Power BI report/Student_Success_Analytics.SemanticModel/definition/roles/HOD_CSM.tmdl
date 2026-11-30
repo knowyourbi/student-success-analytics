@@ -1,0 +1,4 @@
+role HOD_CSM
+	modelPermission: read
+
+	tablePermission DimDepartment = [DeptCode] = "CSM"

@@ -1,0 +1,69 @@
+table DimCourse
+
+	column CourseID
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CourseID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CourseCode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CourseCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CourseName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CourseName
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentID
+		dataType: string
+		summarizeBy: none
+		sourceColumn: DepartmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SemesterID
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: SemesterID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CourseType
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CourseType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Credits
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Credits
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCourse = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\DimCourse.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"CourseID", type text}, {"CourseCode", type text}, {"CourseName", type text}, {"DepartmentID", type text}, {"SemesterID", Int64.Type}, {"CourseType", type text}, {"Credits", type number}, {"Category", type text}}, "en-US")
+			in
+			    ChangedType

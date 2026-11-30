@@ -1,0 +1,108 @@
+table FactMarks
+
+	column MarkID
+		dataType: string
+		summarizeBy: none
+		sourceColumn: MarkID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StudentID
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: StudentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CourseID
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: CourseID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FacultyID
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: FacultyID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SemesterID
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: SemesterID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ResultDate
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		summarizeBy: none
+		sourceColumn: ResultDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column InternalMarks
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: InternalMarks
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExternalMarks
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: ExternalMarks
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalMarks
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: TotalMarks
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grade
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Grade
+
+		annotation SummarizationSetBy = Automatic
+
+	column GradePoint
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: GradePoint
+
+		annotation SummarizationSetBy = Automatic
+
+	column Result
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Result
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactMarks = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\FactMarks.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"MarkID", type text}, {"StudentID", type text}, {"CourseID", type text}, {"FacultyID", type text}, {"SemesterID", Int64.Type}, {"ResultDate", type date}, {"InternalMarks", Int64.Type}, {"ExternalMarks", Int64.Type}, {"TotalMarks", Int64.Type}, {"Grade", type text}, {"GradePoint", Int64.Type}, {"Result", type text}}, "en-US")
+			in
+			    ChangedType

@@ -1,0 +1,62 @@
+table DimDepartment
+
+	column DepartmentID
+		dataType: string
+		summarizeBy: none
+		sourceColumn: DepartmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeptCode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: DeptCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: DepartmentName
+
+		annotation SummarizationSetBy = Automatic
+
+	column HODName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: HODName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Block
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Block
+
+		annotation SummarizationSetBy = Automatic
+
+	column Intake
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Intake
+
+		annotation SummarizationSetBy = Automatic
+
+	column EstablishedYear
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: EstablishedYear
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDepartment = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\DimDepartment.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"DepartmentID", type text}, {"DeptCode", type text}, {"DepartmentName", type text}, {"HODName", type text}, {"Block", type text}, {"Intake", Int64.Type}, {"EstablishedYear", Int64.Type}}, "en-US")
+			in
+			    ChangedType

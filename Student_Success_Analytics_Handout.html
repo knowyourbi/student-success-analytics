@@ -768,6 +768,7 @@ RETURN
   <li>Open <a href="wireframes/index.html">wireframes/index.html</a> in a second window. You will copy each page from it.</li>
   <li>In Power BI Desktop: <span class="menu">File → Options and settings → Options → Regional settings</span> → set the locale to <b>English (India)</b> or English (United States). The CSV dates are ISO format (yyyy-mm-dd), so either works.</li>
 </ol></div>
+<div class="box tip"><b>Reference solution</b>The folder <code>Power BI report/</code> holds the finished report built from these labs (<code>Student_Success_Analytics.pbip</code>). Build your own first; open the reference only to compare or when you are stuck. See <code>Power BI report/README.md</code> for how to open it.</div>
 
 <!-- ---------------- LAB 1 -->
 <h2 id="lab1">Lab 1 – Import and Clean the Data (Power Query)</h2>
@@ -880,7 +881,12 @@ SWITCH ( TRUE (),
     "Low"
 )
 
-Risk Sort = SWITCH ( DimStudent[Risk Category], "High", 1, "Medium", 2, 3 )
+Risk Sort =
+SWITCH ( TRUE (),
+    DimStudent[Risk Score] &gt;= 70, 1,
+    DimStudent[Risk Score] &gt;= 30, 2,
+    3
+)
 
 CGPA Class =
 SWITCH ( TRUE (),
@@ -892,8 +898,13 @@ SWITCH ( TRUE (),
 )
 
 CGPA Class Sort =
-SWITCH ( DimStudent[CGPA Class],
-    "First Class with Distinction", 1, "First Class", 2, "Second Class", 3, "Pass Class", 4, 5 )
+SWITCH ( TRUE (),
+    DimStudent[Student CGPA] &gt;= 7.5, 1,
+    DimStudent[Student CGPA] &gt;= 6.5, 2,
+    DimStudent[Student CGPA] &gt;= 5.5, 3,
+    DimStudent[Student CGPA] &gt;= 5.0, 4,
+    5
+)
 
 Attendance Band =
 SWITCH ( TRUE (),
@@ -904,7 +915,12 @@ SWITCH ( TRUE (),
 )
 
 Attendance Band Sort =
-SWITCH ( DimStudent[Attendance Band], "&lt; 65%", 1, "65-75%", 2, "75-85%", 3, 4 )
+SWITCH ( TRUE (),
+    DimStudent[Student Attendance %] &gt;= 0.85, 4,
+    DimStudent[Student Attendance %] &gt;= 0.75, 3,
+    DimStudent[Student Attendance %] &gt;= 0.65, 2,
+    1
+)
 
 Intermediate Band =
 SWITCH ( TRUE (),
@@ -915,10 +931,18 @@ SWITCH ( TRUE (),
 )
 
 Intermediate Band Sort =
-SWITCH ( DimStudent[Intermediate Band], "&lt; 70", 1, "70-80", 2, "80-90", 3, 4 )
-
-Income Sort =
-SWITCH ( DimStudent[ParentIncomeBand], "Below 2.5 L", 1, "2.5 L - 5 L", 2, "5 L - 10 L", 3, 4 )</code></pre>
+SWITCH ( TRUE (),
+    DimStudent[IntermediatePct] &gt;= 90, 4,
+    DimStudent[IntermediatePct] &gt;= 80, 3,
+    DimStudent[IntermediatePct] &gt;= 70, 2,
+    1
+)</code></pre>
+<div class="box warn"><b>Why the sort columns repeat the thresholds</b>A sort column must never read the column it sorts. <code>Risk Sort = SWITCH ( DimStudent[Risk Category], … )</code> looks simpler, but once you set <i>Risk Category → Sort by column → Risk Sort</i>, each column depends on the other and Power BI stops with <i>"A circular dependency was detected"</i>. Build the sort number from the same inputs as the label (Risk Score, Student CGPA, …) instead.</div>
+<p><b>Income Sort</b> sorts an imported column, so create it in Power Query instead: <span class="menu">Transform data</span> → select DimStudent → <span class="menu">Add Column → Custom Column</span>, name <code>Income Sort</code>, formula below → set its type to Whole Number → <span class="menu">Close &amp; Apply</span>.</p>
+<pre><code>if [ParentIncomeBand] = "Below 2.5 L" then 1
+else if [ParentIncomeBand] = "2.5 L - 5 L" then 2
+else if [ParentIncomeBand] = "5 L - 10 L" then 3
+else 4</code></pre>
 <ol class="steps">
   <li>Set <b>Sort by column</b>: Risk Category by Risk Sort, CGPA Class by CGPA Class Sort, Attendance Band by Attendance Band Sort, Intermediate Band by Intermediate Band Sort, ParentIncomeBand by Income Sort. Then hide the five sort columns.</li>
   <li>Format: Student CGPA → 2 decimals; Student Attendance % and Student Submission % → Percentage, 1 decimal.</li>

@@ -1,0 +1,55 @@
+relationship 20aa6138-17c3-5956-b8ff-7e6725caf0d9
+	fromColumn: DimStudent.DepartmentID
+	toColumn: DimDepartment.DepartmentID
+
+relationship 56f07c11-9105-5ee2-b151-76bac53bf965
+	fromColumn: FactMarks.StudentID
+	toColumn: DimStudent.StudentID
+
+relationship 5bbd3db1-3949-575d-819f-ab8f2a51c5dd
+	fromColumn: FactAttendance.StudentID
+	toColumn: DimStudent.StudentID
+
+relationship 3a10c13f-165c-51ae-b01c-6633ac78d759
+	fromColumn: FactAssignments.StudentID
+	toColumn: DimStudent.StudentID
+
+relationship 84b56275-b58c-5de5-b55a-a598537df314
+	fromColumn: FactMarks.CourseID
+	toColumn: DimCourse.CourseID
+
+relationship e10eaa21-be4e-503d-9a17-d5ea0c2d77ad
+	fromColumn: FactAttendance.CourseID
+	toColumn: DimCourse.CourseID
+
+relationship 1cbb384e-8dc9-57fa-80ac-045c641ece39
+	fromColumn: FactAssignments.CourseID
+	toColumn: DimCourse.CourseID
+
+relationship 02e75420-9516-5e07-9078-bbbe206b6148
+	fromColumn: FactMarks.SemesterID
+	toColumn: DimSemester.SemesterID
+
+relationship 961dc85b-fea4-529e-b994-d24df0232ae6
+	fromColumn: FactAttendance.SemesterID
+	toColumn: DimSemester.SemesterID
+
+relationship 98500558-500b-5f4f-b618-133c155c7bdf
+	fromColumn: FactAssignments.SemesterID
+	toColumn: DimSemester.SemesterID
+
+relationship 8b8f62c4-3a3f-597c-a927-ddfe24637af4
+	fromColumn: FactMarks.FacultyID
+	toColumn: DimFaculty.FacultyID
+
+relationship 87f0aebb-4f32-53d0-b97a-2d134bc2b9b4
+	fromColumn: FactMarks.Grade
+	toColumn: DimGrade.Grade
+
+relationship 14921252-6de7-5ad8-a44e-04b3e89cd20b
+	fromColumn: FactAttendance.MonthStartDate
+	toColumn: DimDate.Date
+
+relationship 4e2f35a1-6a56-59bb-b5b8-9cd1ac7fe04b
+	fromColumn: FactAssignments.DueDate
+	toColumn: DimDate.Date

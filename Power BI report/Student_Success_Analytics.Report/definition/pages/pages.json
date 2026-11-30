@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "p1_home",
+    "p2_overview",
+    "p3_department",
+    "p4_attendance",
+    "p5_at_risk",
+    "p6_demographics",
+    "p7_student360"
+  ],
+  "activePageName": "p1_home"
+}

@@ -1,0 +1,96 @@
+table FactAssignments
+
+	column AssignmentID
+		dataType: string
+		summarizeBy: none
+		sourceColumn: AssignmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StudentID
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: StudentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CourseID
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: CourseID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SemesterID
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: SemesterID
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssignmentNo
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: AssignmentNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column DueDate
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		isHidden
+		summarizeBy: none
+		sourceColumn: DueDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubmissionDate
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		summarizeBy: none
+		sourceColumn: SubmissionDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaxScore
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: MaxScore
+
+		annotation SummarizationSetBy = Automatic
+
+	column Score
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Score
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactAssignments = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\FactAssignments.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    BlanksToNull = Table.ReplaceValue(PromotedHeaders, "", null, Replacer.ReplaceValue, {"Score", "SubmissionDate"}),
+			    ChangedType = Table.TransformColumnTypes(BlanksToNull, {{"AssignmentID", type text}, {"StudentID", type text}, {"CourseID", type text}, {"SemesterID", Int64.Type}, {"AssignmentNo", Int64.Type}, {"DueDate", type date}, {"SubmissionDate", type date}, {"Status", type text}, {"MaxScore", Int64.Type}, {"Score", Int64.Type}}, "en-US")
+			in
+			    ChangedType

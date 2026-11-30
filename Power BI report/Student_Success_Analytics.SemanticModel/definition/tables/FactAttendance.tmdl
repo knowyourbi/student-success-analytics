@@ -1,0 +1,70 @@
+table FactAttendance
+
+	column AttendanceID
+		dataType: string
+		summarizeBy: none
+		sourceColumn: AttendanceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StudentID
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: StudentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CourseID
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: CourseID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SemesterID
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: SemesterID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthStartDate
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		isHidden
+		summarizeBy: none
+		sourceColumn: MonthStartDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClassesConducted
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: ClassesConducted
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClassesAttended
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: ClassesAttended
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactAttendance = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\FactAttendance.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"AttendanceID", type text}, {"StudentID", type text}, {"CourseID", type text}, {"SemesterID", Int64.Type}, {"MonthStartDate", type date}, {"ClassesConducted", Int64.Type}, {"ClassesAttended", Int64.Type}}, "en-US")
+			in
+			    ChangedType

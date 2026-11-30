@@ -1,0 +1,4 @@
+role HOD_MECH
+	modelPermission: read
+
+	tablePermission DimDepartment = [DeptCode] = "MECH"

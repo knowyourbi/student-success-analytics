@@ -1,0 +1,295 @@
+table DimStudent
+
+	column StudentID
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: StudentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StudentName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: StudentName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateOfBirth
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		summarizeBy: none
+		sourceColumn: DateOfBirth
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentID
+		dataType: string
+		summarizeBy: none
+		sourceColumn: DepartmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Section
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Section
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchYear
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: BatchYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column AdmissionType
+		dataType: string
+		summarizeBy: none
+		sourceColumn: AdmissionType
+
+		annotation SummarizationSetBy = Automatic
+
+	column EAPCETRank
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: EAPCETRank
+
+		annotation SummarizationSetBy = Automatic
+
+	column IntermediatePct
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: IntermediatePct
+
+		annotation SummarizationSetBy = Automatic
+
+	column SSCGPA
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: SSCGPA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Residence
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Residence
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeDistrict
+		dataType: string
+		summarizeBy: none
+		sourceColumn: HomeDistrict
+
+		annotation SummarizationSetBy = Automatic
+
+	column SchoolMedium
+		dataType: string
+		summarizeBy: none
+		sourceColumn: SchoolMedium
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParentIncomeBand
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ParentIncomeBand
+		sortByColumn: 'Income Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Income Sort'
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: Income Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Student CGPA' = [CGPA]
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Student Attendance %' = [Attendance %]
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Student Backlogs' = [Backlog Count] + 0
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Student Submission %' = [Submission %]
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Risk Score' =
+			VAR _cgpa = DimStudent[Student CGPA]
+			VAR _att  = DimStudent[Student Attendance %]
+			VAR _back = DimStudent[Student Backlogs]
+			VAR _sub  = DimStudent[Student Submission %]
+			RETURN
+			    IF ( _cgpa < 6, 35, 0 )
+			        + IF ( _att < 0.75, 30, 0 )
+			        + IF ( _back >= 3, 25, 0 )
+			        + IF ( _sub < 0.70, 10, 0 )
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Risk Category' =
+			SWITCH ( TRUE (),
+			    DimStudent[Risk Score] >= 70, "High",
+			    DimStudent[Risk Score] >= 30, "Medium",
+			    "Low"
+			)
+		dataType: string
+		summarizeBy: none
+		sortByColumn: 'Risk Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Risk Sort' =
+			SWITCH ( TRUE (),
+			    DimStudent[Risk Score] >= 70, 1,
+			    DimStudent[Risk Score] >= 30, 2,
+			    3
+			)
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CGPA Class' =
+			SWITCH ( TRUE (),
+			    DimStudent[Student CGPA] >= 7.5, "First Class with Distinction",
+			    DimStudent[Student CGPA] >= 6.5, "First Class",
+			    DimStudent[Student CGPA] >= 5.5, "Second Class",
+			    DimStudent[Student CGPA] >= 5.0, "Pass Class",
+			    "Below Pass"
+			)
+		dataType: string
+		summarizeBy: none
+		sortByColumn: 'CGPA Class Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CGPA Class Sort' =
+			SWITCH ( TRUE (),
+			    DimStudent[Student CGPA] >= 7.5, 1,
+			    DimStudent[Student CGPA] >= 6.5, 2,
+			    DimStudent[Student CGPA] >= 5.5, 3,
+			    DimStudent[Student CGPA] >= 5.0, 4,
+			    5
+			)
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Attendance Band' =
+			SWITCH ( TRUE (),
+			    DimStudent[Student Attendance %] >= 0.85, ">= 85%",
+			    DimStudent[Student Attendance %] >= 0.75, "75-85%",
+			    DimStudent[Student Attendance %] >= 0.65, "65-75%",
+			    "< 65%"
+			)
+		dataType: string
+		summarizeBy: none
+		sortByColumn: 'Attendance Band Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Attendance Band Sort' =
+			SWITCH ( TRUE (),
+			    DimStudent[Student Attendance %] >= 0.85, 4,
+			    DimStudent[Student Attendance %] >= 0.75, 3,
+			    DimStudent[Student Attendance %] >= 0.65, 2,
+			    1
+			)
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Intermediate Band' =
+			SWITCH ( TRUE (),
+			    DimStudent[IntermediatePct] >= 90, ">= 90",
+			    DimStudent[IntermediatePct] >= 80, "80-90",
+			    DimStudent[IntermediatePct] >= 70, "70-80",
+			    "< 70"
+			)
+		dataType: string
+		summarizeBy: none
+		sortByColumn: 'Intermediate Band Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Intermediate Band Sort' =
+			SWITCH ( TRUE (),
+			    DimStudent[IntermediatePct] >= 90, 4,
+			    DimStudent[IntermediatePct] >= 80, 3,
+			    DimStudent[IntermediatePct] >= 70, 2,
+			    1
+			)
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimStudent = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\DimStudent.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    BlanksToNull = Table.ReplaceValue(PromotedHeaders, "", null, Replacer.ReplaceValue, {"EAPCETRank"}),
+			    ChangedType = Table.TransformColumnTypes(BlanksToNull, {{"StudentID", type text}, {"StudentName", type text}, {"Gender", type text}, {"DateOfBirth", type date}, {"DepartmentID", type text}, {"Section", type text}, {"BatchYear", Int64.Type}, {"AdmissionType", type text}, {"EAPCETRank", Int64.Type}, {"IntermediatePct", type number}, {"SSCGPA", type number}, {"Category", type text}, {"Residence", type text}, {"HomeDistrict", type text}, {"SchoolMedium", type text}, {"ParentIncomeBand", type text}}, "en-US"),
+			    IncomeSort = Table.AddColumn(ChangedType, "Income Sort", each if [ParentIncomeBand] = "Below 2.5 L" then 1 else if [ParentIncomeBand] = "2.5 L - 5 L" then 2 else if [ParentIncomeBand] = "5 L - 10 L" then 3 else 4, Int64.Type)
+			in
+			    IncomeSort

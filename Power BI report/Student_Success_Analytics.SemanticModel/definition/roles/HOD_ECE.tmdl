@@ -1,0 +1,4 @@
+role HOD_ECE
+	modelPermission: read
+
+	tablePermission DimDepartment = [DeptCode] = "ECE"

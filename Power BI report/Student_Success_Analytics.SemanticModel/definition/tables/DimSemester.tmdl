@@ -1,0 +1,81 @@
+table DimSemester
+
+	column SemesterID
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: SemesterID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SemesterName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: SemesterName
+		sortByColumn: SemesterID
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearOfStudy
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearOfStudy
+
+		annotation SummarizationSetBy = Automatic
+
+	column AcademicYear
+		dataType: string
+		summarizeBy: none
+		sourceColumn: AcademicYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDate
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndDate
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExamStartDate
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		summarizeBy: none
+		sourceColumn: ExamStartDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column ResultDate
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		summarizeBy: none
+		sourceColumn: ResultDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSemester = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\DimSemester.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"SemesterID", Int64.Type}, {"SemesterName", type text}, {"YearOfStudy", type text}, {"AcademicYear", type text}, {"StartDate", type date}, {"EndDate", type date}, {"ExamStartDate", type date}, {"ResultDate", type date}}, "en-US")
+			in
+			    ChangedType

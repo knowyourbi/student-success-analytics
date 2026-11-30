@@ -1,0 +1,47 @@
+table 'Compare By'
+
+	column 'Compare By'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Compare By Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Compare By Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Compare By Fields'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Compare By Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Compare By Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Compare By' = calculated
+		mode: import
+		source =
+				{
+				    ("Gender", NAMEOF('DimStudent'[Gender]), 0),
+				    ("Residence", NAMEOF('DimStudent'[Residence]), 1),
+				    ("School Medium", NAMEOF('DimStudent'[SchoolMedium]), 2)
+				}
+
+	annotation PBI_Id = 8d6f2e1c4b7a4e5f9c3d2a1b0e9f8a7c

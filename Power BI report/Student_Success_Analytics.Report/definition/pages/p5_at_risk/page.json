@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "p5_at_risk",
+  "displayName": "At-Risk Students",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "slRisk",
+      "target": "card1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "slRisk",
+      "target": "card2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "slRisk",
+      "target": "card3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "slRisk",
+      "target": "card4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "slRisk",
+      "target": "riskByDept",
+      "type": "NoFilter"
+    }
+  ]
+}

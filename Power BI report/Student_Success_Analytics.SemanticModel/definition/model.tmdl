@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DataFolder", "DimDepartment", "DimStudent", "DimCourse", "DimFaculty", "DimSemester", "DimGrade", "FactMarks", "FactAttendance", "FactAssignments", "_Measures"]
+
+ref table DimDepartment
+ref table DimStudent
+ref table DimCourse
+ref table DimFaculty
+ref table DimSemester
+ref table DimGrade
+ref table FactMarks
+ref table FactAttendance
+ref table FactAssignments
+ref table DimDate
+ref table _Measures
+ref table 'Compare By'

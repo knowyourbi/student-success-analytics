@@ -1,0 +1,205 @@
+table _Measures
+
+	measure 'Total Students' = COUNTROWS ( DimStudent )
+		formatString: #,0
+		displayFolder: Results
+
+	measure Departments = COUNTROWS ( DimDepartment )
+		formatString: #,0
+		displayFolder: Results
+
+	measure Courses = COUNTROWS ( DimCourse )
+		formatString: #,0
+		displayFolder: Results
+
+	measure 'Subject Attempts' = COUNTROWS ( FactMarks )
+		formatString: #,0
+		displayFolder: Results
+
+	measure 'Subjects Passed' = CALCULATE ( COUNTROWS ( FactMarks ), FactMarks[Result] = "Pass" )
+		formatString: #,0
+		displayFolder: Results
+
+	measure 'Backlog Count' = CALCULATE ( COUNTROWS ( FactMarks ), FactMarks[Result] = "Fail" )
+		formatString: #,0
+		displayFolder: Results
+
+	measure 'Pass %' = DIVIDE ( [Subjects Passed], [Subject Attempts] )
+		formatString: 0.0%
+		displayFolder: Results
+
+	measure 'Avg Marks' = AVERAGE ( FactMarks[TotalMarks] )
+		formatString: 0.0
+		displayFolder: Results
+
+	measure 'Avg Internal' = AVERAGE ( FactMarks[InternalMarks] )
+		formatString: 0.0
+		displayFolder: Results
+
+	measure 'Avg External' = AVERAGE ( FactMarks[ExternalMarks] )
+		formatString: 0.0
+		displayFolder: Results
+
+	measure 'All-Clear Students' = COUNTROWS ( FILTER ( VALUES ( DimStudent[StudentID] ), [Backlog Count] = 0 ) )
+		formatString: #,0
+		displayFolder: Results
+
+	measure 'All-Clear %' = DIVIDE ( [All-Clear Students], [Total Students] )
+		formatString: 0.0%
+		displayFolder: Results
+
+	measure 'Credits Registered' = SUMX ( FactMarks, RELATED ( DimCourse[Credits] ) )
+		formatString: #,0.0
+		displayFolder: GPA
+
+	measure 'Credits Earned' = CALCULATE ( [Credits Registered], FactMarks[Result] = "Pass" )
+		formatString: #,0.0
+		displayFolder: GPA
+
+	measure 'Credit Points' = SUMX ( FactMarks, FactMarks[GradePoint] * RELATED ( DimCourse[Credits] ) )
+		formatString: #,0.0
+		displayFolder: GPA
+
+	measure GPA = DIVIDE ( [Credit Points], [Credits Registered] )
+		formatString: 0.00
+		displayFolder: GPA
+
+	measure CGPA = CALCULATE ( [GPA], REMOVEFILTERS ( DimSemester ) )
+		formatString: 0.00
+		displayFolder: GPA
+
+	measure 'Avg CGPA' = AVERAGEX ( VALUES ( DimStudent[StudentID] ), [CGPA] )
+		formatString: 0.00
+		displayFolder: GPA
+
+	measure 'GPA Change vs Prev Sem' =
+			VAR _sem  = MAX ( DimSemester[SemesterID] )
+			VAR _prev = CALCULATE ( [GPA], DimSemester[SemesterID] = _sem - 1 )
+			RETURN IF ( NOT ISBLANK ( _prev ), [GPA] - _prev )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: GPA
+
+	measure 'Dept Avg GPA' =
+			VAR _dept = SELECTEDVALUE ( DimStudent[DepartmentID] )
+			RETURN
+			    CALCULATE ( [GPA], REMOVEFILTERS ( DimStudent ), DimStudent[DepartmentID] = _dept )
+		formatString: 0.00
+		displayFolder: GPA
+
+	measure 'Dept Rank' =
+			VAR _dept = SELECTEDVALUE ( DimStudent[DepartmentID] )
+			RETURN
+			    IF (
+			        HASONEVALUE ( DimStudent[StudentID] ),
+			        RANKX ( FILTER ( ALL ( DimStudent ), DimStudent[DepartmentID] = _dept ), [CGPA] )
+			    )
+		formatString: 0
+		displayFolder: GPA
+
+	measure 'Classes Conducted' = SUM ( FactAttendance[ClassesConducted] )
+		formatString: #,0
+		displayFolder: Attendance
+
+	measure 'Classes Attended' = SUM ( FactAttendance[ClassesAttended] )
+		formatString: #,0
+		displayFolder: Attendance
+
+	measure 'Attendance %' = DIVIDE ( [Classes Attended], [Classes Conducted] )
+		formatString: 0.0%
+		displayFolder: Attendance
+
+	measure 'Students Below 75%' = COUNTROWS ( FILTER ( VALUES ( DimStudent[StudentID] ), [Attendance %] < 0.75 ) )
+		formatString: #,0
+		displayFolder: Attendance
+
+	measure 'Assignments Total' = COUNTROWS ( FactAssignments )
+		formatString: #,0
+		displayFolder: Assignments
+
+	measure 'Submission %' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( FactAssignments ), FactAssignments[Status] <> "Not Submitted" ),
+			    [Assignments Total]
+			)
+		formatString: 0.0%
+		displayFolder: Assignments
+
+	measure 'On-Time %' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( FactAssignments ), FactAssignments[Status] = "On Time" ),
+			    [Assignments Total]
+			)
+		formatString: 0.0%
+		displayFolder: Assignments
+
+	measure 'Avg Assignment Score' = AVERAGE ( FactAssignments[Score] )
+		formatString: 0.0
+		displayFolder: Assignments
+
+	measure 'High Risk Students' = CALCULATE ( [Total Students], DimStudent[Risk Category] = "High" )
+		formatString: #,0
+		displayFolder: Risk
+
+	measure 'Medium Risk Students' = CALCULATE ( [Total Students], DimStudent[Risk Category] = "Medium" )
+		formatString: #,0
+		displayFolder: Risk
+
+	measure 'Low Risk Students' = CALCULATE ( [Total Students], DimStudent[Risk Category] = "Low" )
+		formatString: #,0
+		displayFolder: Risk
+
+	measure 'At-Risk %' = DIVIDE ( [High Risk Students] + [Medium Risk Students], [Total Students] )
+		formatString: 0.0%
+		displayFolder: Risk
+
+	measure 'Risk Colour' =
+			SWITCH ( SELECTEDVALUE ( DimStudent[Risk Category] ),
+			    "High", "#C93A3A", "Medium", "#E0A106", "Low", "#2A8A3E", "#55606E" )
+		displayFolder: Risk
+
+	measure 'Page Title' =
+			"Academic Performance – "
+			    & IF (
+			        ISFILTERED ( DimDepartment[DeptCode] ),
+			        CONCATENATEX ( VALUES ( DimDepartment[DeptCode] ), DimDepartment[DeptCode], ", " ),
+			        "All Departments"
+			    )
+		displayFolder: Titles
+
+	measure 'Student Title' =
+			SELECTEDVALUE ( DimStudent[StudentName], "Select a student" )
+			    & "  |  " & SELECTEDVALUE ( DimStudent[StudentID] )
+		displayFolder: Titles
+
+	measure 'CGPA Colour' = IF ( [CGPA] < 6, "#C93A3A", "#191919" )
+		displayFolder: Formatting
+
+	measure 'Attendance Colour' = IF ( [Attendance %] < 0.75, "#C93A3A", "#191919" )
+		displayFolder: Formatting
+
+	measure 'Backlog Colour' = IF ( [Backlog Count] >= 3, "#C93A3A", "#191919" )
+		displayFolder: Formatting
+
+	measure 'High Risk Colour' = IF ( [High Risk Students] > 10, "#C93A3A", "#191919" )
+		displayFolder: Formatting
+
+	measure 'Attendance Bar Colour' = IF ( [Attendance %] < 0.75, "#C93A3A", "#257DE0" )
+		displayFolder: Formatting
+
+	measure 'Result Colour' =
+			SWITCH ( SELECTEDVALUE ( FactMarks[Result] ),
+			    "Fail", "#C93A3A", "Pass", "#2A8A3E", "#191919" )
+		displayFolder: Formatting
+
+	column Placeholder
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [Placeholder = text], {})
+
