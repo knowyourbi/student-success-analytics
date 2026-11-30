@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Student Success Analytics – social preview</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { width: 1280px; height: 640px; overflow: hidden; font-family: "Segoe UI", system-ui, sans-serif;
+         background: linear-gradient(135deg, #0F2C55 0%, #1757AC 58%, #257DE0 100%); color: #fff; position: relative; }
+  .grid { position: absolute; inset: 0; background-image:
+          linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+          background-size: 40px 40px; }
+  .left { position: absolute; left: 72px; top: 70px; width: 560px; }
+  .badge { display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,.12);
+           border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 7px 16px;
+           font-size: 17px; letter-spacing: .4px; }
+  .badge i { width: 10px; height: 10px; border-radius: 50%; background: #F2A600; display: inline-block; }
+  h1 { font-family: "Segoe UI Semibold", "Segoe UI", sans-serif; font-weight: 600; font-size: 64px;
+       line-height: 1.04; margin: 30px 0 18px; letter-spacing: -1px; }
+  h1 span { color: #F2C14E; }
+  .sub { font-size: 25px; line-height: 1.35; color: #DCE8FA; margin: 0 0 34px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tags b { font-weight: 600; font-size: 17px; background: #fff; color: #1757AC; border-radius: 6px; padding: 6px 13px; }
+  .foot { position: absolute; left: 72px; bottom: 52px; font-size: 18px; color: #BFD5F4; }
+
+  /* dashboard card */
+  .card { position: absolute; right: 64px; top: 64px; width: 500px; height: 512px; background: #F4F6F9;
+          border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.35); overflow: hidden; color: #191919; }
+  .bar { height: 44px; background: #fff; border-bottom: 1px solid #DFE3E8; display: flex; align-items: center;
+         padding: 0 18px; gap: 8px; font-size: 15px; font-weight: 600; }
+  .bar .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .bar .t { margin-left: 10px; color: #5F6670; }
+  .body { padding: 16px; display: grid; gap: 12px; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .kpi { background: #fff; border: 1px solid #DFE3E8; border-radius: 8px; padding: 12px 14px; }
+  .kpi .l { font-size: 13px; color: #5F6670; }
+  .kpi .v { font-size: 30px; font-weight: 600; margin-top: 2px; }
+  .panel { background: #fff; border: 1px solid #DFE3E8; border-radius: 8px; padding: 12px 14px; }
+  .panel .h { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .row2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; }
+  svg text { font-family: "Segoe UI", sans-serif; }
+</style>
+</head>
+<body>
+<div class="grid"></div>
+
+<div class="left">
+  <div class="badge"><i></i> Power BI Mini Project · B.Tech III Year</div>
+  <h1>Student Success <span>Analytics</span></h1>
+  <p class="sub">A data-driven view of academic performance: CGPA, attendance, course difficulty and at-risk students.</p>
+  <div class="tags"><b>Power Query</b><b>DAX</b><b>Star schema</b><b>RLS</b><b>Drill-through</b></div>
+</div>
+<div class="foot">7 report pages · 14 guided labs · 9 tables · 63,000 rows of realistic data</div>
+
+<div class="card">
+  <div class="bar">
+    <span class="dot" style="background:#EC4647"></span><span class="dot" style="background:#F2A600"></span><span class="dot" style="background:#00B894"></span>
+    <span class="t">Executive Overview</span>
+  </div>
+  <div class="body">
+    <div class="kpis">
+      <div class="kpi"><div class="l">Students</div><div class="v">300</div></div>
+      <div class="kpi"><div class="l">Avg CGPA</div><div class="v">6.96</div></div>
+      <div class="kpi"><div class="l">Pass rate</div><div class="v">94.7%</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="h">SGPA trend by semester</div>
+      <svg width="440" height="114" viewBox="0 0 440 114">
+        <g stroke="#E8EBEF" stroke-width="1">
+          <line x1="20" y1="20" x2="430" y2="20"/><line x1="20" y1="60" x2="430" y2="60"/>
+          <line x1="20" y1="100" x2="430" y2="100"/>
+        </g>
+        <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline stroke="#257DE0" points="40,62 160,48 280,40 400,28"/>
+          <polyline stroke="#F47230" points="40,80 160,72 280,66 400,58"/>
+          <polyline stroke="#00B894" points="40,96 160,90 280,80 400,76"/>
+        </g>
+        <g stroke="#fff" stroke-width="2">
+          <circle cx="400" cy="28" r="5" fill="#257DE0"/><circle cx="400" cy="58" r="5" fill="#F47230"/><circle cx="400" cy="76" r="5" fill="#00B894"/>
+        </g>
+        <g font-size="12" fill="#5F6670" text-anchor="middle">
+          <text x="40" y="112">Sem 1</text><text x="160" y="112">Sem 2</text><text x="280" y="112">Sem 3</text><text x="400" y="112">Sem 4</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="row2">
+      <div class="panel">
+        <div class="h">Grade distribution</div>
+        <svg width="220" height="118" viewBox="0 0 220 118">
+          <g fill="#257DE0">
+            <rect x="6"   y="62" width="20" height="40" rx="4"/>
+            <rect x="32"  y="34" width="20" height="68" rx="4"/>
+            <rect x="58"  y="14" width="20" height="88" rx="4"/>
+            <rect x="84"  y="22" width="20" height="80" rx="4"/>
+            <rect x="110" y="46" width="20" height="56" rx="4"/>
+            <rect x="136" y="70" width="20" height="32" rx="4"/>
+            <rect x="162" y="86" width="20" height="16" rx="4"/>
+            <rect x="188" y="94" width="20" height="8"  rx="4" fill="#C93A3A"/>
+          </g>
+          <g font-size="11" fill="#5F6670" text-anchor="middle">
+            <text x="16" y="115">O</text><text x="42" y="115">A+</text><text x="68" y="115">A</text><text x="94" y="115">B+</text>
+            <text x="120" y="115">B</text><text x="146" y="115">C</text><text x="172" y="115">D</text><text x="198" y="115">F</text>
+          </g>
+        </svg>
+      </div>
+      <div class="panel">
+        <div class="h">Attendance ≥ 75%</div>
+        <svg width="180" height="118" viewBox="0 0 180 118">
+          <circle cx="62" cy="58" r="44" fill="none" stroke="#E6F0FD" stroke-width="16"/>
+          <circle cx="62" cy="58" r="44" fill="none" stroke="#2A8A3E" stroke-width="16"
+                  stroke-dasharray="232 277" transform="rotate(-90 62 58)"/>
+          
+          <g font-size="12" fill="#5F6670">
+            <rect x="122" y="40" width="10" height="10" rx="2" fill="#2A8A3E"/><text x="137" y="49">≥ 75%</text>
+            <rect x="122" y="64" width="10" height="10" rx="2" fill="#E6F0FD" stroke="#9DC8F7"/><text x="137" y="73">&lt; 75%</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
