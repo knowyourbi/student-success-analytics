@@ -9,7 +9,7 @@ A complete **Power BI mini project kit** for B.Tech III-year students. It includ
 | Folder / file | Contents |
 |---|---|
 | [`Student_Success_Analytics_Handout.html`](Student_Success_Analytics_Handout.html) | The handout: report chapters 1–9, lab manual (Labs 1–14), data dictionary, expected values, viva questions. Also available as a [PDF](Student_Success_Analytics_Handout.pdf). |
-| [`Power BI report/`](Power%20BI%20report/) | **Finished reference report** (Power BI Project, `.pbip`): model, 42 DAX measures, RLS roles and all 7 pages. See its [README](Power%20BI%20report/README.md) for how to open it |
+| [`Power BI report/`](Power%20BI%20report/) | **Finished reference report** (Power BI Project, `.pbip`): model, 43 DAX measures, RLS roles and all 7 pages. See its [README](Power%20BI%20report/README.md) for how to open it |
 | [`data/`](data/) | 9 CSV files (~63,000 rows): students, departments, courses, faculty, semesters, grades, marks, monthly attendance, assignments |
 | [`wireframes/`](wireframes/) | 7 interactive HTML wireframes, one per Power BI page |
 | [`images/`](images/) | Data model diagram and screenshots of every wireframe |

@@ -16,11 +16,19 @@ table _Measures
 		formatString: #,0
 		displayFolder: Results
 
-	measure 'Subjects Passed' = CALCULATE ( COUNTROWS ( FactMarks ), FactMarks[Result] = "Pass" )
+	measure 'Subjects Passed' =
+			IF (
+			    NOT ISEMPTY ( FactMarks ),
+			    CALCULATE ( COUNTROWS ( FactMarks ), FactMarks[Result] = "Pass" ) + 0
+			)
 		formatString: #,0
 		displayFolder: Results
 
-	measure 'Backlog Count' = CALCULATE ( COUNTROWS ( FactMarks ), FactMarks[Result] = "Fail" )
+	measure 'Backlog Count' =
+			IF (
+			    NOT ISEMPTY ( FactMarks ),
+			    CALCULATE ( COUNTROWS ( FactMarks ), FactMarks[Result] = "Fail" ) + 0
+			)
 		formatString: #,0
 		displayFolder: Results
 
@@ -32,6 +40,10 @@ table _Measures
 		formatString: 0.0
 		displayFolder: Results
 
+	measure 'Difficulty Order' = [Pass %] + [Avg Marks] / 1000000
+		formatString: 0.000000
+		displayFolder: Results
+
 	measure 'Avg Internal' = AVERAGE ( FactMarks[InternalMarks] )
 		formatString: 0.0
 		displayFolder: Results
@@ -40,7 +52,11 @@ table _Measures
 		formatString: 0.0
 		displayFolder: Results
 
-	measure 'All-Clear Students' = COUNTROWS ( FILTER ( VALUES ( DimStudent[StudentID] ), [Backlog Count] = 0 ) )
+	measure 'All-Clear Students' =
+			IF (
+			    [Total Students] > 0,
+			    COUNTROWS ( FILTER ( VALUES ( DimStudent[StudentID] ), [Backlog Count] = 0 ) ) + 0
+			)
 		formatString: #,0
 		displayFolder: Results
 
@@ -108,7 +124,11 @@ table _Measures
 		formatString: 0.0%
 		displayFolder: Attendance
 
-	measure 'Students Below 75%' = COUNTROWS ( FILTER ( VALUES ( DimStudent[StudentID] ), [Attendance %] < 0.75 ) )
+	measure 'Students Below 75%' =
+			IF (
+			    [Total Students] > 0,
+			    COUNTROWS ( FILTER ( VALUES ( DimStudent[StudentID] ), [Attendance %] < 0.75 ) ) + 0
+			)
 		formatString: #,0
 		displayFolder: Attendance
 
@@ -118,7 +138,7 @@ table _Measures
 
 	measure 'Submission %' =
 			DIVIDE (
-			    CALCULATE ( COUNTROWS ( FactAssignments ), FactAssignments[Status] <> "Not Submitted" ),
+			    CALCULATE ( COUNTROWS ( FactAssignments ), FactAssignments[Status] <> "Not Submitted" ) + 0,
 			    [Assignments Total]
 			)
 		formatString: 0.0%
@@ -126,7 +146,7 @@ table _Measures
 
 	measure 'On-Time %' =
 			DIVIDE (
-			    CALCULATE ( COUNTROWS ( FactAssignments ), FactAssignments[Status] = "On Time" ),
+			    CALCULATE ( COUNTROWS ( FactAssignments ), FactAssignments[Status] = "On Time" ) + 0,
 			    [Assignments Total]
 			)
 		formatString: 0.0%
@@ -136,15 +156,27 @@ table _Measures
 		formatString: 0.0
 		displayFolder: Assignments
 
-	measure 'High Risk Students' = CALCULATE ( [Total Students], DimStudent[Risk Category] = "High" )
+	measure 'High Risk Students' =
+			IF (
+			    [Total Students] > 0,
+			    CALCULATE ( [Total Students], DimStudent[Risk Category] = "High" ) + 0
+			)
 		formatString: #,0
 		displayFolder: Risk
 
-	measure 'Medium Risk Students' = CALCULATE ( [Total Students], DimStudent[Risk Category] = "Medium" )
+	measure 'Medium Risk Students' =
+			IF (
+			    [Total Students] > 0,
+			    CALCULATE ( [Total Students], DimStudent[Risk Category] = "Medium" ) + 0
+			)
 		formatString: #,0
 		displayFolder: Risk
 
-	measure 'Low Risk Students' = CALCULATE ( [Total Students], DimStudent[Risk Category] = "Low" )
+	measure 'Low Risk Students' =
+			IF (
+			    [Total Students] > 0,
+			    CALCULATE ( [Total Students], DimStudent[Risk Category] = "Low" ) + 0
+			)
 		formatString: #,0
 		displayFolder: Risk
 

@@ -957,22 +957,36 @@ else 4</code></pre>
 
 Subject Attempts = COUNTROWS ( FactMarks )                                  -- Whole number
 
-Subjects Passed = CALCULATE ( COUNTROWS ( FactMarks ), FactMarks[Result] = "Pass" )
+Subjects Passed =
+IF (
+    NOT ISEMPTY ( FactMarks ),
+    CALCULATE ( COUNTROWS ( FactMarks ), FactMarks[Result] = "Pass" ) + 0
+)
 
-Backlog Count = CALCULATE ( COUNTROWS ( FactMarks ), FactMarks[Result] = "Fail" )   -- includes Absent
+Backlog Count =                                                             -- includes Absent
+IF (
+    NOT ISEMPTY ( FactMarks ),
+    CALCULATE ( COUNTROWS ( FactMarks ), FactMarks[Result] = "Fail" ) + 0
+)
 
 Pass % = DIVIDE ( [Subjects Passed], [Subject Attempts] )                   -- Percentage, 1 dp
 
 Avg Marks = AVERAGE ( FactMarks[TotalMarks] )                               -- Decimal, 1 dp
+
+Difficulty Order = [Pass %] + [Avg Marks] / 1000000      -- tie-break for "hardest subjects" (Lab 9)
 
 Avg Internal = AVERAGE ( FactMarks[InternalMarks] )                         -- out of 40
 
 Avg External = AVERAGE ( FactMarks[ExternalMarks] )                         -- out of 60
 
 All-Clear Students =
-COUNTROWS ( FILTER ( VALUES ( DimStudent[StudentID] ), [Backlog Count] = 0 ) )   -- BLANK = 0 is TRUE
+IF (
+    [Total Students] &gt; 0,
+    COUNTROWS ( FILTER ( VALUES ( DimStudent[StudentID] ), [Backlog Count] = 0 ) ) + 0
+)
 
 All-Clear % = DIVIDE ( [All-Clear Students], [Total Students] )            -- Percentage, 1 dp</code></pre>
+<div class="box"><b>Why "+ 0" inside an IF?</b>COUNTROWS returns BLANK, not 0, when nothing matches. A card would then show "(Blank)" for a student with no backlogs, and DIVIDE(BLANK, n) gives a blank percentage instead of 0%. Adding <code>+ 0</code> turns BLANK into 0. The surrounding <code>IF ( NOT ISEMPTY ( FactMarks ), … )</code> keeps the result BLANK where there is no data at all. Without it, a table of courses × faculty would list every possible pair with 0 instead of only the 160 real ones.</div>
 <h3>B. GPA and rank</h3>
 <pre><code>Credits Registered = SUMX ( FactMarks, RELATED ( DimCourse[Credits] ) )
 
@@ -1013,26 +1027,35 @@ Classes Attended = SUM ( FactAttendance[ClassesAttended] )
 Attendance % = DIVIDE ( [Classes Attended], [Classes Conducted] )          -- Percentage, 1 dp
 
 Students Below 75% =
-COUNTROWS ( FILTER ( VALUES ( DimStudent[StudentID] ), [Attendance %] &lt; 0.75 ) )
+IF (
+    [Total Students] &gt; 0,
+    COUNTROWS ( FILTER ( VALUES ( DimStudent[StudentID] ), [Attendance %] &lt; 0.75 ) ) + 0
+)
 
 Assignments Total = COUNTROWS ( FactAssignments )
 
 Submission % =
 DIVIDE (
-    CALCULATE ( COUNTROWS ( FactAssignments ), FactAssignments[Status] &lt;&gt; "Not Submitted" ),
+    CALCULATE ( COUNTROWS ( FactAssignments ), FactAssignments[Status] &lt;&gt; "Not Submitted" ) + 0,
     [Assignments Total]
 )                                                                          -- Percentage, 1 dp
 
 On-Time % =
-DIVIDE ( CALCULATE ( COUNTROWS ( FactAssignments ), FactAssignments[Status] = "On Time" ), [Assignments Total] )
+DIVIDE (
+    CALCULATE ( COUNTROWS ( FactAssignments ), FactAssignments[Status] = "On Time" ) + 0,
+    [Assignments Total]
+)
 
 Avg Assignment Score = AVERAGE ( FactAssignments[Score] )                  -- out of 10, blanks ignored</code></pre>
 <h3>D. Risk</h3>
-<pre><code>High Risk Students = CALCULATE ( [Total Students], DimStudent[Risk Category] = "High" )
+<pre><code>High Risk Students =
+IF ( [Total Students] &gt; 0, CALCULATE ( [Total Students], DimStudent[Risk Category] = "High" ) + 0 )
 
-Medium Risk Students = CALCULATE ( [Total Students], DimStudent[Risk Category] = "Medium" )
+Medium Risk Students =
+IF ( [Total Students] &gt; 0, CALCULATE ( [Total Students], DimStudent[Risk Category] = "Medium" ) + 0 )
 
-Low Risk Students = CALCULATE ( [Total Students], DimStudent[Risk Category] = "Low" )
+Low Risk Students =
+IF ( [Total Students] &gt; 0, CALCULATE ( [Total Students], DimStudent[Risk Category] = "Low" ) + 0 )
 
 At-Risk % = DIVIDE ( [High Risk Students] + [Medium Risk Students], [Total Students] )
 
@@ -1099,11 +1122,11 @@ SELECTEDVALUE ( DimStudent[StudentName], "Select a student" )
   <tr><td>1–3</td><td>Slicers</td><td>DeptCode · SemesterName · DimCourse[CourseType]</td><td>Dropdown</td></tr>
   <tr><td>4</td><td>Table – Department scorecard</td><td>DeptCode · Total Students · Avg CGPA · Pass % · Attendance % · All-Clear % · Backlog Count · High Risk Students</td><td>Cell elements → High Risk Students → Font colour by rules (&gt; 10 red)</td></tr>
   <tr><td>5</td><td>Matrix – GPA heat map</td><td>Rows: DeptCode · Columns: SemesterName · Values: <code>GPA</code></td><td>Cell elements → Background colour → <b>Gradient</b> (lowest #E6F0FD → highest #1757AC); turn off row/column subtotals</td></tr>
-  <tr><td>6</td><td>Table – 10 hardest subjects</td><td>DimCourse[CourseID] · CourseName · DeptCode · SemesterName · DimFaculty[FacultyName] · Pass % · Avg Marks · Backlog Count</td><td>Filter pane (this visual): CourseType = Theory; CourseID → Filter type <b>Top N</b> → <b>Bottom 10</b> by <code>Pass %</code>. Pass % → Data bars</td></tr>
+  <tr><td>6</td><td>Table – 10 hardest subjects</td><td>DimCourse[CourseID] · CourseName · DeptCode · SemesterName · DimFaculty[FacultyName] · Pass % · Avg Marks · Backlog Count</td><td>Filter pane (this visual): CourseType = Theory; CourseID → Filter type <b>Top N</b> → <b>Bottom 10</b> by <code>Difficulty Order</code>; sort the table by Pass % ascending. Pass % → Data bars</td></tr>
   <tr><td>7</td><td>Clustered bar – first-year subjects</td><td>Y-axis: DimCourse[CourseName] · X-axis: <code>Pass %</code></td><td>Visual filters: SemesterName in {I-I, I-II}; CourseType = Theory. Sort ascending by Pass %. X-axis start 0.8</td></tr>
   <tr><td>8–9</td><td>Card × 2</td><td><code>Pass %</code> with visual filter CourseType = Theory / = Lab</td><td>Titles "Theory pass %" and "Lab pass %"</td></tr>
 </table>
-<div class="box"><b>Why include CourseID in the hardest-subjects table?</b>Five departments share course <i>names</i> such as "Matrices and Calculus". Top N on CourseName would merge them. CourseID keeps each department's offering separate. When several courses tie at the same pass % (for example 85.0%), the 10th row may differ from the wireframe.</div>
+<div class="box"><b>Why include CourseID in the hardest-subjects table?</b>Five departments share course <i>names</i> such as "Matrices and Calculus". Top N on CourseName would merge them. CourseID keeps each department's offering separate.<br><b>Why Difficulty Order instead of Pass %?</b> Top N keeps every tie. Five courses share the 10th-lowest pass % (86.7%), so "Bottom 10 by Pass %" shows 14 rows. <code>Difficulty Order</code> adds a tiny amount for average marks, so courses with equal pass % are ranked by lower marks and you get exactly 10.</div>
 
 <!-- ---------------- LAB 10 -->
 <h2 id="lab10">Lab 10 – Page 4: Attendance &amp; Engagement <span class="pill">wireframe: <a href="wireframes/p4_attendance_engagement.html">p4_attendance_engagement.html</a></span></h2>

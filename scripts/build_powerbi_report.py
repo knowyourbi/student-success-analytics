@@ -155,14 +155,23 @@ MEASURES = [
     ("Departments", "COUNTROWS ( DimDepartment )", "#,0", "Results"),
     ("Courses", "COUNTROWS ( DimCourse )", "#,0", "Results"),
     ("Subject Attempts", "COUNTROWS ( FactMarks )", "#,0", "Results"),
-    ("Subjects Passed", 'CALCULATE ( COUNTROWS ( FactMarks ), FactMarks[Result] = "Pass" )', "#,0", "Results"),
-    ("Backlog Count", 'CALCULATE ( COUNTROWS ( FactMarks ), FactMarks[Result] = "Fail" )', "#,0", "Results"),
+    ("Subjects Passed", """IF (
+    NOT ISEMPTY ( FactMarks ),
+    CALCULATE ( COUNTROWS ( FactMarks ), FactMarks[Result] = "Pass" ) + 0
+)""", "#,0", "Results"),
+    ("Backlog Count", """IF (
+    NOT ISEMPTY ( FactMarks ),
+    CALCULATE ( COUNTROWS ( FactMarks ), FactMarks[Result] = "Fail" ) + 0
+)""", "#,0", "Results"),
     ("Pass %", "DIVIDE ( [Subjects Passed], [Subject Attempts] )", "0.0%", "Results"),
     ("Avg Marks", "AVERAGE ( FactMarks[TotalMarks] )", "0.0", "Results"),
+    ("Difficulty Order", "[Pass %] + [Avg Marks] / 1000000", "0.000000", "Results"),
     ("Avg Internal", "AVERAGE ( FactMarks[InternalMarks] )", "0.0", "Results"),
     ("Avg External", "AVERAGE ( FactMarks[ExternalMarks] )", "0.0", "Results"),
-    ("All-Clear Students",
-     "COUNTROWS ( FILTER ( VALUES ( DimStudent[StudentID] ), [Backlog Count] = 0 ) )", "#,0", "Results"),
+    ("All-Clear Students", """IF (
+    [Total Students] > 0,
+    COUNTROWS ( FILTER ( VALUES ( DimStudent[StudentID] ), [Backlog Count] = 0 ) ) + 0
+)""", "#,0", "Results"),
     ("All-Clear %", "DIVIDE ( [All-Clear Students], [Total Students] )", "0.0%", "Results"),
     # B. GPA
     ("Credits Registered", "SUMX ( FactMarks, RELATED ( DimCourse[Credits] ) )", "#,0.0", "GPA"),
@@ -187,22 +196,33 @@ RETURN
     ("Classes Conducted", "SUM ( FactAttendance[ClassesConducted] )", "#,0", "Attendance"),
     ("Classes Attended", "SUM ( FactAttendance[ClassesAttended] )", "#,0", "Attendance"),
     ("Attendance %", "DIVIDE ( [Classes Attended], [Classes Conducted] )", "0.0%", "Attendance"),
-    ("Students Below 75%",
-     "COUNTROWS ( FILTER ( VALUES ( DimStudent[StudentID] ), [Attendance %] < 0.75 ) )", "#,0", "Attendance"),
+    ("Students Below 75%", """IF (
+    [Total Students] > 0,
+    COUNTROWS ( FILTER ( VALUES ( DimStudent[StudentID] ), [Attendance %] < 0.75 ) ) + 0
+)""", "#,0", "Attendance"),
     ("Assignments Total", "COUNTROWS ( FactAssignments )", "#,0", "Assignments"),
     ("Submission %", """DIVIDE (
-    CALCULATE ( COUNTROWS ( FactAssignments ), FactAssignments[Status] <> "Not Submitted" ),
+    CALCULATE ( COUNTROWS ( FactAssignments ), FactAssignments[Status] <> "Not Submitted" ) + 0,
     [Assignments Total]
 )""", "0.0%", "Assignments"),
     ("On-Time %", """DIVIDE (
-    CALCULATE ( COUNTROWS ( FactAssignments ), FactAssignments[Status] = "On Time" ),
+    CALCULATE ( COUNTROWS ( FactAssignments ), FactAssignments[Status] = "On Time" ) + 0,
     [Assignments Total]
 )""", "0.0%", "Assignments"),
     ("Avg Assignment Score", "AVERAGE ( FactAssignments[Score] )", "0.0", "Assignments"),
     # D. Risk
-    ("High Risk Students", 'CALCULATE ( [Total Students], DimStudent[Risk Category] = "High" )', "#,0", "Risk"),
-    ("Medium Risk Students", 'CALCULATE ( [Total Students], DimStudent[Risk Category] = "Medium" )', "#,0", "Risk"),
-    ("Low Risk Students", 'CALCULATE ( [Total Students], DimStudent[Risk Category] = "Low" )', "#,0", "Risk"),
+    ("High Risk Students", """IF (
+    [Total Students] > 0,
+    CALCULATE ( [Total Students], DimStudent[Risk Category] = "High" ) + 0
+)""", "#,0", "Risk"),
+    ("Medium Risk Students", """IF (
+    [Total Students] > 0,
+    CALCULATE ( [Total Students], DimStudent[Risk Category] = "Medium" ) + 0
+)""", "#,0", "Risk"),
+    ("Low Risk Students", """IF (
+    [Total Students] > 0,
+    CALCULATE ( [Total Students], DimStudent[Risk Category] = "Low" ) + 0
+)""", "#,0", "Risk"),
     ("At-Risk %", "DIVIDE ( [High Risk Students] + [Medium Risk Students], [Total Students] )", "0.0%", "Risk"),
     ("Risk Colour", f"""SWITCH ( SELECTEDVALUE ( DimStudent[Risk Category] ),
     "High", "{RED}", "Medium", "{AMBER}", "Low", "{GREEN}", "{GREY}" )""", None, "Risk"),
@@ -814,7 +834,7 @@ def build_pages():
                             meas("Pass %"), meas("Avg Marks"), (meas("Backlog Count"), "Backlogs")]},
           objects=small_table(),
           filters=[in_filter("fTheory", "DimCourse", "CourseType", ["Theory"]),
-                   topn_filter("fBottom10", "DimCourse", "CourseID", "Pass %", 10, bottom=True)],
+                   topn_filter("fBottom10", "DimCourse", "CourseID", "Difficulty Order", 10, bottom=True)],
           sort=[(meas("Pass %"), "Ascending")], title="10 hardest theory subjects (lowest pass %)")
     rx, rw = X0 + 748, CW - 748
     cw2 = (rw - G) // 2

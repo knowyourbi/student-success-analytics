@@ -38,7 +38,7 @@ After the refresh, the cards should show the values from Appendix C of the hando
 | Data (Power Query) | 9 CSV tables loaded through one `DataFolder` parameter, with types and blank-to-null cleaning as in Lab 1 |
 | Model | Star schema: 3 fact tables, 7 dimensions (including `DimDate`), 14 one-to-many single-direction relationships |
 | Calculated columns | `DimStudent`: Student CGPA, attendance, backlogs, submission %, Risk Score / Category, CGPA Class, Attendance Band, Intermediate Band (Lab 4) |
-| Measures | 42 measures in the `_Measures` table, grouped into display folders: Results, GPA, Attendance, Assignments, Risk, Titles, Formatting (Lab 5) |
+| Measures | 43 measures in the `_Measures` table, grouped into display folders: Results, GPA, Attendance, Assignments, Risk, Titles, Formatting (Lab 5) |
 | Field parameter | `Compare By` (Gender / Residence / School medium) for the Demographics page (Lab 12) |
 | Security | Row-level security roles `HOD_CSE`, `HOD_CSM`, `HOD_ECE`, `HOD_EEE`, `HOD_MECH` (Lab 14). Test with **Modeling → View as** |
 | Report | 7 pages: Home, Executive Overview, Department & Course, Attendance & Engagement, At-Risk Students, Demographics, Student 360 (hidden drill-through page), in the theme from `theme/SSA_theme.json` |
